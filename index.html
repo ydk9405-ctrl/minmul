@@ -298,6 +298,13 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
 /* 눕힌 폰: 닫기 버튼은 화면 오른쪽 위, 레벨 옆 */
 @media(max-height:480px) and (orientation:landscape){#sheet .who{padding-right:56px}#sheet .who b{padding-right:0}.tank .flag{right:9px}#sheet .x{height:40px}}
 .tip2{font-size:12px;line-height:1.5;color:var(--soft);background:#fff3c4;padding:6px 10px}.tip2 b{font-weight:400;color:var(--ink)}
+/* 물살 표시 */
+#flow{position:absolute;left:50%;top:var(--mm,40px);transform:translateX(-50%);display:flex;gap:7px;align-items:center;background:#0d4452d0;color:#dff4f4;font:400 13px/1.2 var(--t);padding:4px 11px 5px;clip-path:var(--cut);pointer-events:none;white-space:nowrap}#flow b{font-weight:400}#flow.go{background:#1f7f90;color:#fff}#flow.back{background:#a3560c;color:#fff}#flow.soon{animation:soon .5s steps(2,jump-none) infinite}@keyframes soon{50%{filter:brightness(1.5)}}
+#stage.fl #tip{bottom:auto;top:calc(var(--mm,40px) + 32px)}
+#flowNote{grid-column:1/-1;display:flex;align-items:center;gap:6px;background:#dff3f6;padding:4px 8px;font-size:12px;line-height:1.35}#banner .fl{color:#9ff0ff}
+@media(max-width:620px) and (orientation:portrait){#flow{left:6px;transform:none;top:calc(var(--mm,40px) + 24px)}#stage.fl #tip{top:calc(var(--mm,40px) + 58px)}}
+@media(max-height:320px) and (orientation:landscape){#flowNote{display:none}#flow{font-size:11px;padding:2px 9px 3px}#stage.fl #tip{top:calc(var(--mm,40px) + 24px)}}
+@media(max-height:480px) and (orientation:landscape),(max-height:620px) and (max-width:620px){button+#flowNote{display:none}}
 /* 어항 화면: 버튼을 고르면 목록이 여러 줄로 펼쳐지고 위아래로 밉니다 */
 #s-home.open{grid-template-rows:minmax(0,1fr) auto minmax(0,54%)}#s-home.open.deco{grid-template-rows:minmax(0,1fr) auto minmax(0,46%)}
 .open #aquaPanel{display:flex;flex-direction:column;overflow:hidden}.open #aquaPanel>*{flex:none}.open #pick,.open:not(.care) #vital,.open.trying #vital{display:none}.open #aqBtns button{min-height:46px;gap:0}.open #aqBtns .ic{width:24px;height:24px}
@@ -355,7 +362,7 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
     <div class="hp" id="hpA"><i></i><span></span></div><div id="clock">0:00</div><div class="hp foe" id="hpB"><i></i><span></span></div>
     <div><button id="speed" aria-label="배속">1×</button> <button id="pause" aria-label="일시정지">Ⅱ</button></div>
   </div>
-  <div id="stage"><canvas id="view" aria-label="전투 화면"></canvas><canvas id="over"></canvas><div id="stTag"></div><div id="buffs"></div><div id="tip" hidden></div></div>
+  <div id="stage"><canvas id="view" aria-label="전투 화면"></canvas><canvas id="over"></canvas><div id="stTag"></div><div id="flow" hidden></div><div id="buffs"></div><div id="tip" hidden></div></div>
   <div id="controls">
     <div id="res"><div class="hp" id="oxy"><i></i><span></span></div><div class="hp" id="mana"><i></i><span></span></div></div>
     <div id="move"><button id="mvL" aria-label="왼쪽으로 이동">◀</button><div><button id="mvU" aria-label="위로 이동">▲</button><button id="mvD" aria-label="아래로 이동">▼</button></div><button id="mvR" aria-label="오른쪽으로 이동">▶</button></div>
@@ -380,7 +387,7 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
   "gacha": { "single": 100, "ten": 900, "rates": { "R": 0.76, "E": 0.2, "L": 0.04 }, "pity": 50,
     "dupe": { "R": 10, "E": 40, "L": 200 }, "dupePearl": { "R": 20, "E": 60, "L": 300 }, "craft": { "R": 40, "E": 160, "L": 700 } },
   "start": { "pearls": 300, "fish": ["guppy", "minnow", "neon", "danio", "platy", "cory"], "gear": ["pebble_baton", "waterweed_cloak", "amazon_totem"] },
-  "reward": { "first": 300, "repeat": 50, "repeatStage": 8, "lose": 20, "star": 40, "scale": 10, "scaleBoss": 25 }, "dig": 2.5, "tide": { "time": 100, "pct": 0.7, "max": 200 }
+  "reward": { "first": 300, "repeat": 50, "repeatStage": 8, "lose": 20, "star": 40, "scale": 10, "scaleBoss": 25 }, "dig": 2.5, "flow": { "floor": 0.35, "boss": 0.5, "hero": 0.25, "warn": 3 }, "tide": { "time": 100, "pct": 0.7, "max": 200 }
 },
 "rarity": { "N": "기본", "R": "레어", "E": "에픽", "L": "전설", "X": "도전" },
 "countries": { "KR": "대한민국", "JP": "일본", "CN": "중국", "TH": "태국", "BR": "브라질", "VE": "베네수엘라", "MX": "멕시코", "PE": "페루", "IN": "인도", "ID": "인도네시아", "MY": "말레이시아", "GA": "가봉", "TZ": "탄자니아", "CD": "콩고민주공화국", "RU": "러시아", "US": "미국" },
@@ -871,17 +878,17 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
   { "id": "s6", "name": "유카탄 세노테", "biome": "cenote", "hp": 3100, "scale": 2.22, "waves": [["cleaner", 3, 8, 2], ["domino", 14, 15, 1], ["mandarin_goby", 18, 18, 1], ["jellyfish", 34, 22, 1]] },
   { "id": "s7", "name": "메콩강 본류", "biome": "yellow", "hp": 3400, "scale": 1.63, "waves": [["wrasse", 3, 8, 1], ["lionfish", 22, 22, 1], ["gurnard", 26, 24, 1], ["halfbeak", 36, 22, 1]], "boss": ["king_grouper", 0.5] },
   { "id": "s8", "name": "탕가니카호", "biome": "tanganyika", "hp": 3700, "scale": 1.7, "waves": [["apogon", 3, 8, 2], ["parrot", 20, 24, 1], ["scorpion", 26, 26, 1], ["beakfish", 36, 24, 1]] },
-  { "id": "s9", "name": "콩고강 급류", "biome": "black", "hp": 4000, "scale": 1.86, "waves": [["tang", 3, 8, 1], ["boxfish", 14, 20, 1], ["torpedo", 28, 34, 1], ["emperor", 32, 24, 1]] },
+  { "id": "s9", "name": "콩고강 급류", "flow": { "first": 14, "dur": 9, "still": 9, "pow": 13 }, "biome": "black", "hp": 4000, "scale": 1.86, "waves": [["tang", 3, 8, 1], ["boxfish", 14, 20, 1], ["torpedo", 28, 34, 1], ["emperor", 32, 24, 1]] },
   { "id": "s10", "name": "보르네오 늪", "biome": "black", "hp": 4400, "scale": 1.38, "waves": [["anchovy", 3, 7, 3], ["flyingfish", 14, 18, 1], ["conger", 24, 30, 1], ["seabass", 34, 28, 1]], "boss": ["mako", 0.5] },
   { "id": "s11", "name": "아마존 흑수", "biome": "black", "hp": 4700, "scale": 1.75, "waves": [["pomfret", 3, 12, 1], ["blackbream", 16, 20, 1], ["cutlass", 26, 26, 1], ["angler", 36, 36, 1]] },
-  { "id": "s12", "name": "오리노코 삼각주", "biome": "yellow", "hp": 5000, "scale": 1.57, "waves": [["butterfly", 3, 8, 2], ["yellowtail", 20, 26, 1], ["halibut", 26, 34, 1], ["trigger", 38, 28, 1]], "boss": ["abyss_angler", 0.55] },
+  { "id": "s12", "name": "오리노코 삼각주", "flow": { "first": 14, "dur": 10, "still": 9, "pow": 14 }, "biome": "yellow", "hp": 5000, "scale": 1.55, "waves": [["butterfly", 3, 8, 2], ["yellowtail", 20, 26, 1], ["halibut", 26, 34, 1], ["trigger", 38, 28, 1]], "boss": ["abyss_angler", 0.55] },
   { "id": "s13", "name": "볼가강 심연", "biome": "tanganyika", "hp": 5300, "scale": 1.32, "waves": [["mackerel", 3, 13, 1], ["grouper", 18, 28, 1], ["moray", 32, 44, 1], ["napoleon", 40, 34, 1]], "boss": ["mako", 0.6] },
   { "id": "s14", "name": "잊힌 수원지", "biome": "cenote", "hp": 5700, "scale": 1.31, "waves": [["jellyfish", 3, 14, 1], ["seapuffer", 12, 18, 1], ["barracuda", 26, 32, 1], ["seastingray", 36, 44, 1]], "boss": ["whaleshark", 0.55] },
   { "id": "s15", "name": "안개 낀 한탄강", "biome": "river", "hp": 6000, "scale": 1.52, "waves": [["flyingfish", 3, 12, 1], ["spanish_mackerel", 14, 24, 1], ["octopus", 20, 30, 1], ["tuna", 32, 36, 1]] },
   { "id": "s16", "name": "말라위 바위숲", "biome": "tanganyika", "hp": 6400, "scale": 1.2, "waves": [["beakfish", 3, 12, 1], ["emperor", 12, 18, 1], ["mola", 28, 44, 1], ["sawfish", 36, 46, 1]], "boss": ["giant_squid", 0.6] },
-  { "id": "s17", "name": "판타나우 우기", "biome": "yellow", "hp": 6800, "scale": 1.59, "waves": [["anchovy", 3, 7, 4], ["cutlass", 14, 24, 1], ["skate", 22, 32, 1], ["mahi", 32, 34, 1]] },
+  { "id": "s17", "name": "판타나우 우기", "flow": { "first": 12, "dur": 11, "still": 8, "pow": 15 }, "biome": "yellow", "hp": 6800, "scale": 1.59, "waves": [["anchovy", 3, 7, 4], ["cutlass", 14, 24, 1], ["skate", 22, 32, 1], ["mahi", 32, 34, 1]] },
   { "id": "s18", "name": "바이칼 심층", "biome": "lake", "hp": 7200, "scale": 1.385, "waves": [["rockfish", 3, 12, 1], ["seabass", 12, 22, 1], ["seastingray", 26, 40, 1], ["marlin", 36, 38, 1]], "boss": ["whaleshark", 0.6] },
-  { "id": "s19", "name": "검은 폭포", "biome": "black", "hp": 7600, "scale": 1.37, "waves": [["tang", 3, 8, 2], ["tuna", 18, 34, 1], ["moray", 24, 40, 1], ["hammerhead", 38, 44, 1], ["octopus", 50, 40, 1]], "boss": ["mako", 0.75] },
+  { "id": "s19", "name": "검은 폭포", "flow": { "first": 12, "dur": 11, "still": 7, "pow": 17 }, "biome": "black", "hp": 7600, "scale": 1.355, "waves": [["tang", 3, 8, 2], ["tuna", 18, 34, 1], ["moray", 24, 40, 1], ["hammerhead", 38, 44, 1], ["octopus", 50, 40, 1]], "boss": ["mako", 0.75] },
   { "id": "s20", "name": "강의 끝", "biome": "cenote", "hp": 8200, "scale": 1.18, "waves": [["yellowtail", 3, 18, 1], ["sailfish", 20, 36, 1], ["sawfish", 26, 44, 1], ["barracuda", 34, 34, 1], ["hammerhead", 50, 46, 1]], "boss": ["great_white", 0.7] }
 ],
 "endless": { "id": "s0", "name": "끝없는 급류", "biome": "lake", "endless": true, "need": 5, "hp": 1000000000, "scale": 1, "waves": [["clown", 3, 8, 2], ["goby", 12, 18, 1], ["mackerel", 20, 20, 1], ["flounder", 34, 26, 1], ["jellyfish", 46, 24, 1], ["yellowtail", 70, 28, 1], ["octopus", 85, 36, 1], ["trigger", 100, 30, 1], ["sailfish", 130, 36, 1], ["moray", 140, 44, 1], ["hammerhead", 165, 44, 1]] }
@@ -981,6 +988,7 @@ class Battle {
     this.hero = new Unit({ isHero: true, team: 1, x: 190, y: .1, stats: applyGear({ ...H.base, hp: Math.round(H.base.hp * hk), atk: H.base.atk * hk, auraAtk: H.base.auraAtk + GROW.heroAura * (heroLv - 1) }, 'hero', gear) }); this.hero.swing = 0; this.hero.r = 16; this.hero.pose = ''; this.hero.poseT = 0; this.hk = hk * this.hero.stats.skill;
     this.heroDir = 0; this.heroDirY = 0; this.hero.holdY = 0; this.heroFace = 1; this.heroDown = 0; this.mana = this.hero.stats.mana * .5;
     const wp = gear.map(g => GEAR[g]).find(g => g?.sp) || DATA.gear.find(g => g.sp); this.skills = [...H.skills, { ...wp.sp, sp: 1 }].map(s => ({ ...s, cd: 0 }));   // 네 번째 칸은 든 무기의 전용 스킬
+    this.flow = stage.flow ? { dir: 0, next: 1, left: stage.flow.first, v: 0, told: 0 } : null;
     const si = Math.max(0, DATA.stages.indexOf(stage)); this.tier = Math.min(4, 1 + Math.floor((si + 1) / 5)); this.raidT = stage.waves.length ? (si ? 14 : 30) + Math.random() * 14 : Infinity;
     this.waves = stage.waves.map(([enemy, from, every, count]) => ({ enemy, every, count, next: from })); this.boss = stage.boss ? { id: stage.boss[0], at: stage.boss[1] } : null;
   }
@@ -990,6 +998,15 @@ class Battle {
     this.units.push(new Unit({ team: 1, x: 100, y: Math.random(), lay: layOf(c.fish.id), stats: c.stats, look: c.look, atk: c.atk, skills: c.skills, grade: c.fish.grade, rarity: c.skin.r, kind: c.fish.id, gen: c.gen, fry: c.fry })); return true;
   }
   emit(k, v) { this.on?.(k, v); }
+  /* 물살(stage.flow): 잔잔함 → 순류(적 기지 쪽) → 잔잔함 → 역류 순서로 되풀이합니다. 아군과 적을 똑같이 밀고, 바닥층과 보스는 덜 밀립니다.
+     수달은 떠밀리지 않고 헤엄 속도만 달라집니다. dir: 지금 방향, next: 다음 방향, v: 서서히 바뀌는 세기 -1~1 */
+  current(dt) {
+    const w = this.flow; if (!w) return; const F = this.stage.flow, R = RULES.flow; w.left -= dt;
+    if (!w.dir && !w.told && w.left <= R.warn) { w.told = 1; this.emit('flowWarn', w.next); }
+    if (w.left <= 0) { if (w.dir) { w.next = -w.dir; w.dir = 0; w.told = 0; w.left = F.still; } else { w.dir = w.next; w.left = F.dur; this.emit('flow', w.dir); } }
+    w.v += clamp(w.dir - w.v, -1.4 * dt, 1.4 * dt);
+    if (w.v) for (const u of this.units) if (!u.dead) u.x = clamp(u.x + w.v * F.pow * (u.lay ? R.floor : 1) * (u.boss ? R.boss : 1) * dt, 100, this.W - 100);
+  }
   /* 전투가 길어질수록 산소 회복량과 최대치가 저절로 늘어납니다. */
   tide() { const T = RULES.tide, k = Math.min(1, this.t / T.time); this.oxyRegen = this.regen0 * (1 + T.pct * k); this.oxyMax = RULES.oxygen.max + Math.round(T.max * k); }
   cast(i) {
@@ -1102,7 +1119,7 @@ class Battle {
   }
   step(dt) {
     if (this.over) return this.stepFx(dt);
-    this.t += dt; this.tide(); this.oxygen = Math.min(this.oxyMax, this.oxygen + this.oxyRegen * dt); this.mana = Math.min(this.hero.stats.mana, this.mana + this.hero.stats.manaRegen * dt);
+    this.t += dt; this.tide(); this.current(dt); this.oxygen = Math.min(this.oxyMax, this.oxygen + this.oxyRegen * dt); this.mana = Math.min(this.hero.stats.mana, this.mana + this.hero.stats.manaRegen * dt);
     for (const c of this.deck) c.cd = Math.max(0, c.cd - dt); for (const s of this.skills) s.cd = Math.max(0, s.cd - dt);
     for (const w of this.waves) if (this.t >= w.next) { for (let i = 0; i < w.count; i++) this.spawnEnemy(w.enemy); w.next = this.t + w.every / (1 + Math.min(this.t / 140, 2)); }
     if (this.t >= this.raidT) this.raid();
@@ -1113,7 +1130,7 @@ class Battle {
     if ((h.poseT -= dt) <= 0) h.pose = ''; if (this.pend && (this.pend.t -= dt) <= 0) { const s = this.pend.s; this.pend = null; if (this.heroDown <= 0) this.release(s); }
     if (this.heroDown > 0) { this.pend = null; this.heroDown -= dt; if (this.heroDown <= 0) { h.hp = h.maxHp; h.x = 130; } }
     else {
-      if (this.heroDir) { this.heroFace = this.heroDir; h.x = clamp(h.x + this.heroDir * h.stats.moveSpeed * dt, 70, this.W - 130); } h.phase += dt * (this.heroDir || this.heroDirY ? 13 : 4);
+      if (this.heroDir) { this.heroFace = this.heroDir; h.x = clamp(h.x + this.heroDir * h.stats.moveSpeed * (1 + (this.flow ? this.flow.v * this.heroDir * RULES.flow.hero : 0)) * dt, 70, this.W - 130); } h.phase += dt * (this.heroDir || this.heroDirY ? 13 : 4);
       if (this.heroDirY) { h.y = clamp(h.y + this.heroDirY * .95 * dt, 0, 1); h.holdY = 2.5; } else h.holdY = Math.max(0, h.holdY - dt);   // 위아래로 직접 움직이면 잠시 그 높이를 지킵니다
       h.hurt = Math.max(0, (h.hurt || 0) - dt); if (!h.hurt) h.hp = Math.min(h.maxHp, h.hp + 20 * dt);
       h.atkCd = Math.max(0, h.atkCd - dt * h.stats.attackSpeed); const t = this.target(h), gy = t && !t.isBase ? (t.lay ? 0 : t.y) : .1; if (!h.holdY) h.y += clamp(gy - h.y, -.8 * dt, .8 * dt);
@@ -1697,9 +1714,15 @@ class Renderer {
     const c = this.c, s = this.scene, { vw, vh, gy } = this; c.drawImage(s.water, 0, 0);
     c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++) { const x = ((i * 170 - cam * .2) % 1020 + 1020) % 1020 - 150 + Math.sin(t * .35 + i) * 14, w = 26 + i % 3 * 16; c.fillStyle = `rgba(255,255,235,${.1 + .05 * Math.sin(t * .8 + i * 2)})`; for (let y = 0; y < gy; y += 2) c.fillRect(Math.round(x - y * .42), y, w + Math.round(y * .16), 2); } c.globalCompositeOperation = 'source-over';
     for (const r of s.ridge) c.drawImage(r.cv, -Math.round(cam * r.par), 0);
-    c.save(); c.translate(-cam, 0); for (const p of s.spots) { const x = Math.round(p.x); if (x > cam - 60 && x < cam + vw + 60) c.drawImage(s.plants[p.v][Math.floor(t * 3 + p.o) % 8], x - 30, gy - 88); } c.drawImage(s.floor, 0, gy - 78);
+    c.save(); c.translate(-cam, 0); for (const p of s.spots) { const x = Math.round(p.x); if (x > cam - 60 && x < cam + vw + 60) { const im = s.plants[p.v][Math.floor(t * 3 + p.o) % 8]; if (!this.lean) c.drawImage(im, x - 30, gy - 88); else { c.save(); c.translate(x, gy + 8); c.transform(1, 0, -this.lean, 1, 0, 0); c.drawImage(im, -30, -96); c.restore(); } } } c.drawImage(s.floor, 0, gy - 78);
     // 바닥에 어른거리는 물결 빛
     c.globalAlpha = .3; c.fillStyle = '#ffffff'; for (let i = 0; i < 40; i++) { const x = (i * 97 + Math.sin(t * .7 + i) * 16) % s.floor.width; if (x > cam - 30 && x < cam + vw + 30) c.fillRect(Math.round(x), gy + 4 + i * 7 % 26, 8 + Math.round(6 * Math.sin(t + i * 1.7)), 1); } c.globalAlpha = 1; c.restore();
+  }
+  /* 물살: 물줄기가 흐르는 쪽으로 지나가고 수초가 눕습니다. 순류는 흰 하늘색, 역류는 노란빛입니다. */
+  streams(b) {
+    const v = b.flow?.v || 0; if (!v) return; const c = this.c, { vw, gy } = this, top = this.top + 26, h = gy - top, col = v > 0 ? '#f4ffff' : '#fff0b8', dk = v > 0 ? '#1c6c88' : '#7a4210';
+    for (let i = 0; i < 40; i++) { const L = 22 + hash(i, 1) * 46, sp = .7 + hash(i, 2) * .7, span = vw + 140, x = (((hash(i, 3) * span + (this.flowX || 0) * sp) % span) + span) % span - 70, y = top + hash(i, 4) * h + Math.sin(x * .02 + i) * 4; const a = Math.abs(v) * (.38 + hash(i, 5) * .4), th = i % 3 ? 1 : 2; for (let q = 0; q < L; q += 6) { const X = Math.round(x + q), Y = Math.round(y + Math.sin((x + q) * .045 + i) * 2.5), e = Math.min(1, (v > 0 ? q + 6 : L - q) / L * 1.6); c.globalAlpha = a * e * .45; c.fillStyle = dk; c.fillRect(X, Y + th, 6, 1); c.globalAlpha = a * e; c.fillStyle = col; c.fillRect(X, Y, 6, th); } }
+    c.globalAlpha = 1;
   }
   bubbles(t) { const c = this.c; c.fillStyle = '#ffffffb0'; for (let i = 0; i < 18; i++) { const x = (i * 89 + Math.sin(t + i) * 5) % this.vw, y = this.vh - ((t * (10 + i % 5 * 4) + i * 67) % this.vh), r = 1 + (i % 3 > 1); c.fillRect(Math.round(x), Math.round(y), r, r); } }
   sprite(f, x, y, dir, foe = 0, halo = .8) { const c = this.c; c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(dir, 1); if (halo) { c.globalAlpha = halo; c.drawImage(haloOf(f.cv, foe), -Math.round(f.ax) - 1, -Math.round(f.ay) - 1); c.globalAlpha = 1; } c.drawImage(f.cv, -Math.round(f.ax), -Math.round(f.ay)); c.restore(); }
@@ -1721,7 +1744,7 @@ class Renderer {
     if (!this.vw) this.fit(); if (!this.vw) return; if (!this.scene || this.scene.id !== b.stage.id) this.scene = this.build(b.stage);
     const c = this.c, s = this.scene, { vw, vh, gy } = this, W = b.W, h = b.hero; c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0);
     this.camF = clamp((this.camF ?? 0) + (clamp(h.x - vw * .34, 0, W - vw) - (this.camF ?? 0)) * Math.min(1, dt * 6), 0, W - vw); const cam = this.cam = Math.round(this.camF);
-    this.shake = Math.max(0, (this.shake || 0) - dt * 14); const sh = REDUCE ? 0 : Math.round(Math.sin(b.t * 90) * this.shake); this.backdrop(b.stage, b.t, cam); c.save(); c.translate(-cam, sh);
+    const fv = b.flow?.v || 0; this.lean = fv * .42; this.flowX = (this.flowX || 0) + fv * dt * (REDUCE ? 60 : 210); this.shake = Math.max(0, (this.shake || 0) - dt * 14); const sh = REDUCE ? 0 : Math.round(Math.sin(b.t * 90) * this.shake); this.backdrop(b.stage, b.t, cam); this.streams(b); c.save(); c.translate(-cam, sh);
     this.base(b, b.baseA, s.a, 1); this.base(b, b.baseB, s.b, -1);
     if (b.heroDown <= 0) { c.globalAlpha = .16; oval(c, h.x, gy + 9, 30, 3, '#2a4a50', 2); c.globalAlpha = 1; }
     this.texts = []; for (const u of [...b.units].sort((p, q) => q.y - p.y)) if (u.x > cam - 160 && u.x < cam + vw + 160) this.unit(u, b);
@@ -1845,7 +1868,7 @@ const Snd = {
       case 'die': T(500 * r, .16, { type: 'triangle', v: .2, to: 160 }); T(900, .06, { type: 'sine', v: .12, at: .1, to: 1500 }); break; case 'bossDie': T(180, .8, { type: 'sawtooth', v: .3, to: 40 }); N(.7, { v: .4, f: 700, to: 100, type: 'lowpass' }); break;
       case 'cast': if (['pebbleRain', 'quake', 'anchorDrop'].includes(v)) { for (const a of [0, .12, .26]) { T(120 * r, .3, { type: 'sine', v: .6, to: 40, at: a }); N(.2, { v: .35, f: 400, to: 160, at: a }); } } else if (['bigWave', 'whirl', 'spout'].includes(v)) { N(.9, { v: .5, f: 300, to: 2200, q: .5 }); T(90, .7, { type: 'sine', v: .4, to: 180 }); } else if (v === 'spear' || v === 'waveSlash') { N(.3, { v: .4, f: 1200, to: 6000, q: 2 }); T(500, .2, { type: 'sawtooth', v: .16, to: 1400 }); } else if (v === 'lotusHeal' || v === 'glare') arp([659, 880, 1047, 1319], .07, { type: 'sine' }); else if (v === 'waterCannon') { N(.55, { v: .55, f: 500, to: 2600, q: .6 }); T(120, .4, { type: 'sine', v: .4, to: 60 }); } else if (v === 'bubbleShield') arp([523, 659, 784, 1047], .05, { type: 'sine' }); else for (const a of [0, .13, .26, .33]) T(130, .16, { type: 'sine', v: .6, to: 60, at: a }); break;
       case 'charge': T(260, .24, { type: 'sine', v: .32, to: v === 'warDrum' ? 700 : 1100 }); N(.22, { v: .12, f: 600, to: 2600 }); break; case 'clean': for (const a of [0, .2, .4, .6, .8]) N(.14, { v: .22, f: 2400 * r, to: 3600, q: 2, at: a }); break; case 'eat': for (const a of [0, .3, .7]) T(520 * r, .07, { type: 'sine', v: .24, to: 1200, at: a }); break;
-      case 'pump': arp([392, 523, 659], .06); N(.2, { v: .15, f: 600, to: 1800 }); break; case 'fall': T(400, .5, { type: 'triangle', v: .35, to: 90 }); break; case 'boss': for (const a of [0, .32, .64]) { T(110, .28, { type: 'sawtooth', v: .3, at: a, to: 98 }); T(116, .28, { type: 'square', v: .14, at: a }); } break;
+      case 'pump': arp([392, 523, 659], .06); N(.2, { v: .15, f: 600, to: 1800 }); break; case 'fall': T(400, .5, { type: 'triangle', v: .35, to: 90 }); break; case 'flowWarn': T(v > 0 ? 440 : 392, .14, { type: 'triangle', v: .22, to: v > 0 ? 587 : 294 }); T(v > 0 ? 587 : 294, .18, { type: 'triangle', v: .2, at: .16 }); break; case 'flow': N(1.1, { v: .16, f: v > 0 ? 400 : 1500, to: v > 0 ? 1700 : 350 }); break; case 'boss': for (const a of [0, .32, .64]) { T(110, .28, { type: 'sawtooth', v: .3, at: a, to: 98 }); T(116, .28, { type: 'square', v: .14, at: a }); } break;
       case 'win': arp([523, 659, 784, 1047, 784, 1047, 1319], .11, { type: 'square', v: .2 }); arp([262, 330, 392, 523], .22, { v: .3 }); break; case 'lose': arp([392, 349, 311, 262, 196], .17, { type: 'triangle' }); break;
       case 'star': T(880, .3, { type: 'triangle', v: .36 }); T(1320, .35, { type: 'triangle', v: .28, at: .07 }); break; case 'level': arp([523, 659, 784, 1047, 1319], .06, { type: 'square', v: .18 }); break; case 'feed': T(300, .06, { v: .2, to: 520, type: 'triangle' }); T(380, .06, { v: .2, to: 640, type: 'triangle', at: .08 }); break;
       case 'skin': N(.4, { v: .18, f: 800, to: 5000, q: 2 }); arp([784, 988, 1175, 1568], .07, { type: 'sine', v: .24 }); break; case 'hatch': N(.05, { v: .3, f: 3000 }); N(.05, { v: .3, f: 2400, at: .13 }); arp([659, 880, 1175], .08, { at: .3, type: 'sine' }); break;
@@ -2269,7 +2292,7 @@ class Tank {
 
 /* ═══════════════ 10. 저장과 성장 ═══════════════ */
 const $ = id => document.getElementById(id), KEY = 'freshwater-guard.v3', NST = DATA.stages.length; DATA.endless.waves && (STAGE.s0 = DATA.endless);
-const blank = all => ({ all, lv: 1, xp: 0, cleared: 0, stars: {}, pearls: all ? 99999 : RULES.start.pearls, food: all ? 99999 : 80, scales: all ? 99999 : 0, own: [], skins: {}, deck: [...RULES.start.fish], gear: { weapon: 'pebble_baton', armor: 'waterweed_cloak', accessory: 'amazon_totem' }, gears: [], met: {}, ver: 7, coach: all ? 9 : 0, had: [], tank: 0, shape: -1, keep: [...RULES.start.fish], out: [], sand: 'gold', back: 'clear', sands: ['none', 'gold'], backs: ['clear'], decos: { vallis: 1 }, place: [{ id: 'vallis', x: .2, d: .7, r: 0 }], health: 70, algae: 0, filter: 'none', filters: ['none'], light: 'room', lights: ['room'], pets: [], meal: '', mealN: 0, stage: 's1', pity: 0, fish: {}, day: '', prog: {}, got: [], best: 0, tut: 0 });
+const blank = all => ({ all, lv: 1, xp: 0, cleared: 0, stars: {}, pearls: all ? 99999 : RULES.start.pearls, food: all ? 99999 : 80, scales: all ? 99999 : 0, own: [], skins: {}, deck: [...RULES.start.fish], gear: { weapon: 'pebble_baton', armor: 'waterweed_cloak', accessory: 'amazon_totem' }, gears: [], met: {}, ver: 7, coach: all ? 9 : 0, had: [], tank: 0, shape: -1, keep: [...RULES.start.fish], out: [], sand: 'gold', back: 'clear', sands: ['none', 'gold'], backs: ['clear'], decos: { vallis: 1 }, place: [{ id: 'vallis', x: .2, d: .7, r: 0 }], health: 70, algae: 0, filter: 'none', filters: ['none'], light: 'room', lights: ['room'], pets: [], meal: '', mealN: 0, stage: 's1', pity: 0, fish: {}, seen: {}, day: '', prog: {}, got: [], best: 0, tut: 0 });
 const db = { real: blank(false), test: blank(true), useTest: false, opt: { bgm: .6, sfx: .8, view: 'full', story: false } };
 const load = (to, o) => { if (o) for (const k in to) if (typeof o[k] === typeof to[k]) to[k] = o[k]; };
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'), v2 = !o && JSON.parse(localStorage.getItem('freshwater-guard.v2') || 'null'); if (o) { load(db.real, o.real); load(db.test, o.test); db.useTest = !!o.useTest; load(db.opt, o.opt); } else if (v2) for (const k of ['cleared', 'pearls', 'scales', 'own', 'pity']) if (typeof v2[k] === typeof db.real[k]) db.real[k] = v2[k]; } catch { /* 저장소를 못 쓰면 새로 시작 */ }
@@ -2401,13 +2424,13 @@ function endTrial(yes) {
 }
 function drawMap() {
   const s = STAGE[save.stage], i = idx(s.id), end = s.endless, st = save.stars[s.id] || 0, W = 68, pos = q => [44 + q * W, 44 + Math.round(Math.sin(q * 1.15) * 13)], n = NST + 1;
-  $('banner').innerHTML = `<button data-go="-1" aria-label="이전 스테이지" ${i === 0 ? 'disabled' : ''}>◀</button><div><small>${end ? '무한 도전' : `스테이지 ${i + 1} / ${NST}`}</small><h2>${s.name}</h2><small>${end ? `최고 기록 ${mmss(save.best)}` : `권장 물고기 Lv.${recLv(i)}`}</small></div><button data-go="1" aria-label="다음 스테이지" ${end || !(i + 1 < NST ? openStage(i + 1) : save.all || save.cleared >= DATA.endless.need) ? 'disabled' : ''}>▶</button>`;
+  $('banner').innerHTML = `<button data-go="-1" aria-label="이전 스테이지" ${i === 0 ? 'disabled' : ''}>◀</button><div><small>${end ? '무한 도전' : `스테이지 ${i + 1} / ${NST}`}</small><h2>${s.name}</h2><small>${end ? `최고 기록 ${mmss(save.best)}` : `권장 물고기 Lv.${recLv(i)}${s.flow ? ' · <span class="fl">물살</span>' : ''}`}</small></div><button data-go="1" aria-label="다음 스테이지" ${end || !(i + 1 < NST ? openStage(i + 1) : save.all || save.cleared >= DATA.endless.need) ? 'disabled' : ''}>▶</button>`;
   $('trail').style.width = 88 + (n - 1) * W + 'px'; const pts = [...Array(n)].map((_, q) => pos(q).join()).join(' ');
   $('trail').innerHTML = `<svg width="${88 + (n - 1) * W}" height="88" shape-rendering="crispEdges"><polyline points="${pts}" fill="none" stroke="#5fb8c4" stroke-width="6" stroke-dasharray="6 8"/></svg>` + DATA.stages.map((q, j) => `<button class="node ${j < save.cleared || save.stars[q.id] ? 'done' : ''} ${q.boss ? 'boss' : ''}" style="left:${pos(j)[0]}px;top:${pos(j)[1]}px" data-stage="${q.id}" aria-pressed="${q === s}" aria-label="${j + 1}. ${q.name}${q.boss ? ' (보스)' : ''}" ${openStage(j) ? '' : 'disabled'}>${j + 1}${save.stars[q.id] ? starsHTML(save.stars[q.id]) : ''}</button>`).join('') + `<button class="node" style="left:${pos(NST)[0]}px;top:${pos(NST)[1]}px" data-stage="s0" aria-pressed="${!!end}" aria-label="끝없는 급류" ${save.all || save.cleared >= DATA.endless.need ? '' : 'disabled'}>${icon('wave')}</button>`;
   const at = $('trail').querySelector('[aria-pressed=true]'); $('path').scrollTo({ left: at.offsetLeft - $('path').clientWidth / 2, behavior: 'smooth' });
   const foes = [...new Set([...(s.boss ? [s.boss[0]] : []), ...s.waves.map(w => w[0])])];
   $('brief').classList.toggle('many', foes.length > 5); $('brief').innerHTML = `<div id="foes">${foes.slice(0, foes.length > 8 ? 7 : 8).map(f => `<div class="foe ${ENEMY[f].boss ? 'boss' : ''}">${artBox('foe/' + f)}${ENEMY[f].name.length === 4 ? ENEMY[f].name.replace(/^../, '$&<wbr>') : nm(ENEMY[f].name).replace('초롱아귀', '초롱<wbr>아귀').replace('나폴레옹', '나폴<wbr>레옹')}${ENEMY[f].floor ? '<i>바닥</i>' : ''}</div>`).join('')}${foes.length > 8 ? `<div class="foe more"><b>+${foes.length - 7}</b>종 더</div>` : ''}</div><div id="goals">${end ? '<span>적이 갈수록 강해집니다.</span><span>오래 버틸수록 먹이를 많이 얻습니다.</span>' : [[1, '승리'], [2, '기지 체력 70% 이상'], [4, '수달이 쓰러지지 않기']].map(([b, t]) => `<span class="${st & b ? 'on' : 'off'}">${icon('star')} ${t}</span>`).join('')}</div>
-    ${save.algae >= 40 || save.health < 20 ? `<button id="care" data-tab="home">${icon(save.algae >= 40 ? 'algae' : 'health')}${save.algae >= 40 ? '이끼 때문에 전투 시야가 흐립니다. 청소하기' : '물고기 건강이 나빠 능력치가 떨어졌습니다. 사료 주기'}</button>` : save.deck.some(f => FLOOR.has(f)) || save.cleared < 1 ? '' : '<button id="care" data-tab="fish">바닥을 비우면 적이 몰려와 기지를 파냅니다. 바닥 물고기를 넣으세요</button>'}<div class="deck">${deckHTML()}</div><div id="gorow"><button class="btn alt" id="toDeck">덱 편성</button><button class="btn go" id="go" ${save.deck.length ? '' : 'disabled'}>${icon('swords')}출격</button></div>`;
+    ${save.algae >= 40 || save.health < 20 ? `<button id="care" data-tab="home">${icon(save.algae >= 40 ? 'algae' : 'health')}${save.algae >= 40 ? '이끼 때문에 전투 시야가 흐립니다. 청소하기' : '물고기 건강이 나빠 능력치가 떨어졌습니다. 사료 주기'}</button>` : save.deck.some(f => FLOOR.has(f)) || save.cleared < 1 ? '' : '<button id="care" data-tab="fish">바닥을 비우면 적이 몰려와 기지를 파냅니다. 바닥 물고기를 넣으세요</button>'}${s.flow ? `<p id="flowNote">${icon('wave')}<span>순류에 밀어붙이고, 역류에는 바닥 물고기로 버티세요</span></p>` : ''}<div class="deck">${deckHTML()}</div><div id="gorow"><button class="btn alt" id="toDeck">덱 편성</button><button class="btn go" id="go" ${save.deck.length ? '' : 'disabled'}>${icon('swords')}출격</button></div>`;
   const prev = Object.fromEntries(crew.map(c => [c.f, c])); crew = save.deck.map(f => { const look = lookOf(FISH[f], skinOf(FISH[f], equipped(f))), p = prev[f]; return Object.assign(p || { f, ph: Math.random() * 6 }, { look, gen: rec(f).gen, atk: resolveFish(f, equipped(f)).atk }); });
 }
 const deckHTML = () => [...Array(RULES.maxDeck)].map((_, i) => save.deck[i] ? cardHTML(save.deck[i], { v: 'mini', attrs: 'data-in="deck"' }) : '<button class="empty" data-empty aria-label="빈칸">+</button>').join('');
@@ -2608,7 +2631,8 @@ function startBattle() {
   $('lobby').hidden = true; $('battle').hidden = false; paused = false; acc = 0; letGo(); held.moved = false; renderer.camF = 0; $('warn')?.remove(); Snd.music('battle');
   $('hand').innerHTML = battle.deck.map((d, i) => cardHTML(d.fish.id, { v: 'mini', attrs: `data-i="${i}" aria-label="${d.fish.name} 소환, 산소 ${d.stats.cost}, 단축키 ${i + 1}"` })).join(''); for (const el of $('hand').children) el.insertAdjacentHTML('beforeend', `<kbd>${el.dataset.i * 1 + 1}</kbd><span class="cool"></span>`); $('stTag').innerHTML = battle.stage.endless ? `<b>무한</b> ${battle.stage.name}` : `<b>${idx(battle.stage.id) + 1}스테이지</b> ${battle.stage.name}`; $('buffs').innerHTML = ''; $('buffs').dataset.k = ''; buffT = 0;
   $('skills').innerHTML = battle.skills.map((s, i) => `<button data-i="${i}" aria-label="${s.name}, 마나 ${s.mana}" title="${s.name}: ${s.desc}" class="${s.sp ? 'sp' : ''}">${icon(s.id)}${s.mana}<kbd>${'QWER'[i]}</kbd><span class="cool"></span></button>`).join('');
-  renderer.fit(); paintArt($('hand')); warm([...battle.deck.map(d => d.look), ...battle.waves.map(w => ENEMY[w.enemy].look), ...(battle.boss ? [ENEMY[battle.boss.id].look] : [])]); syncHud(); coach = null; if (save.coach < 2) startCoach(1);
+  renderer.fit(); paintArt($('hand')); warm([...battle.deck.map(d => d.look), ...battle.waves.map(w => ENEMY[w.enemy].look), ...(battle.boss ? [ENEMY[battle.boss.id].look] : [])]); $('flow').hidden = !battle.flow; $('stage').classList.toggle('fl', !!battle.flow); syncHud(); coach = null; if (save.coach < 2) startCoach(1);
+  if (battle.flow && !save.seen.flow) { save.seen.flow = 1; persist(); paused = true; dialog('물살이 흐릅니다', `${abil('wave', '순류 ▶▶', '적 기지 쪽으로 흐릅니다. 우리는 빨라지고 적은 밀려나니 이때 밀어붙이세요.')}${abil('whirl', '역류 ◀◀', '우리 기지 쪽으로 흐릅니다. 적이 빨라지니 산소를 모아 두었다가 막으세요.')}${abil('anchorDrop', '바닥 물고기', '바닥에 붙어 있어 물살에 덜 밀립니다. 적의 바닥 물고기도 같습니다.')}<p class="note">바뀌기 3초 전에 화면 위쪽에서 알려 줍니다.</p>`, [['시작하기', resume]]); }
 }
 /* 스프라이트를 전투 시작 직후 조금씩 미리 만들어 첫 등장 때 끊기지 않게 합니다. */
 let jobs = []; const warm = looks => { jobs = []; for (let i = 0; i < 8; i++) for (const l of looks) jobs.push([renderer.big(l), i]); };
@@ -2671,6 +2695,7 @@ function syncHud() {
   bar('hpA', b.baseA.hp, b.baseA.maxHp, '아군 ' + Math.ceil(b.baseA.hp)); if (end) bar('hpB', 1, 1, `적 강화 ×${(1 + b.t / 75).toFixed(1)}`); else bar('hpB', b.baseB.hp, b.baseB.maxHp, '적 ' + Math.ceil(b.baseB.hp)); bar('oxy', b.oxygen, b.oxyMax, `산소 ${Math.floor(b.oxygen)} / ${b.oxyMax}`); bar('mana', b.mana, b.hero.stats.mana, b.heroDown > 0 ? `수달 복귀 ${Math.ceil(b.heroDown)}초` : `마나 ${Math.floor(b.mana)}`); $('clock').textContent = mmss(b.t);
   b.deck.forEach((d, i) => { const el = $('hand').children[i], off = b.oxygen < d.stats.cost || d.cd > 0; if (el._off && !off) { el.classList.remove('ready'); void el.offsetWidth; el.classList.add('ready'); } el._off = off; el.classList.toggle('off', b.oxygen < d.stats.cost); el.lastElementChild.style.transform = `scaleY(${d.cd / d.stats.cooldown})`; }); b.skills.forEach((s, i) => { const el = $('skills').children[i]; el.disabled = b.mana < s.mana || b.heroDown > 0; el.lastElementChild.style.transform = `scaleY(${s.cd / s.cooldown})`; });
   if (Math.abs(b.t - buffT) >= .3 || !buffT) { buffT = b.t || .01; const L = activeBuffs(b), k = L.map(x => x[0].fish.id + x[1] + x[2]).join(), B = $('buffs'); if (B.dataset.k !== k) { B.dataset.k = k; B.innerHTML = L.map(([d, n, v]) => `<div>${artBox(d.fish.id + '/' + d.skin.id)}<span>${n}<b>${v}</b></span></div>`).join(''); paintArt(B); } $('stage').style.setProperty('--mm', Math.round((18 + renderer.top) * renderer.sc + 4) + 'px'); }
+  if (b.flow) { const w = b.flow, d = w.dir || w.next, soon = !w.dir && w.left <= RULES.flow.warn, n = d > 0 ? '순류 ▶▶' : '◀◀ 역류', sec = Math.max(1, Math.ceil(w.left)), s = w.dir ? `<b>${n}</b>${sec}초` : soon ? `<b>곧 ${n}</b>${sec}` : `잔잔한 물 · ${sec}초 뒤 ${d > 0 ? '순류' : '역류'}`, F = $('flow'); if (F.dataset.s !== s) { F.dataset.s = s; F.innerHTML = s; F.className = (w.dir || soon ? d > 0 ? 'go' : 'back' : '') + (soon ? ' soon' : ''); } }
   let tip = '';
   if (!tip && b.t - (b.floorTip ?? b.t) < 5 && b.units.some(u => u.team < 0 && u.lay && u.x < b.W * .72) && !b.units.some(u => u.team > 0 && u.lay)) tip = b.deck.some(d => FLOOR.has(d.fish.id)) ? '바닥 적이 지나갑니다! 바닥 물고기를 소환하세요' : '바닥 적이 지나갑니다! 물대포로 막고, 다음엔 덱에 바닥 물고기를 넣으세요', b.floorTip ??= b.t; if ($('tip').textContent !== tip) { $('tip').textContent = tip; $('tip').hidden = !tip; }
 }
@@ -2688,7 +2713,7 @@ function frame(now) {
 }
 
 /* ═══════════════ 첫 화면 · 이야기 · 튜토리얼 · 화면 비율 ═══════════════ */
-const VER = 'v8.0 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
+const VER = 'v8.1 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
 var intro = '', storyI = 0, storyT = 0, tCrew = [];   // intro: 'title' | 'story' | ''
 function showTitle() { intro = 'title'; $('intro').hidden = false; $('intro').className = 'title'; $('ver').textContent = VER; tCrew = save.deck.map(f => ({ f, ph: Math.random() * 6, gen: 0, look: lookOf(FISH[f], skinOf(FISH[f], equipped(f))) })); }
 function introNext() { Snd.init(); if (intro === 'title') { Snd.play('open'); return db.opt.story ? begin() : showStory(); } Snd.play('tab'); if (++storyI >= STORY.length) return endStory(); drawStoryText(); }
