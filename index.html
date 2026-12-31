@@ -302,6 +302,12 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
 .abils{display:grid;gap:8px}.mech{display:inline-block;background:#fff3b8;padding:0 6px;font-size:11px}
 @media(max-height:480px) and (orientation:landscape){.dlg:has(.abils){max-width:700px;padding:10px 14px 4px;gap:7px}.dlg:has(.abils) h2{font-size:21px}.dlg:has(.abils) .note{font-size:11px;line-height:1.35}.abils{grid-template-columns:1fr 1fr;gap:6px}.abils .abil{grid-template-columns:30px 1fr;gap:0 8px;padding:5px 8px;font-size:11px;line-height:1.35;align-content:start}.abils .abil .ic{width:30px;height:30px}.abils .abil b{font-size:13px}.dlg:has(.abils) .dbt{bottom:-4px;padding:3px 0 7px}}
 @media(max-height:320px) and (orientation:landscape){.dlg:has(.abils){padding:5px 10px 2px;gap:4px}.dlg:has(.abils) h2{font-size:16px;line-height:1.1}.abils{gap:4px}.abils .abil{grid-template-columns:24px 1fr;padding:3px 7px;font-size:10px;line-height:1.25}.abils .abil .ic{width:24px;height:24px}.abils .abil b{font-size:12px}.dlg:has(.abils) .note{display:none}.dlg:has(.abils) .dbt{padding:1px 0 5px}.dlg:has(.abils) .dbt .btn{min-height:32px;font-size:13px}}
+/* 교배 */
+.mates{display:flex;align-items:center;justify-content:center;gap:10px}.mates>i{font:400 20px/1 var(--t);color:var(--soft)}
+.mate{width:112px;border:3px solid var(--rc,#9cc0bc);background:#fff;padding:0;clip-path:var(--cut);display:grid;grid-template-rows:52px auto;text-align:center;flex:none}.mate .art{height:52px;background:#8fd8dc}.mate>i{font:400 28px/52px var(--t);color:var(--soft);background:#e4f2ee}.mate span{font-size:12px;line-height:1.25;padding:3px 4px 4px;word-break:keep-all}.mate[aria-pressed=true]{background:var(--sun)}
+.mkz{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px}.mkz .mate{width:92px}
+.odds{display:grid;gap:4px}.odds>div{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;background:#fff;padding-right:9px;font-size:13px;border-left:4px solid var(--rc,#9cc0bc)}.odds .art{height:32px;background:#8fd8dc}.odds em{font-style:normal;color:var(--rc);font-size:11px;margin-right:3px}.odds b{font:400 15px/1 var(--t)}.odds .non{grid-template-columns:1fr auto;padding:7px 9px}.odds span{word-break:keep-all}
+.brd .toggle{min-height:32px;padding:0 10px;font-size:12px}.brd .btn small{color:inherit;font-size:11px;margin-left:6px}
 /* 조이스틱과 급류 강화 */
 .stick{position:relative;touch-action:none;width:132px;height:84px;cursor:pointer}.stick canvas,.joy canvas{position:absolute;image-rendering:pixelated;pointer-events:none}.stick .jb{height:100%;aspect-ratio:1;left:50%;top:0;translate:-50% 0}.stick .jk{height:48%;aspect-ratio:1;left:50%;top:50%;translate:-50% -50%}.stick.on .jb{filter:brightness(1.2)}
 .joy{position:absolute;width:0;height:0;pointer-events:none;opacity:0;z-index:1}.joy.on{opacity:.62}.joy .jb{width:96px;height:96px;left:-48px;top:-48px}.joy .jk{width:50px;height:50px;left:-25px;top:-25px}
@@ -756,7 +762,7 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
   "maxLv": 20, "lvPct": 0.05, "lvCost": 0.02, "fryGames": 5, "fryHeal": 0.015, "feed": { "D": 1, "C": 1.3, "B": 1.6, "A": 2, "S": 2.5 },
   "care": { "D": 60, "C": 45, "B": 32, "A": 22, "S": 14 }, "maxGen": 5, "livePct": 0.04, "eggPct": 0.06, "hatch": 2,
   "live": ["guppy", "platy", "molly", "swordtail", "endler", "stingray"],
-  "heroMax": 20, "heroPct": 0.06, "heroAura": 0.005,
+  "breed": { "open": 10, "after": 1, "sure": 3, "pts": { "N": 0, "R": 1, "E": 2, "L": 3, "X": 3 }, "mix": 1, "r": [0.3, 0.05], "e": [0.04, 0.04], "over": 0.25, "tone": 0.13, "same": 3, "done": 10 }, "heroMax": 20, "heroPct": 0.06, "heroAura": 0.005,
   "gift": { "pearls": [40, 10], "food": 40, "big": { "5": { "pearls": 150, "scales": 40 }, "10": { "pearls": 400, "scales": 100 }, "15": { "pearls": 300, "scales": 120 }, "20": { "pearls": 500, "scales": 200 } } }
 },
 
@@ -1017,7 +1023,7 @@ class Battle {
     this.stage = stage; this.W = R.worldWidth; this.t = 0; this.over = null; this.units = []; this.shots = []; this.fx = []; this.kills = 0;
     this.oxygen = applyGear({ oxygenStart: R.oxygen.start }, 'economy', gear).oxygenStart; this.met = {}; this.pend = null; this.oxyMax = R.oxygen.max; this.oxyRegen = applyGear({ oxygenRegen: R.oxygen.regen }, 'economy', gear).oxygenRegen;
     const fam = activeFam(loadout.map(d => d.fish)); this.fam = fam; this.on = null; this.numT = 0; this.used = {}; this.falls = 0; this.regen0 = this.oxyRegen; this.nextBoss = 80;
-    this.deck = loadout.map(d => ({ ...resolveFish(d.fish, d.skin, gear, { lv: d.lv, gen: d.gen, fam, home: d.home }), cd: 0, gen: d.gen || 0, lv: d.lv || 1, fry: d.fry > 0 }));
+    this.deck = loadout.map(d => ({ ...resolveFish(d.fish, d.skin, gear, { lv: d.lv, gen: d.gen, fam, home: d.home }), cd: 0, gen: d.gen || 0, lv: d.lv || 1, fry: d.fry > 0, fryL: d.fryK ? lookOf(FISH[d.fish], skinOf(FISH[d.fish], d.fryK)) : null }));
     const base = (team, x, hp) => ({ isBase: true, team, x, y: 0, r: 50, hp, maxHp: hp, buff: freshBuff(), skills: [], flash: 0 });
     this.baseA = base(1, 60, 1500); this.baseB = base(-1, this.W - 60, stage.hp);
     let hk = 1 + GROW.heroPct * (heroLv - 1);
@@ -1032,7 +1038,7 @@ class Battle {
   deploy(i) {
     const c = this.deck[i]; if (!c || this.over || c.cd > 0 || this.oxygen < c.stats.cost) return false;
     this.oxygen -= c.stats.cost; c.cd = c.stats.cooldown; this.used[c.fish.id] = (this.used[c.fish.id] || 0) + 1; this.emit('deploy');
-    for (let k = c.fish.b.cost < 45 && Math.random() < .3 * (this.bn.swarm || 0) ? 2 : 1; k--;) this.units.push(new Unit({ team: 1, x: 100 - k * 14, y: Math.random(), lay: layOf(c.fish.id), stats: c.stats, look: c.look, atk: c.atk, skills: c.skills, grade: c.fish.grade, rarity: c.skin.r, kind: c.fish.id, gen: c.gen, fry: c.fry })); return true;
+    for (let k = c.fish.b.cost < 45 && Math.random() < .3 * (this.bn.swarm || 0) ? 2 : 1; k--;) this.units.push(new Unit({ team: 1, x: 100 - k * 14, y: Math.random(), lay: layOf(c.fish.id), stats: c.stats, look: c.look, atk: c.atk, skills: c.skills, grade: c.fish.grade, rarity: c.skin.r, kind: c.fish.id, gen: c.gen, fry: c.fry, fryL: c.fryL })); return true;
   }
   emit(k, v) { this.on?.(k, v); }
   /* 덱과 이미 나와 있는 아군의 능력치를 함께 올립니다(같은 stats 객체를 씁니다). */
@@ -1985,7 +1991,7 @@ class Renderer {
     let ty = 0; if (a && m.x > 0 && STYLES[a.style].type === 'melee' && !u.lay) ty = clamp((this.yOf(a.target, u) - y0) * Math.min(1, m.x / Math.max(12, a.dist)), -26, 26);   // 달려들 때 상대의 몸 높이로 파고듭니다
     const x = Math.round(u.x + ((m.x || 0) - (L.len - u.look.len) * .5) * u.team), y =   /* 코끝 자리는 그대로 두고 몸만 뒤로 키웁니다 */ Math.round(y0 + ty + (m.y || 0) + (u.lay ? 0 : Math.sin(u.phase * .35) * 2));
     c.globalAlpha = .16; oval(c, x, this.gy + 9 + u.y * 10, L.len * .42, 2, '#2a4a50', 2); c.globalAlpha = 1;
-    if (u.fry) { const n = Math.min(5, 2 + (u.gen || 1)); for (let q = 0; q < n; q++) this.sprite(frameOf(fryOf(L), (fr + q * 3) % 8), x - u.team * (L.len * .5 + 21 + q * 8), y + Math.sin(u.phase + q * 2) * 3 + [-7, 7, 0, -10, 10][q], u.team); const z = (b.t * .7 + u.off * 9 + 9) % 1; if (u.hp < u.maxHp && z < .6) { c.globalAlpha = 1 - z; c.fillStyle = '#7af08a'; const X = Math.round(x + u.off * 60), Y = Math.round(y - f.up - 2 - z * 14); c.fillRect(X - 2, Y, 5, 1); c.fillRect(X, Y - 2, 1, 5); c.globalAlpha = 1; } }   // 치어 동행: 뒤따르며 회복
+    if (u.fry) { const n = Math.min(5, 2 + (u.gen || 1)); for (let q = 0; q < n; q++) this.sprite(frameOf(fryOf(u.fryL || L), (fr + q * 3) % 8), x - u.team * (L.len * .5 + 21 + q * 8), y + Math.sin(u.phase + q * 2) * 3 + [-7, 7, 0, -10, 10][q], u.team); const z = (b.t * .7 + u.off * 9 + 9) % 1; if (u.hp < u.maxHp && z < .6) { c.globalAlpha = 1 - z; c.fillStyle = '#7af08a'; const X = Math.round(x + u.off * 60), Y = Math.round(y - f.up - 2 - z * 14); c.fillRect(X - 2, Y, 5, 1); c.fillRect(X, Y - 2, 1, 5); c.globalAlpha = 1; } }   // 치어 동행: 뒤따르며 회복
     if (m.dash) { c.globalAlpha = .28; for (const q of [14, 26]) { c.save(); c.translate(x - q * u.team, y); c.scale(u.team, 1); c.drawImage(f.cv, -f.ax, -f.ay); c.restore(); } c.globalAlpha = 1; }
     if (u.buff.hero > 0) for (let i = 0; i < 3; i++) { const z = (b.t * .8 + i / 3 + u.off * 9) % 1; if (z > .7) continue; const X = Math.round(x + (hash(i, Math.floor(u.off * 999)) - .5) * L.len * .9), Y = Math.round(y + f.dn * .6 - z * (f.up + f.dn + 8)); c.fillStyle = z < .35 ? '#fff6b8' : '#ffd24a'; c.fillRect(X, Y - 1, 1, 3); c.fillRect(X - 1, Y, 3, 1); }   // 수달 곁에서 강해진 물고기는 반짝입니다
     if (u.rarity === 'L') { c.globalAlpha = .5 + .3 * Math.sin(b.t * 5); for (let i = 0; i < 5; i++) { const p = b.t * 1.4 + i * 1.257; c.fillStyle = '#fff2a0'; c.fillRect(Math.round(x + Math.cos(p) * L.len * .62), Math.round(y + Math.sin(p) * L.len * .32), 2, 2); } c.globalAlpha = 1; }
@@ -2470,7 +2476,7 @@ const artBox = key => `<div class="art"><canvas data-art="${key}"></canvas></div
 const CUT = /(.)(대형메기|물달팽이|테트라|다니오|도라스|구라미|고스트|뱀장어|오징어|비늘돔|놀래기|가오리|테루스|스트루스|게이터가|고기|로치|상어|피시|아귀|잉어|노즈|테일|마니|루파|루쿠|커스|러스|보라|트라|와나|토사|자바리|랑어|아리|감펭|화돔|케리)$/, nm = s => /\s/.test(s) ? s.replace(/ (\S)$/, '&nbsp;$1').replace('보에세마니', '보에세<wbr>마니') : s.length < 5 && !/트라$/.test(s) ? s : s.replace(CUT, '$1<wbr>$2');
 function cardHTML(f, { v = 'tile', tag = 'button', attrs = '', cls = '', skin = equipped(f), full = false } = {}) {
   const F = FISH[f], own = full || hasFish(f), g = growOf(f), r = resolveFish(f, skin, gearIds(), g), rec = save.fish[f] || {};
-  const badge = !own ? '' : rec.egg ? `<span class="badge egg" title="알: 전투 ${rec.egg}번 뒤 부화">${icon('egg', '알')}${rec.egg}</span>` : rec.fry > 0 ? `<span class="badge" title="치어가 앞으로 ${rec.fry}게임 동안 따라다닙니다">${icon('fry', '치어 동행')}${rec.fry}판</span>` : g.gen ? `<span class="badge" title="${g.gen}세대">${g.gen}세대</span>` : '', label = own ? F.name : unlocked(f) ? '어항 대기' : lockText(F).replace('스테이지', '<wbr>스테이지');
+  const badge = !own ? '' : rec.egg ? `<span class="badge egg" title="전투 ${rec.egg}번 뒤에 태어납니다">${icon(isLive(f) ? 'fry' : 'egg', '태어나기까지')}${rec.egg}</span>` : save.fish[f] && breedWait(f) && !pairOf(f) ? `<span class="badge" title="부모를 고르면 교배를 시작합니다">${icon('fry')}교배</span>` : rec.fry > 0 ? `<span class="badge" title="치어가 앞으로 ${rec.fry}게임 동안 따라다닙니다">${icon('fry', '치어 동행')}${rec.fry}판</span>` : g.gen ? `<span class="badge" title="${g.gen}세대">${g.gen}세대</span>` : '', label = own ? F.name : unlocked(f) ? '어항 대기' : lockText(F).replace('스테이지', '<wbr>스테이지');
   /* 폰 도감: 전투 카드처럼 그림 위에 아무것도 얹지 않습니다. */
   if (v === 'dex') return `<${tag} class="card mini dex ${cls} ${own ? '' : unlocked(f) ? 'wait' : 'locked'}" data-grade="${F.grade}" data-fish="${f}" ${attrs}><span class="mh"><span class="grade">${F.grade}</span>${FLOOR.has(f) ? '<span class="flr">바닥</span>' : ''}${own ? reachHTML(r) : ''}</span><div class="art"><canvas data-art="${f}/${skin}"></canvas>${badge}</div><span class="mf">${own ? `<span class="lv">Lv${g.lv}</span><span class="cost">${r.stats.cost}</span>` : ''}</span><span class="name">${own ? nm(label) : label}</span></${tag}>`;
   /* 전투 카드: 글자는 그림 위아래 줄에만 두고 그림에는 아무것도 겹치지 않습니다. */
@@ -2500,7 +2506,7 @@ function paintArt(root) {
 /* 상세 화면의 큰 수조: 헤엄, 공격 시범, 스킨 변신, 새끼·알 표시 */
 class Tank {
   constructor(cv) { this.cv = cv; this.t = 0; this.sp = []; this.ph = 0; }
-  set(look, o = {}) { Object.assign(this, { look, old: null, act: null, gen: 0, egg: 0, atk: 'bite', grade: 'D' }, o); }
+  set(look, o = {}) { Object.assign(this, { look, old: null, act: null, gen: 0, egg: 0, fryL: null, atk: 'bite', grade: 'D' }, o); }
   swap(look, r, atk) { this.old = this.look; this.look = look; this.atk = atk; this.sw = 0; this.r = r; this.act = null; }
   attack() { if (!this.act && !this.old) { this.act = { k: 0 }; Snd.play('hit', this.atk); } }
   spark(x, y, cols, n, v = 40) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, q = v * (.3 + Math.random()); this.sp.push({ x, y, vx: Math.cos(a) * q, vy: Math.sin(a) * q - 12, t: 0, l: .4 + Math.random() * .6, c: cols[i % cols.length] }); } }
@@ -2518,7 +2524,7 @@ class Tank {
       c.save(); c.beginPath(); c.rect(X, 0, W, H); c.clip(); put(f, x, y); c.restore(); c.save(); c.beginPath(); c.rect(0, 0, X, H); c.clip(); put(g, W / 2 + (g.ax - g.cv.width / 2) * .55 + Math.sin(this.t * .8) * 3, H * .5 + (g.up - g.dn) / 2 + Math.sin(this.t * 1.7) * 2); c.restore();
       c.globalAlpha = .8; c.fillStyle = col; c.fillRect(X - 1, 0, 3, H); c.fillStyle = '#fff'; c.fillRect(X, 0, 1, H); c.globalAlpha = 1; this.spark(X, Math.random() * H, [col, '#fff'], 2, 26); if (this.sw >= 1) { this.old = null; this.spark(x, y, [col, '#fff', '#ffcf3a'], 34, 60); this.pop = 1; this.attack(); }
     } else put(f, x, y, m); if (this.act && !this.otter) { const S = sigOf(this.look, this.atk), T = STYLES[this.atk]; if (S) drawDemo(c, S, T.type === 'chain' ? 'beam' : T.type, T.shot, W * .35, W * .35 + f.cv.width * .42, W * .92, H * .5, this.act.k, this.t); }
-    if (!this.otter) for (let q = 0; q < this.gen; q++) { const a = this.t * .9 + q * 1.3, fy = frameOf(fryOf(this.look), Math.floor(this.ph * 1.5 + q) % 8), dir = Math.cos(a) > 0 ? 1 : -1; c.save(); c.translate(Math.round(W / 2 + Math.sin(a) * W * .33), Math.round(H * (.24 + .5 * ((q * .37) % 1)) + Math.sin(a * 2) * 3)); c.scale(dir, 1); c.drawImage(haloOf(fy.cv, 0), -Math.round(fy.ax) - 1, -Math.round(fy.ay) - 1); c.drawImage(fy.cv, -Math.round(fy.ax), -Math.round(fy.ay)); c.restore(); }
+    if (!this.otter) for (let q = 0; q < this.gen; q++) { const a = this.t * .9 + q * 1.3, fy = frameOf(fryOf(this.fryL || this.look), Math.floor(this.ph * 1.5 + q) % 8), dir = Math.cos(a) > 0 ? 1 : -1; c.save(); c.translate(Math.round(W / 2 + Math.sin(a) * W * .33), Math.round(H * (.24 + .5 * ((q * .37) % 1)) + Math.sin(a * 2) * 3)); c.scale(dir, 1); c.drawImage(haloOf(fy.cv, 0), -Math.round(fy.ax) - 1, -Math.round(fy.ay) - 1); c.drawImage(fy.cv, -Math.round(fy.ax), -Math.round(fy.ay)); c.restore(); }
     for (const p of this.sp) { p.t += dt; p.vy += 50 * dt; p.x += p.vx * dt; p.y += p.vy * dt; c.fillStyle = p.c; if (p.t < p.l) c.fillRect(Math.round(p.x), Math.round(p.y), p.t < p.l * .5 ? 2 : 1, p.t < p.l * .5 ? 2 : 1); } this.sp = this.sp.filter(p => p.t < p.l);
   }
 }
@@ -2553,7 +2559,58 @@ const healthPct = h => h >= 80 ? 5 : h >= 50 ? 2 : h >= 20 ? 0 : -5, homeMul = f
 /* 전투 한 번에 늘어나는 이끼 = 기본량 × 여과기 × 수초(1포기 2%, 최대 20%) - 청소 생물이 먹는 양. 생물은 데려온 때부터 3일 동안 삽니다. */
 const PETMS = AQ.petDays * 864e5, petsNow = (s = save) => s.pets.filter(p => PETS[p.id] && Date.now() - p.t < PETMS && Date.now() >= p.t - 864e5), plantN = (s = save) => s.place.filter(p => aq('decos', p.id).g).length, algaeGain = (s = save) => Math.round(Math.max(-6, AQ.algae * aq('filters', s.filter).rate * (1 - Math.min(.2, plantN(s) * .02)) - petsNow(s).reduce((s, p) => s + AQ.pets.find(q => q.id === p.id).cut, 0)) * 10) / 10, leftText = p => { const h = Math.max(1, Math.ceil((PETMS - Date.now() + p.t) / 36e5)); return h >= 24 ? `${Math.floor(h / 24)}일 ${h % 24}시간` : `${h}시간`; };
 const growOf = f => { const r = save.fish[f]; return { lv: r?.lv || 1, gen: r?.gen || 0, home: homeMul(f), fam: activeFam(save.deck.includes(f) ? save.deck : [...save.deck.slice(0, RULES.maxDeck - 1), f]) }; };
-const feedCost = f => { const n = rec(f).lv; return Math.round((15 + 10 * n + n * n) * GROW.feed[FISH[f].grade]); }, careNeed = f => Math.round(GROW.care[FISH[f].grade] * (1 + rec(f).gen * .5)), xpNeed = l => 40 + (l - 1) * 45 + (l - 1) ** 2 * 6;
+const feedCost = f => { const n = rec(f).lv; return Math.round((15 + 10 * n + n * n) * GROW.feed[FISH[f].grade]); }, careNeed = f => Math.round(GROW.care[FISH[f].grade] * (rec(f).gen >= GROW.maxGen ? BR.after : 1 + rec(f).gen * .5)), xpNeed = l => 40 + (l - 1) * 45 + (l - 1) ** 2 * 6;
+/* ── 교배 (grow.breed) ──
+   번식과 한 흐름입니다. 소환 수를 채웠을 때 부모(rec.pair)가 정해져 있으면 교배, 아니면 전처럼 세대만 오릅니다.
+   rec.pair 정해 둔 부모, rec.brood 지금 품은 알의 부모(품는 동안 pair를 바꿔도 그대로), rec.miss 새 무늬 없이 태어난 횟수, rec.fryK 따라다니는 치어의 무늬 */
+const BR = GROW.breed, breedOpen = () => save.all || save.cleared >= BR.open;
+const gotSkin = (f, k) => k.r === 'N' || save.own.includes(f + '/' + k.id);   // 테스트 모드에서도 실제로 얻은 것만 셉니다
+const okPair = (f, p) => Array.isArray(p) && p.length === 2 && p.every(id => { const k = FISH[f].skins.find(s => s.id === id); return k && hasSkin(f, k); }) ? p : null, pairOf = f => okPair(f, rec(f).pair);
+const breedWait = f => breedOpen() && rec(f).gen >= GROW.maxGen && !rec(f).egg && rec(f).care >= careNeed(f);   // 세대가 다 찼고 부모만 고르면 되는 상태
+/* 무늬의 색 네 가지: 몸, 배, 지느러미, 첫 무늬. 두 부모의 색을 섞은 것과 가까운 무늬일수록 잘 나옵니다. */
+const toneOf = L => [L.c[1], L.c[2], L.fin, (L.p || []).map(p => p[1]).find(h => /^#[0-9a-f]{6}$/i.test(h || ''))].map(h => hexRgb(/^#[0-9a-f]{6}$/i.test(h || '') ? h : L.c[1]));
+/* 태어날 무늬의 확률. 화면에 보이는 값과 실제 추첨이 이 함수 하나를 함께 씁니다.
+   점수 = 부모 희귀도 합(기본 0, 레어 1, 에픽 2, 전설·도전 3) + 서로 다른 무늬면 1. 레어 30%+5%×점수, 에픽 4%+4%×점수. 아직 없는 레어와 에픽만 나옵니다. */
+function broodOdds(f, pair) {
+  const F = FISH[f], K = pair.map(id => skinOf(F, id)), pt = BR.pts[K[0].r] + BR.pts[K[1].r] + (pair[0] === pair[1] ? 0 : BR.mix), left = r => F.skins.filter(k => k.r === r && !gotSkin(f, k)), R = left('R'), E = left('E');
+  let r = R.length ? BR.r[0] + BR.r[1] * pt : 0, e = E.length ? BR.e[0] + BR.e[1] * pt : 0; if (!R.length && E.length) e += (BR.r[0] + BR.r[1] * pt) * BR.over; const sure = (rec(f).miss || 0) >= BR.sure; if (sure && r + e) { const s = r + e; r /= s; e /= s; }
+  const T = K.map(k => toneOf(lookOf(F, k))), M = T[0].map((a, i) => a.map((v, j) => (v + T[1][i][j]) / 2)), w = k => { const t = toneOf(lookOf(F, k)); return Math.exp(-t.reduce((s, a, i) => s + Math.hypot(a[0] - M[i][0], a[1] - M[i][1], a[2] - M[i][2]) / 442, 0) / 4 / BR.tone); };
+  const part = (l, p) => { const W = l.map(w), s = W.reduce((a, b) => a + b, 0); return l.map((k, i) => ({ k, p: p * W[i] / s })); };
+  return { list: [...part(R, r), ...part(E, e)].sort((a, b) => b.p - a.p), none: Math.max(0, 1 - r - e), sure: sure && r + e > 0, done: !R.length && !E.length };
+}
+function layBrood(f) { const R = rec(f); R.care = Math.max(0, R.care - careNeed(f)); R.brood = [...pairOf(f)]; R.egg = GROW.hatch; }
+const pairName = (f, p) => p.map(id => skinOf(FISH[f], id).name).join(' × ');
+/* 태어남: 세대, 치어 동행, 무늬를 한곳에서 처리합니다. */
+function hatchOut(f, news) {
+  const R = rec(f), F = FISH[f], live = isLive(f), up = R.gen < GROW.maxGen, br = okPair(f, R.brood); if (up) R.gen++; R.fry = GROW.fryGames; R.fryK = ''; R.egg = 0; delete R.brood;
+  const gen = up ? `${R.gen}세대: 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100 * R.gen)}%. ` : '', walk = `치어가 ${GROW.fryGames}게임 동안 따라다닙니다`, born = live ? `${ga(F.name)} 새끼를 낳았습니다` : `${F.name} 알이 부화했습니다`;
+  if (!br) return news.push({ snd: 'hatch', art: f + '/' + equipped(f), t: born, s: gen + walk });
+  const O = broodOdds(f, br); let z = Math.random(), hit = O.list.find(q => (z -= q.p) < 0); if (!hit && O.none < 1e-9) hit = O.list[0];
+  if (hit) { save.own.push(f + '/' + hit.k.id); R.miss = 0; R.fryK = hit.k.id; return news.push({ snd: 'epic', art: f + '/' + hit.k.id, t: `새 무늬: ${hit.k.name}`, s: `${DATA.rarity[hit.k.r]} · ${pairName(f, br)} 사이에서 태어났습니다. ${gen}스킨에서 입힐 수 있습니다` }); }
+  R.fryK = br[Math.floor(Math.random() * 2)]; const sc = O.done ? BR.done : BR.same; save.scales += sc; if (!O.done) R.miss = (R.miss || 0) + 1;
+  news.push({ snd: 'hatch', art: f + '/' + R.fryK, t: born, s: `부모를 닮았습니다. 비늘 +${sc}. ${gen}${O.done ? walk : R.miss >= BR.sure ? '다음에는 반드시 새 무늬가 나옵니다' : `새 무늬 확정까지 ${BR.sure - R.miss}번`}` });
+}
+/* 전투가 끝날 때 한 번: 품던 알부터 세고, 그다음 이번 전투의 소환 수를 더합니다. */
+function growAll(used, news) {
+  for (const f in save.fish) { const R = save.fish[f]; if (FISH[f] && R.egg && --R.egg === 0) hatchOut(f, news); }
+  for (const f in used) {
+    const R = rec(f), F = FISH[f], top = R.gen >= GROW.maxGen; if (R.egg || top && !breedOpen()) continue; const need = careNeed(f), was = R.care; R.care += used[f]; if (R.care < need) continue;
+    const p = breedOpen() && pairOf(f);
+    if (p) { layBrood(f); news.push({ snd: 'pop', ic: 'egg', t: isLive(f) ? `${ga(F.name)} 새끼를 뱄습니다` : `${ga(F.name)} 알을 낳았습니다`, s: `${pairName(f, p)}. 전투 ${GROW.hatch}번 뒤에 ${isLive(f) ? '태어납니다' : '부화합니다'}` }); }
+    else if (top) { R.care = need; if (was < need) news.push({ snd: 'pop', ic: 'fry', t: `${F.name} 교배 준비 완료`, s: '물고기 창의 성장에서 부모를 골라 주세요' }); }
+    else { R.care -= need; if (isLive(f)) hatchOut(f, news); else { R.egg = GROW.hatch; news.push({ snd: 'pop', ic: 'egg', t: `${ga(F.name)} 알을 낳았습니다`, s: `전투 ${GROW.hatch}번 뒤에 부화합니다` }); } }
+  }
+}
+/* 성장 칸의 교배 판 */
+function breedHTML(f) {
+  if (!breedOpen()) return `<div class="meter"><div class="r"><span>${icon('lock')} 교배</span></div><small>${BR.open}스테이지를 깨면 부모 두 마리를 골라 새 무늬를 노릴 수 있습니다.</small></div>`;
+  const F = FISH[f], R = rec(f), raw = Array.isArray(R.pair) ? R.pair : [], p = pairOf(f), wait = breedWait(f), O = p && broodOdds(f, p), pc = v => `${v >= .1 || !v ? Math.round(v * 100) : (v * 100).toFixed(1)}%`, live = isLive(f);
+  const slot = i => { const k = raw[i] && F.skins.find(s => s.id === raw[i]); return `<button class="mate" data-mate="${i}" aria-pressed="${cur.mate === i}" ${k ? `data-r="${k.r}"` : ''} aria-label="부모 ${i + 1} 고르기">${k ? `${artBox(f + '/' + k.id)}<span>${nm(k.name)}</span>` : `<i>+</i><span>부모 ${i + 1}</span>`}</button>`; };
+  const pick = cur.mate === 0 || cur.mate === 1 ? `<small>부모 ${cur.mate + 1}로 쓸 무늬를 고르세요. 같은 무늬끼리도 됩니다.</small><div class="mkz">${F.skins.filter(k => hasSkin(f, k)).map(k => `<button class="mate" data-mk="${k.id}" data-r="${k.r}">${artBox(f + '/' + k.id)}<span>${nm(k.name)}</span></button>`).join('')}</div>` : '';
+  const odds = !O ? '' : O.done ? `<small>${F.skins.some(k => 'RE'.includes(k.r)) ? '레어와 에픽 무늬를 모두 모았습니다.' : '이 물고기는 전설 무늬만 있어 교배로는 나오지 않습니다.'} 대신 태어날 때마다 비늘 ${BR.done}개를 받습니다.</small>` : `<div class="odds">${O.list.map(q => `<div data-r="${q.k.r}">${artBox(f + '/' + q.k.id)}<span><em>${DATA.rarity[q.k.r]}</em> ${nm(q.k.name)}</span><b>${pc(q.p)}</b></div>`).join('')}<div class="non"><span>부모를 닮은 새끼 (비늘 +${BR.same})</span><b>${pc(O.none)}</b></div></div><small>${O.sure ? '<b class="up">이번에는 반드시 새 무늬가 나옵니다.</b>' : `새 무늬 없이 ${BR.sure}번 태어나면 다음은 확정입니다. 지금 ${R.miss || 0}번`}</small>`;
+  const say = R.egg ? R.brood ? `지금 ${live ? '밴 새끼' : '품은 알'}: ${pairName(f, R.brood)}. 여기서 바꾼 부모는 다음부터 적용됩니다.` : '지금 품은 알이 부화한 뒤부터 적용됩니다.' : p ? wait ? '' : `소환 ${careNeed(f)}마리를 채울 때마다 이 부모로 ${live ? '새끼를 뱁니다' : '알을 낳습니다'}.` : '부모를 정하면 새끼가 새 무늬로 태어날 수 있습니다. 귀한 부모일수록 확률이 높고, 두 부모의 색을 섞은 것과 비슷한 무늬가 잘 나옵니다.';
+  return `<div class="meter brd"><div class="r"><span>${icon('fry')} 교배</span>${raw.length ? '<button class="toggle" id="mateX">부모 비우기</button>' : ''}</div><div class="mates">${slot(0)}<i>×</i>${slot(1)}</div>${pick}${say ? `<small>${say}</small>` : ''}${odds}${wait && p ? `<button class="btn go" id="mateGo">교배 시작 <small>전투 ${GROW.hatch}번 뒤에 태어납니다</small></button>` : ''}</div>`;
+}
 /* 수달 레벨 보상: 레벨마다 진주와 먹이, 5레벨마다 큰 보상과 비늘 (grow.gift) */
 function lvGift(l) { const G = GROW.gift, B = G.big[l] || {}; return { fish: DATA.fish.find(f => f.lv === l), gear: DATA.gear.find(g => g.lv === l), pearls: G.pearls[0] + G.pearls[1] * l + (B.pearls || 0), food: G.food * l, scales: B.scales || 0, big: !!B.pearls }; }
 const giftText = g => `진주 +${g.pearls}, 먹이 +${g.food}${g.scales ? `, 비늘 +${g.scales}` : ''}`;
@@ -2712,7 +2769,7 @@ function openSheet(kind, html) { sheet = kind; $('sheet').innerHTML = html; $('s
 function closeSheet() { if (!sheet) return; sheet = ''; tank = null; $('sheet').classList.remove('on'); $('veil').classList.remove('on'); if (!battle) drawLobby(); }
 function fishSheet(f, seg = 'grow') {
   cur = { f, seg, view: null }; if (sheet !== 'fish') { openSheet('fish', '<div class="tank"><canvas></canvas><span id="tg"></span><button class="nav l" data-nav="-1" aria-label="이전 물고기">◀</button><button class="nav r" data-nav="1" aria-label="다음 물고기">▶</button></div><button class="x" data-x aria-label="닫기">×</button><div class="who"></div><div class="seg"></div><div class="body"></div><div class="acts"></div>'); tank = new Tank($('sheet').querySelector('canvas')); }
-  const k = skinOf(FISH[f], equipped(f)), r = resolveFish(f, k.id), g = rec(f); tank.set(r.look, { atk: r.atk, gen: g.gen, egg: g.egg, grade: FISH[f].grade }); drawSheet();
+  const k = skinOf(FISH[f], equipped(f)), r = resolveFish(f, k.id), g = rec(f); tank.set(r.look, { atk: r.atk, gen: g.gen, egg: isLive(f) ? 0 : g.egg, fryL: g.fry > 0 && g.fryK ? lookOf(FISH[f], skinOf(FISH[f], g.fryK)) : null, grade: FISH[f].grade }); drawSheet();
 }
 function drawSheet() {
   const { f, seg } = cur, F = FISH[f], k = skinOf(F, cur.view || equipped(f)), own = hasSkin(f, k), hf = hasFish(f), g = growOf(f), R = rec(f), r = resolveFish(f, k.id, gearIds(), g), S = $('sheet'), q = s => S.querySelector(s), inD = save.deck.includes(f), full = save.deck.length >= RULES.maxDeck, live = isLive(f);
@@ -2721,10 +2778,10 @@ function drawSheet() {
   q('.seg').innerHTML = [['grow', '성장'], ['skin', `스킨 ${F.skins.length}`], ['stat', '능력']].map(([id, n]) => `<button data-seg="${id}" aria-pressed="${id === seg}">${n}</button>`).join('');
   let body = '', acts = '';
   if (seg === 'grow') {
-    const mx = R.lv >= GROW.maxLv, nx = resolveFish(f, k.id, gearIds(), { ...g, lv: g.lv + 1 }).stats, need = careNeed(f), top = R.gen >= GROW.maxGen;
+    const mx = R.lv >= GROW.maxLv, nx = resolveFish(f, k.id, gearIds(), { ...g, lv: g.lv + 1 }).stats, need = careNeed(f), top = R.gen >= GROW.maxGen, end = top && !breedOpen() && !R.egg;
     body = `<div class="meter"><div class="r"><span>${icon('food')} 레벨 ${R.lv}/${GROW.maxLv}</span><span>${mx ? '최고 레벨' : `체력 ${num(r.stats.hp)} → ${num(nx.hp)}, 공격 ${num(r.stats.atk)} → ${num(nx.atk)}`}</span></div><div class="bar"><i style="width:${R.lv / GROW.maxLv * 100}%;background:#ffb020"></i></div><small>소환 산소 ${r.stats.cost}${mx || nx.cost === r.stats.cost ? '' : ` → ${nx.cost}`} · 레벨마다 약 ${GROW.lvCost * 100}%씩 늘어납니다</small></div>
-      <div class="meter"><div class="r"><span>${icon(live ? 'fry' : 'egg')} ${live ? '난태생: 바로 새끼를 낳습니다' : '난생: 알을 낳고 부화를 기다립니다'}</span></div><div class="bar"><i style="width:${top ? 100 : R.egg ? (GROW.hatch - R.egg + .5) / (GROW.hatch + .5) * 100 : Math.min(100, R.care / need * 100)}%"></i></div>
-      <div class="r"><small>${top ? '최고 세대입니다' : R.egg ? `알을 품는 중입니다. 전투 ${R.egg}번 뒤에 부화합니다` : `전투에서 소환 ${Math.min(R.care, need)}/${need}마리`}</small><span class="gens" title="${R.gen}세대">${[...Array(GROW.maxGen)].map((_, i) => `<img class="ic ${i < R.gen ? '' : 'off'}" src="${iconUrl.fry || (icon('fry'), iconUrl.fry)}" alt="">`).join('')}</span></div><small>한 세대마다 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100)}%</small>${R.fry > 0 ? `<small class="up">${icon('fry')} 치어가 함께 나갑니다. 앞으로 ${R.fry}게임 동안 매초 체력 ${GROW.fryHeal * 100}% 회복</small>` : `<small>치어가 태어나면 ${GROW.fryGames}게임 동안 따라다니며 체력을 채워 줍니다</small>`}</div>${hf && !save.all ? `<button class="toggle" id="part" ${save.keep.length < 2 ? 'disabled' : ''}>어항에서 내보내기 (성장은 그대로 남습니다)</button>` : ''}`;
+      <div class="meter"><div class="r"><span>${icon(live ? 'fry' : 'egg')} ${live ? breedOpen() ? '난태생: 새끼를 낳습니다' : '난태생: 바로 새끼를 낳습니다' : '난생: 알을 낳고 부화를 기다립니다'}</span></div><div class="bar"><i style="width:${end ? 100 : R.egg ? (GROW.hatch - R.egg + .5) / (GROW.hatch + .5) * 100 : Math.min(100, R.care / need * 100)}%"></i></div>
+      <div class="r"><small>${end ? '최고 세대입니다' : R.egg ? live ? `새끼를 배고 있습니다. 전투 ${R.egg}번 뒤에 태어납니다` : `알을 품는 중입니다. 전투 ${R.egg}번 뒤에 부화합니다` : breedWait(f) ? '교배 준비 완료! 부모를 골라 주세요' : `전투에서 소환 ${Math.min(R.care, need)}/${need}마리`}</small><span class="gens" title="${R.gen}세대">${[...Array(GROW.maxGen)].map((_, i) => `<img class="ic ${i < R.gen ? '' : 'off'}" src="${iconUrl.fry || (icon('fry'), iconUrl.fry)}" alt="">`).join('')}</span></div><small>${top ? `최고 세대: 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100 * R.gen)}%` : `한 세대마다 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100)}%`}</small>${R.fry > 0 ? `<small class="up">${icon('fry')} 치어가 함께 나갑니다. 앞으로 ${R.fry}게임 동안 매초 체력 ${GROW.fryHeal * 100}% 회복</small>` : `<small>치어가 태어나면 ${GROW.fryGames}게임 동안 따라다니며 체력을 채워 줍니다</small>`}</div>${hf ? breedHTML(f) : ''}${hf && !save.all ? `<button class="toggle" id="part" ${save.keep.length < 2 ? 'disabled' : ''}>어항에서 내보내기 (성장은 그대로 남습니다)</button>` : ''}`;
     acts = !hf ? '' : `<button class="btn go" id="feed" ${mx || save.food < feedCost(f) ? 'disabled' : ''}>${icon('food')}${mx ? '최고 레벨' : `레벨업 ${feedCost(f)}`}</button>`;
   } else if (seg === 'skin') {
     body = `<div class="skins">${F.skins.map(s => `<button class="sk1" data-skin="${s.id}" data-r="${s.r}" aria-pressed="${s === k}">${artBox(f + '/' + s.id)}${hasSkin(f, s) ? '' : icon('lock', '미보유', 'lk')}<span><em>${DATA.rarity[s.r]}</em><br>${nm(s.name)}</span></button>`).join('')}</div>${atkInfo(r)}<p class="tip2"><b>비늘 얻는 곳</b> 스테이지 첫 승리 +${RULES.reward.scale} (보스 +${RULES.reward.scaleBoss}), 오늘의 임무 모두 완료 +${DATA.missions.find(m => m.id === 'all').scales}, 수달 5레벨마다, 뽑기에서 나온 중복 스킨</p>`;
@@ -2825,6 +2882,10 @@ $('sheet').addEventListener('click', e => {
   if (d.gbuy) { if (d.gbuy === '0') { Snd.play('tap'); return gearSheet(d.slot); } const G0 = GEAR[d.gbuy]; if (hasGear(G0) || !pay(G0.price)) return; save.gears.push(G0.id); save.gear[G0.slot] = G0.id; Snd.play('epic'); toast(`${G0.name}: 장착했습니다`); return closeSheet(); }
   if (d.nav) { const l = DATA.fish.filter(f => inFilt(f) || f.id === cur.f).sort((a, c) => hasFish(c.id) - hasFish(a.id)), i = l.findIndex(f => f.id === cur.f); Snd.play('tab'); return fishSheet(l[(i + +d.nav + l.length) % l.length].id, cur.seg); }
   if (d.seg) { cur.seg = d.seg; if (cur.view) { cur.view = null; const r = resolveFish(cur.f, equipped(cur.f)); if (tank.look !== r.look) tank.swap(r.look, r.skin.r, r.atk); } Snd.play('tap'); return drawSheet(); }
+  if (d.mate) { Snd.play('tap'); cur.mate = cur.mate === +d.mate ? null : +d.mate; return drawSheet(); }
+  if (d.mk) { const R = rec(cur.f), i = cur.mate; if (i !== 0 && i !== 1) return; R.pair = [R.pair?.[0] || '', R.pair?.[1] || '']; R.pair[i] = d.mk; cur.mate = R.pair[1 - i] ? null : 1 - i; Snd.play('skin'); return drawSheet(); }
+  if (b.id === 'mateX') { delete rec(cur.f).pair; cur.mate = null; Snd.play('tab'); return drawSheet(); }
+  if (b.id === 'mateGo') { if (!breedWait(cur.f) || !pairOf(cur.f)) return; layBrood(cur.f); tank.egg = isLive(cur.f) ? 0 : GROW.hatch; Snd.play('pop'); tank.cheer(['#ffb868', '#fff', '#ff9ac0']); return drawSheet(); }
   if (d.skin) { const k = skinOf(FISH[cur.f], d.skin), r = resolveFish(cur.f, k.id); if (tank.look === r.look) return tank.attack(); cur.view = k.id; if (hasFish(cur.f) && hasSkin(cur.f, k)) save.skins[cur.f] = k.id; Snd.play(k.r === 'L' || k.r === 'X' ? 'legend' : 'skin'); tank.swap(r.look, k.r, r.atk); return drawSheet(); }
   if (b.id === 'feed') { const c = feedCost(cur.f), R = rec(cur.f); if (save.food < c || R.lv >= GROW.maxLv) return; save.food -= c; R.lv++; track('feed'); Snd.play('feed'); Snd.play('level'); tank.cheer(); Fx.burst($('sheet').querySelector('.who b'), ['#ffcf3a', '#fff'], 16, .6); drawTop(); return drawSheet(); }
   if (b.id === 'craft') { const k = skinOf(FISH[cur.f], cur.view), c = RULES.gacha.craft[k.r]; if (save.scales < c) return; save.scales -= c; save.own.push(cur.f + '/' + k.id); save.skins[cur.f] = k.id; Snd.play('epic'); tank.cheer(); drawTop(); return drawSheet(); }
@@ -2879,7 +2940,7 @@ function tryStart() {
 }
 const mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 function startBattle() {
-  $('overlay').hidden = true; if (!save.deck.length) return toLobby(); battle = new Battle(STAGE[save.stage], save.deck.map(f => ({ fish: f, skin: equipped(f), lv: rec(f).lv, gen: rec(f).gen, fry: rec(f).fry || 0, home: homeMul(f) })), gearIds(), { heroLv: save.lv }); battle.algae = save.algae;
+  $('overlay').hidden = true; if (!save.deck.length) return toLobby(); battle = new Battle(STAGE[save.stage], save.deck.map(f => ({ fish: f, skin: equipped(f), lv: rec(f).lv, gen: rec(f).gen, fry: rec(f).fry || 0, fryK: rec(f).fryK, home: homeMul(f) })), gearIds(), { heroLv: save.lv }); battle.algae = save.algae;
   battle.on = (k, v) => { Snd.play(k, v); if (k === 'cast' && v !== 'bubbleShield' && v !== 'warDrum' && v !== 'lotusHeal') renderer.shake = ['quake', 'anchorDrop', 'spout'].includes(v) ? 8 : 4; if (k === 'bossDie') renderer.shake = 8; if (k === 'boss') { renderer.shake = 6; Snd.music('boss'); $('warn')?.remove(); $('stage').insertAdjacentHTML('beforeend', `<div id="warn">보스 출현<br>${ENEMY[v].name}</div>`); setTimeout(() => $('warn')?.remove(), 2300); } };
   $('lobby').hidden = true; $('battle').hidden = false; paused = false; acc = 0; letGo(); held.moved = false; renderer.camF = 0; $('warn')?.remove(); Snd.music('battle');
   $('hand').innerHTML = battle.deck.map((d, i) => cardHTML(d.fish.id, { v: 'mini', attrs: `data-i="${i}" aria-label="${d.fish.name} 소환, 산소 ${d.stats.cost}, 단축키 ${i + 1}"` })).join(''); for (const el of $('hand').children) el.insertAdjacentHTML('beforeend', `<kbd>${el.dataset.i * 1 + 1}</kbd><span class="cool"></span>`); $('stTag').innerHTML = battle.stage.endless ? `<b>무한</b> ${battle.stage.name}` : `<b>${idx(battle.stage.id) + 1}스테이지</b> ${battle.stage.name}`; $('buffs').innerHTML = ''; $('buffs').dataset.k = ''; buffT = 0;
@@ -2910,10 +2971,9 @@ function finish() {
   else { const m = first ? 2 : 1, z = win ? 1 : .15 + .35 * (1 - b.baseB.hp / b.baseB.maxHp); food = Math.round((50 + 25 * (i + 1)) * m * z); xp = Math.round((30 + 12 * (i + 1)) * m * z); pearls = first ? R.first : win ? R.repeat + R.repeatStage * (i + 1) : R.lose; if (win) { st = 1 | (b.baseA.hp >= b.baseA.maxHp * .7 ? 2 : 0) | (b.falls ? 0 : 4); food = Math.round(food * (1 + decoPct() / 100)); const old = save.stars[b.stage.id] || 0, nw = [1, 2, 4].filter(x => st & x && !(old & x)).length; save.stars[b.stage.id] = old | st; pearls += nw * R.star; } } const scales = first ? b.stage.boss ? R.scaleBoss : R.scale : 0; save.scales += scales;
   save.food += food; save.pearls += pearls; save.xp += xp; if (win) track('win'); track('summon', sum); track('kill', b.kills); save.tut = Math.max(save.tut, i === 1 ? 2 : 1); Object.assign(save.met, b.met);
   { const a0 = save.algae, h0 = save.health; save.algae = clamp(Math.round(a0 + algaeGain()), 0, 100); save.health = Math.max(0, h0 - AQ.decay); if (save.mealN > 0) save.mealN--; if (a0 < 40 && save.algae >= 40) news.push({ snd: 'no', ic: 'algae', t: '어항에 이끼가 끼었습니다', s: '전투 시야가 흐려집니다. 어항에서 청소하세요' }); if (h0 >= 35 && save.health < 35) news.push({ snd: 'no', ic: 'health', t: '물고기들이 배고파합니다', s: '건강이 20 아래로 내려가면 능력치가 떨어집니다' }); }
-  if (first) { save.cleared = i + 1; tidy(); for (const f of DATA.fish.filter(f => f.unlock === i + 1 && !save.had.includes(f.id))) news.push({ snd: 'epic', art: f.id + '/' + f.skins[0].id, t: `${f.name} 해금`, s: hasFish(f.id) ? `${f.grade}등급 · ${i + 1}스테이지 보상` : '대기 중입니다. 어항에서 들일 물고기를 고르거나 어항을 넓히세요' }); for (const g of DATA.gear.filter(g => g.unlock === i + 1)) news.push({ snd: 'epic', art: 'gear/' + g.id, t: g.name, s: g.desc }); if (i + 1 === DATA.endless.need) news.push({ snd: 'epic', ic: 'wave', t: '끝없는 급류 개방', s: '얼마나 오래 버티는지 도전해 보세요' }); }
+  if (first) { save.cleared = i + 1; tidy(); for (const f of DATA.fish.filter(f => f.unlock === i + 1 && !save.had.includes(f.id))) news.push({ snd: 'epic', art: f.id + '/' + f.skins[0].id, t: `${f.name} 해금`, s: hasFish(f.id) ? `${f.grade}등급 · ${i + 1}스테이지 보상` : '대기 중입니다. 어항에서 들일 물고기를 고르거나 어항을 넓히세요' }); for (const g of DATA.gear.filter(g => g.unlock === i + 1)) news.push({ snd: 'epic', art: 'gear/' + g.id, t: g.name, s: g.desc }); if (i + 1 === BR.open) { save.seen.breed = 1; news.push({ snd: 'epic', ic: 'fry', t: '교배 개방', s: '물고기 창의 성장에서 부모 두 마리를 골라 새 무늬를 노려 보세요' }); } if (i + 1 === DATA.endless.need) news.push({ snd: 'epic', ic: 'wave', t: '끝없는 급류 개방', s: '얼마나 오래 버티는지 도전해 보세요' }); }
   for (const d of b.deck) if (rec(d.fish.id).fry > 0) rec(d.fish.id).fry--;   // 치어는 함께 나간 게임 수만큼만 따라다닙니다
-  for (const f in save.fish) { const r = save.fish[f]; if (r.egg && --r.egg === 0) { r.gen++; r.fry = GROW.fryGames; news.push({ snd: 'hatch', art: f + '/' + equipped(f), t: `${FISH[f].name} 알이 부화했습니다`, s: `${r.gen}세대: 체력과 공격력 +${Math.round(GROW.eggPct * 100 * r.gen)}%. 치어가 ${GROW.fryGames}게임 동안 따라다닙니다` }); } }
-  for (const f in b.used) { const r = rec(f); if (r.gen >= GROW.maxGen || r.egg) continue; r.care += b.used[f]; const need = careNeed(f); if (r.care < need) continue; r.care -= need; if (isLive(f)) { r.gen++; r.fry = GROW.fryGames; news.push({ snd: 'hatch', art: f + '/' + equipped(f), t: `${ga(FISH[f].name)} 새끼를 낳았습니다`, s: `${r.gen}세대: 체력과 공격력 +${Math.round(GROW.livePct * 100 * r.gen)}%. 치어가 ${GROW.fryGames}게임 동안 따라다닙니다` }); } else { r.egg = GROW.hatch; news.push({ snd: 'pop', ic: 'egg', t: `${ga(FISH[f].name)} 알을 낳았습니다`, s: `전투 ${GROW.hatch}번 뒤에 부화합니다` }); } }
+  growAll(b.used, news);
   if (win && !end) for (const s of DATA.special) if (!save.own.includes(s.fish + '/x') && hasFish(s.fish) && condMet(s, i, b.used)) { save.own.push(s.fish + '/x'); news.push({ snd: 'legend', art: s.fish + '/x', t: `도전 스킨: ${s.name}`, s: `${FISH[s.fish].name}의 특별 스킨을 얻었습니다` }); }
   levelHero(news); persist(); const next = win && DATA.stages[i + 1], btn = [['다시 도전', startBattle], ['로비로', toLobby]]; if (next && openStage(i + 1)) btn.unshift(['다음 스테이지', () => { save.stage = next.id; toLobby(); }]); else if (!win) btn.splice(1, 1, ['물고기 키우러 가기', () => { tab = 'fish'; toLobby(); }], ['로비로', toLobby]);
   Snd.music(''); Snd.play(win || end ? 'win' : 'lose'); dialog(end ? '기록 종료' : win ? '승리!' : '패배', `${win ? `<div class="big3">${[1, 2, 4].map((x, q) => `<img class="ic ${st & x ? 'on' : 'off'}" style="animation-delay:${.25 + q * .25}s" src="${iconUrl.star || (icon('star'), iconUrl.star)}" alt="">`).join('')}</div>` : ''}<p class="c">${mmss(b.t)} · 소환 ${sum}마리 · 처치 ${b.kills}마리</p>${boonText(b)}<div class="gain">${[['pearl', pearls], ['food', food], ['scale', scales], ['xp', xp]].filter(([a, n]) => n || a !== 'scale').map(([a, n]) => `<span class="chip">${icon(a, { pearl: '진주', food: '먹이', scale: '비늘', xp: '경험치' }[a])}+${n}</span>`).join('')}</div>${news.map((n, q) => `<div class="news" style="animation-delay:${1 + q * .45}s">${n.art ? artBox(n.art) : `<span style="text-align:center">${icon(n.ic, '', 'big')}</span>`}<span><b>${n.t}</b><br>${n.s}</span></div>`).join('')}`, btn);
@@ -2975,14 +3035,14 @@ function frame(now) {
 }
 
 /* ═══════════════ 첫 화면 · 이야기 · 튜토리얼 · 화면 비율 ═══════════════ */
-const VER = 'v8.2 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
+const VER = 'v8.3 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
 var intro = '', storyI = 0, storyT = 0, tCrew = [];   // intro: 'title' | 'story' | ''
 function showTitle() { intro = 'title'; $('intro').hidden = false; $('intro').className = 'title'; $('ver').textContent = VER; tCrew = save.deck.map(f => ({ f, ph: Math.random() * 6, gen: 0, look: lookOf(FISH[f], skinOf(FISH[f], equipped(f))) })); }
 function introNext() { Snd.init(); if (intro === 'title') { Snd.play('open'); return db.opt.story ? begin() : showStory(); } Snd.play('tab'); if (++storyI >= STORY.length) return endStory(); drawStoryText(); }
 function showStory() { intro = 'story'; storyI = 0; $('intro').hidden = false; $('intro').className = 'story'; drawStoryText(); }
 function endStory() { db.opt.story = true; persist(); begin(); }
 function begin() {
-  intro = ''; $('intro').hidden = true; drawLobby(); if (gifted) { toast(`수달 레벨 보상이 늘어 지난 레벨 몫을 받았습니다. ${giftText(gifted)}`); gifted = null; } else if (scaleGift) toast(`스테이지 첫 승리에 비늘 보상이 생겨 지난 몫 ${scaleGift}개를 받았습니다`); scaleGift = 0;
+  intro = ''; $('intro').hidden = true; drawLobby(); if (gifted) { toast(`수달 레벨 보상이 늘어 지난 레벨 몫을 받았습니다. ${giftText(gifted)}`); gifted = null; } else if (scaleGift) toast(`스테이지 첫 승리에 비늘 보상이 생겨 지난 몫 ${scaleGift}개를 받았습니다`); else if (!save.all && breedOpen() && !save.seen.breed) toast('교배가 열렸습니다. 물고기를 눌러 성장 칸을 보세요'); if (breedOpen()) save.seen.breed = 1; scaleGift = 0;
   if (save.coach < 2) { save.stage = 's1'; startCoach(0); } else if (save.coach === 2) startCoach(2);
 }
 /* 장면: st 배경 스테이지, tint 화면 색, who: [물고기 또는 적, 가로 0~1, 높이 0~1, 속도(음수면 왼쪽)], otter: [가로, 방향] */
@@ -3085,6 +3145,7 @@ const RG = {
     } return { win: +(out.filter(o => o[0]).length / runs).toFixed(2), t: Math.round(out.reduce((s, o) => s + o[1], 0) / runs) };
   }
 };
+RG.breed = { broodOdds, growAll, hatchOut, layBrood, pairOf, breedWait, careNeed, rec };
 RG.fx = { SIG, sigOf, lookOf, drawHit, drawFly, drawBeam, drawBurst };
 window.RG = RG;
 $('cog').innerHTML = icon('cog', '설정', ''); Fx.cv = $('fx'); applyPad(); applyView(); fitScreen(); drawLobby(); showTitle(); requestAnimationFrame(frame); document.fonts?.ready.then(() => paintArt(document));
