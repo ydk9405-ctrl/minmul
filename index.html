@@ -343,7 +343,11 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
 @container (max-width:60px){.card .mh .flr,.card .mh .rng{padding:0 1px;letter-spacing:-.5px}.card .mf .lv,.card .mf .cost{padding:0 1px}.card .mf .cost::before{display:none}}
 @media(orientation:portrait) and (max-height:740px){#trail svg{height:88px;top:-6px}#trail{height:77px}#trail .node{margin-top:-30px}}
 @container (max-width:51px){.card .mf .lv,.card .mf .cost{letter-spacing:-.5px}}
-@container (max-width:41px){.card .mf .lv i{display:none}}
+@container (max-width:45px){.card .mf .lv i{display:none}}
+/* 좁은 카드의 네 글자 이름은 자간을 줄여 한 줄에 담습니다 */
+@media(max-width:360px),(max-height:480px) and (orientation:landscape){#brief .deck .card.mini .name,#dock .deck .card.mini .name,#hand .card.mini .name{letter-spacing:-.9px;padding-inline:0}}
+@media(max-width:350px){#dock .deck .card.mini .name{letter-spacing:-1.6px;white-space:nowrap}}
+#brief{scrollbar-width:none}#brief::-webkit-scrollbar{display:none}
 /* 가로 화면의 스테이지 길: 물결 모양 때문에 아래쪽 번호가 잘리지 않게 위로 올립니다 */
 @media(orientation:landscape) and (max-height:480px){#trail svg{height:88px;top:-6px}#trail{height:77px}#trail .node{margin-top:-30px}}
 @media(orientation:landscape) and (max-height:340px){#trail svg{top:-10px}#trail{height:67px}#trail .node{margin-top:-29px}}
@@ -360,6 +364,45 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
 @media(max-height:320px) and (orientation:landscape){#flowNote{display:none}#flow{font-size:11px;padding:2px 9px 3px}#stage.fl #tip{top:calc(var(--mm,40px) + 24px)}}
 @media(max-height:480px) and (orientation:landscape),(max-height:740px) and (max-width:620px){button+#flowNote{display:none}}
 @media(orientation:portrait) and (max-height:740px) and (max-width:620px){#goals{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1px 8px;font-size:11px}#goals .ic{width:12px;height:12px}.foe .art{height:26px}#brief{gap:6px}}
+/* 덱 저장 칸 */
+.dks{display:flex;gap:3px}.dks button{min-width:38px;padding:0 6px;background:var(--wash);box-shadow:inset 0 0 0 2px #7fb4b6;font:400 16px/1 var(--t);color:var(--ink)}.dks button i{display:none}.dks button.no{color:#7ba3a6}.dks button[aria-pressed=true]{background:var(--sun);box-shadow:inset 0 0 0 2px #a87800;color:var(--ink)}
+#brief #gorow{grid-template-columns:auto auto minmax(0,1fr)}#dock .head{flex-wrap:wrap}#dock .dks{height:36px;margin-left:auto}#dock .head h2 i{font-style:normal}
+@media(max-width:360px){#dock .head h2 i{display:none}}
+@media(max-height:480px) and (orientation:landscape){#dock .head .dks{order:3;flex:1 0 100%;height:28px;margin:4px 0 0}#dock .dks button{flex:1;font-size:13px}#dock .dks button i{display:inline;font-style:normal}#gorow{gap:5px}#gorow .dks button{min-width:32px;font-size:15px}}
+@media(min-width:700px) and (min-height:481px){#brief #gorow .btn.go{grid-column:1/-1}#brief #gorow{grid-template-columns:auto minmax(0,1fr)}}
+/* 어려움 모드 */
+#toHard{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;background:#6a1622e6;color:#fff;padding:6px 14px 7px 8px;font:400 15px/1.2 var(--t);text-align:left;clip-path:var(--cut);box-shadow:inset 0 -4px #0003,inset 0 2px #fff3}#toHard[hidden]{display:none}#toHard .ic{width:34px;height:34px}#toHard small{display:block;font:12px/1.3 var(--f);color:#ffd0a0}#toHard:active{transform:translateY(2px)}#toHard.on{background:#0d4452e6}#toHard.on small{color:#c9ecec}#toHard.off{background:#2a4a52d9;color:#b8d0d4}#toHard.off small{color:#b8d0d4}#toHard.nw{background:#c82a1c;animation:soon .7s steps(2,jump-none) infinite}
+#s-map.hard #banner div,#s-map.hard #banner button{background:#5a1420e0}#s-map.hard #banner small{color:#ffd8c8}#banner small b{font-weight:400;color:#ffb060}#s-map.hard #path{background:#4a1a28}#s-map.hard .node{background:#f0d0c0}#s-map.hard .node.boss{background:#ff9a78}#s-map.hard .node.done{background:#ffc85a}#s-map.hard .node:disabled{background:#6e3b48;color:#c89ca4}#s-map.hard .node[aria-pressed=true]{background:var(--sun)}#s-map.hard #trail polyline{stroke:#c86a6a}
+#ruleNote{grid-column:1/-1;display:grid;gap:3px;background:#ffe6da;color:#6a1622;padding:5px 34px 6px 8px;font-size:12px;line-height:1.3;text-align:left;position:relative}#ruleNote span{display:flex;align-items:center;gap:6px;min-width:0}#ruleNote .ic{width:18px;height:18px;flex:none}#ruleNote b{font:400 14px/1.2 var(--t);white-space:nowrap}#ruleNote small{font-size:12px;color:#8a4a40}#ruleNote i{position:absolute;right:7px;top:50%;margin-top:-10px;width:20px;height:20px;background:#6a1622;color:#fff;font:400 14px/20px var(--t);text-align:center}
+@media(max-width:360px){#toHard,#toRescue{padding:4px 8px 5px 5px;font-size:13px;gap:4px}#toHard .ic,#toRescue .ic{width:26px;height:26px}#toHard small,#toRescue small{font-size:11px}}
+@media(max-height:480px) and (orientation:landscape){#toHard{right:8px;bottom:8px;padding:3px 10px 4px 6px;font-size:13px}#toHard .ic{width:26px;height:26px}#toHard small{font-size:11px}#ruleNote{padding:3px 28px 4px 6px;gap:1px;font-size:11px}#ruleNote .ic{width:15px;height:15px}#ruleNote b{font-size:12px}#ruleNote small{font-size:11px}}
+@media(max-height:320px) and (orientation:landscape){#toHard{right:4px;bottom:4px;padding:1px 8px 2px 4px;font-size:11px;gap:4px}#toHard .ic{width:20px;height:20px}#toHard small{font-size:10px;line-height:1.1}#ruleNote{display:flex;gap:8px}#ruleNote small{display:none}}
+@media(orientation:portrait) and (max-height:740px){#s-map{grid-template-rows:minmax(130px,1fr) auto minmax(0,max-content)}#brief{overflow-y:auto}#brief #gorow{position:sticky;bottom:-10px;margin-bottom:-10px;padding:2px 0 10px;background:var(--paper);z-index:4}#banner{top:4px}#toHard,#toRescue{bottom:5px;padding:3px 10px 4px 6px;font-size:13px}#toHard .ic,#toRescue .ic{width:26px;height:26px}#toHard small,#toRescue small{font-size:11px}#ruleNote{padding-block:4px 5px;gap:1px}}
+@media(max-width:360px) and (orientation:portrait){#toHard{right:5px}#toRescue{left:5px}#toHard,#toRescue{padding:3px 7px 4px 5px}}
+/* 창의 닫기 버튼: 시계 아래 흐린 띠와 화면 맨 끝을 피하고, 보이는 것보다 조금 넓게 눌립니다 */
+#sheet{max-height:min(92dvh,calc(var(--app,100dvh) - var(--st,0px) - 14px))}.x{touch-action:manipulation;width:52px}.x::after{content:"";position:absolute;inset:-6px 0 -8px -12px}#sheet .who{padding-right:64px}
+@media(max-height:480px) and (orientation:landscape){#sheet{max-height:none}#sheet .x{top:6px;right:calc(var(--sr) + 4px);height:44px}#sheet .who{padding-right:68px}#sheet .seg{padding-right:66px}}
+@media(max-height:320px) and (orientation:landscape){#sheet .x{top:2px;height:36px}}
+@media(min-width:700px) and (min-height:481px){#sheet{max-height:min(92dvh,760px)}}
+/* 장비 창: 보유, 살 수 있음, 잠김 */
+.gh{display:flex;align-items:center;gap:6px;font:400 15px/1.3 var(--t);color:var(--ink);margin:12px 0 0}.gh:first-child{margin-top:2px}.gh .ic{width:18px;height:18px}.gh small{font:12px/1.3 var(--f);color:var(--soft)}
+.gear{position:relative}.gear .gt{position:absolute;right:6px;top:6px;font:400 12px/1 var(--t);padding:4px 7px 5px;background:#1a7038;color:#fff}.gear[data-equip] b{padding-right:58px}.gear[aria-pressed=true] .gt{background:#7a4a00}
+.gear.buy{background:#fffdf0;box-shadow:inset 0 0 0 2px #e6c860}.gear.buy .gt{background:#fff;color:#8a5a00;box-shadow:inset 0 0 0 1px #c8a040}
+.gear.lock{background:#d3dadb;color:#5d6d70}.gear.lock .art{background:#aab6b9}.gear.lock .art canvas{filter:grayscale(1) brightness(.62);opacity:.75}.gear.lock b{color:#4a5a5e}.gear.lock u{color:#5d6d70}.gear.lock em{color:#3a4a4e}.gear.lock .gt{background:#5d6d70}
+/* 스킨 보유 여부: 테두리 색은 희귀도, 그림 아래 띠는 보유 여부 */
+.hv{display:flex;align-items:center;justify-content:center;gap:4px;font:400 12px/1 var(--t);padding:3px 4px 4px;background:#1a7038;color:#fff;white-space:nowrap}.hv .ic{width:13px;height:13px}.hv.on{background:#7a4a00}.sk1.no .hv{background:#5d6d70}.sk1.no .art{background:#aab6b9}.sk1.no .art canvas{filter:grayscale(.85) brightness(.8);opacity:.7}.sk1.no:not([aria-pressed=true]){background:#dfe5e6}.sk1.no:not([aria-pressed=true]) span{color:#5d6d70}
+.chal .hv{display:inline-flex;margin:3px 0 2px;padding:3px 7px 4px}.chal:not(.got) .hv{background:#5d6d70}.chal:not(.got){background:#dfe5e6}.chal:not(.got) .art{background:#aab6b9}.chal:not(.got) .art canvas{filter:grayscale(.85) brightness(.8);opacity:.7}
+@media(max-height:480px) and (orientation:landscape){#brief:has(#care) #ruleNote{display:flex;gap:12px}#brief:has(#care) #ruleNote small{display:none}#brief:has(#care):has(#ruleNote){row-gap:3px}#brief:has(#ruleNote) #care{min-height:0;padding-block:3px 4px;font-size:12px}#brief:has(#care) #ruleNote{padding-block:2px 3px}#brief:has(#care) #ruleNote i{width:18px;height:18px;line-height:18px;margin-top:-9px}}
+/* 스테이지 길은 옆으로만 밉니다. 선 그림이 띠보다 5~11px 길어 위아래로도 밀리던 것을 막습니다 */
+#path{overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain}#trail{overflow:hidden}#path .node{touch-action:pan-x}
+.skins{overflow-y:hidden;overscroll-behavior-x:contain}
+/* 저장 백업 */
+textarea{width:100%;font:13px/1.45 ui-monospace,Consolas,monospace;padding:8px 10px;border:2px solid #7fb4b6;background:#fff;color:var(--ink);resize:none;word-break:break-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;border-radius:0;box-sizing:border-box;display:block}#svIn{font-size:16px}textarea:focus{outline:3px solid var(--sun);outline-offset:-1px}
+.sv{display:grid;gap:9px;align-content:start}.sv .two2{margin:0}.sv label.btn{display:grid;place-content:center;cursor:pointer}.svk{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;background:var(--wash);padding:7px 10px}.svk b{font-weight:400;color:#1a6a78}.svx{background:#ffe0d6;color:#8a2410;padding:8px 10px;font-size:13px;line-height:1.45;margin:0}
+.svt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.svt th,.svt td{padding:3px 8px;text-align:right;font-weight:400;border-bottom:1px solid #0d445222}.svt tr>:first-child{text-align:left;color:var(--soft)}.svt tr:first-child th{color:var(--soft);font-size:12px}.svt .df{background:#fff0b8}
+.undo{display:flex;align-items:center;gap:10px;background:var(--wash);padding:8px 10px}.undo span{flex:1;min-width:0}.undo b{display:block;font-weight:400;font-size:13px}.undo small{display:block;color:var(--soft);font-size:12px}
+#svLoad{position:absolute;right:max(10px,var(--sr));bottom:max(10px,var(--sb));min-height:40px;padding:0 14px;background:#0d4452d0;color:#dff4f4;font:400 14px/1 var(--t);clip-path:var(--cut);z-index:2}#svLoad[hidden],.story #svLoad{display:none}
+@media(max-height:480px) and (orientation:landscape){.svt th,.svt td{padding:1px 8px;font-size:12px}.dlg .svt{line-height:1.3}}
 /* 어항 화면: 버튼을 고르면 목록이 여러 줄로 펼쳐지고 위아래로 밉니다 */
 #s-home.open{grid-template-rows:minmax(0,1fr) auto minmax(0,54%)}#s-home.open.deco{grid-template-rows:minmax(0,1fr) auto minmax(0,46%)}
 .open #aquaPanel{display:flex;flex-direction:column;overflow:hidden}.open #aquaPanel>*{flex:none}.open #pick,.open:not(.care) #vital,.open.trying #vital{display:none}.open #aqBtns button{min-height:46px;gap:0}.open #aqBtns .ic{width:24px;height:24px}
@@ -397,7 +440,7 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
       <div id="aquaPanel"></div>
     </section>
     <section class="scr" id="s-map">
-      <div id="scene"><canvas id="homeView" aria-label="내 물고기가 사는 수조"></canvas><div id="banner"></div><button id="toRescue" hidden></button></div>
+      <div id="scene"><canvas id="homeView" aria-label="내 물고기가 사는 수조"></canvas><div id="banner"></div><button id="toRescue" hidden></button><button id="toHard" hidden></button></div>
       <div id="path"><div id="trail"></div></div>
       <div id="brief"></div>
     </section>
@@ -431,7 +474,7 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
   <div id="rsPad"><div class="pad4"><button data-h="L" aria-label="왼쪽">◀</button><div><button data-h="U" aria-label="위">▲</button><button data-h="D" aria-label="아래">▼</button></div><button data-h="R" aria-label="오른쪽">▶</button><div class="stick" aria-label="이동 조이스틱"></div></div></div>
 </section>
 <div id="coach" hidden><div id="coachRing"></div><div id="coachCard" role="dialog" aria-label="튜토리얼"></div></div>
-<section id="intro" aria-label="민물 수비대 시작 화면"><div id="introV"><canvas id="introCv"></canvas></div><span id="ver"></span><div id="logo"><h1><span>민</span><span>물</span><br><span>수</span><span>비</span><span>대</span></h1><br><p>강을 되찾는 물고기들의 이야기</p></div><p id="start"><span>화면을 눌러 시작</span></p><button id="skip">건너뛰기</button><div id="storyTxt"></div></section>
+<section id="intro" aria-label="민물 수비대 시작 화면"><div id="introV"><canvas id="introCv"></canvas></div><span id="ver"></span><div id="logo"><h1><span>민</span><span>물</span><br><span>수</span><span>비</span><span>대</span></h1><br><p>강을 되찾는 물고기들의 이야기</p></div><p id="start"><span>화면을 눌러 시작</span></p><button id="svLoad" hidden>저장 불러오기</button><button id="skip">건너뛰기</button><div id="storyTxt"></div></section>
 <div id="overlay" hidden></div><canvas id="fx"></canvas><div id="toast" role="status"></div>
 
 <!-- ═══════════════ 1. 게임 데이터 (JSON) ═══════════════ -->
@@ -952,6 +995,27 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
   { "id": "s19", "name": "검은 폭포", "flow": { "first": 12, "dur": 11, "still": 7, "pow": 17 }, "biome": "black", "hp": 7600, "scale": 1.25, "waves": [["tang", 3, 8, 2], ["tuna", 18, 34, 1], ["moray", 24, 40, 1], ["hammerhead", 38, 44, 1], ["octopus", 50, 40, 1]], "boss": ["mako", 0.75] },
   { "id": "s20", "name": "강의 끝", "biome": "cenote", "hp": 8200, "scale": 1.109, "waves": [["yellowtail", 3, 18, 1], ["sailfish", 20, 36, 1], ["sawfish", 26, 44, 1], ["barracuda", 34, 34, 1], ["hammerhead", 50, 46, 1]], "boss": ["great_white", 0.7] }
 ],
+"hard": {
+  "need": 20, "lv": [14, 0.32], "every": 0.8, "first": 400, "scale": 30, "scaleBoss": 60, "pearls": [160, 6], "food": [500, 15], "xp": [260, 8],
+  "prize": { "5": { "scales": 80 }, "10": { "skin": "E" }, "15": { "scales": 150 }, "20": { "skin": "L" } },
+  "elite": { "every": 7, "hp": 2.2, "atk": 1.25, "oxygen": 25 },
+  "thin": 0.75, "rage": 1.3, "mend": { "wait": 4, "pct": 0.01 }, "raid": 0.5, "twinAt": 0.25,
+  "swarm": { "first": 25, "gap": 40, "warn": 3, "n": 5, "k": [2, 0.05], "ids": ["anchovy", "saury", "apogon"] },
+  "rules": {
+    "swarm": { "n": "떼 습격", "ic": "school", "s": "40초마다 작은 물고기 떼", "d": "40초마다 작은 물고기 떼가 한꺼번에 몰려옵니다. 여럿을 때리는 물고기가 좋습니다." },
+    "floor": { "n": "바닥 습격", "ic": "anchorDrop", "s": "바닥 적이 두 배로 자주", "d": "바닥 적이 두 배로 자주 숨어듭니다. 바닥 물고기를 넉넉히 넣으세요." },
+    "rage": { "n": "격노", "ic": "frenzy", "s": "약해진 적이 더 사나움", "d": "체력이 절반 아래로 떨어진 적은 30% 더 세고 빠르게 공격합니다. 약해진 적부터 끝내세요." },
+    "thin": { "n": "옅은 산소", "ic": "bubble", "s": "산소가 25% 느리게 참", "d": "산소가 25% 느리게 찹니다. 값싼 물고기를 섞고 정예를 잡아 산소를 얻으세요." },
+    "mend": { "n": "기지 재생", "ic": "regen", "s": "쉬면 적 기지가 회복", "d": "4초 동안 맞지 않은 적 기지는 매초 1%씩 회복합니다. 공격이 끊기지 않게 밀어붙이세요." },
+    "twin": { "n": "두 번째 보스", "ic": "weakenAura", "s": "보스가 둘", "d": "첫 보스를 쓰러뜨린 뒤 기지 체력이 25%가 되면 다른 보스가 또 나옵니다. 산소를 남겨 두세요." }
+  },
+  "st": [
+    [["swarm"], 4.5, 6000], [["floor"], 3.5, 6200], [["rage"], 2.75, 6400], [["thin"], 2.85, 6600], [["mend"], 2.45, 6800],
+    [["swarm"], 2.7, 7000], [["floor"], 2.33, 7200], [["mend"], 2.2, 7300], [["thin"], 2.03, 7400], [["twin"], 2.04, 7600, "king_grouper"],
+    [["rage"], 1.68, 7700], [["swarm"], 1.45, 7800], [["rage"], 1.31, 7900], [["twin"], 1.5, 8000, "abyss_angler"], [["swarm", "rage"], 1.22, 8200],
+    [["twin"], 1.38, 8400, "mako"], [["floor", "mend"], 1.43, 8600], [["rage", "mend"], 1.25, 8800], [["swarm", "thin"], 0.81, 9000], [["twin", "rage"], 0.87, 9500, "whaleshark"]
+  ]
+},
 "endless": { "id": "s0", "name": "끝없는 급류", "biome": "lake", "endless": true, "need": 5, "flow": { "first": 90, "dur": 10, "still": 12, "pow": 14 }, "hp": 1000000000, "scale": 1, "waves": [["clown", 3, 8, 2], ["goby", 12, 18, 1], ["mackerel", 20, 20, 1], ["flounder", 34, 26, 1], ["jellyfish", 46, 24, 1], ["yellowtail", 70, 28, 1], ["octopus", 85, 36, 1], ["trigger", 100, 30, 1], ["sailfish", 130, 36, 1], ["moray", 140, 44, 1], ["hammerhead", 165, 44, 1]] }
 }
 </script>
@@ -966,6 +1030,9 @@ for (const s of DATA.special) DATA.fish.find(f => f.id === s.fish).skins.push({ 
 const GROW = DATA.grow, isLive = f => GROW.live.includes(f), FAMILY = DATA.families;
 const familiesOn = ids => FAMILY.map(F => ({ F, n: ids.filter(i => F.fish.includes(i)).length })).filter(x => x.n), activeFam = ids => familiesOn(ids).filter(x => x.n >= x.F.need).map(x => x.F);
 const FISH = byId(DATA.fish), GEAR = byId(DATA.gear), ENEMY = byId(DATA.enemies), STAGE = byId(DATA.stages), STYLES = DATA.styles, SKDEF = DATA.skills, RULES = DATA.rules;
+/* 어려움 모드: 같은 스무 곳을 h1~h20으로 한 벌 더 만듭니다. 물길과 적의 종류는 그대로, 세기와 규칙만 hard.st에서 가져옵니다. */
+const HARD = DATA.hard, HARDS = DATA.stages.map((s, i) => { const [rule, scale, hp, boss2] = HARD.st[i]; return { ...s, id: 'h' + (i + 1), hard: true, rule, scale, hp, boss2, waves: s.waves.map(([e, from, every, n]) => [e, from, Math.round(every * HARD.every * 10) / 10, n]) }; });
+for (const s of HARDS) STAGE[s.id] = s;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const skinOf = (fish, id) => fish.skins.find(s => s.id === id) || fish.skins[0];
 const sized = l => ({ ...l, len: Math.round(l.len < 70 ? l.len * 1.15 + 5 : l.len + 15 - (l.len - 70) * .1) });   // 작은 물고기일수록 조금 더 키워 도트 디테일을 살림
@@ -1070,8 +1137,9 @@ class Battle {
     const wp = gear.map(g => GEAR[g]).find(g => g?.sp) || DATA.gear.find(g => g.sp); this.skills = [...H.skills, { ...wp.sp, sp: 1 }].map(s => ({ ...s, cd: 0 }));   // 네 번째 칸은 든 무기의 전용 스킬
     this.bn = {}; this.offer = null; this.picks = 0; this.oxyUp = 0; this.nextPick = stage.endless ? RULES.pick : Infinity;
     this.flow = stage.flow ? { dir: 0, next: 1, left: stage.flow.first, v: 0, told: 0 } : null;
-    const si = Math.max(0, DATA.stages.indexOf(stage)); this.tier = Math.min(4, 1 + Math.floor((si + 1) / 5)); this.raidT = stage.waves.length ? (si ? 14 : 30) + Math.random() * 14 : Infinity;
-    this.waves = stage.waves.map(([enemy, from, every, count]) => ({ enemy, every, count, next: from })); this.boss = stage.boss ? { id: stage.boss[0], at: stage.boss[1] } : null;
+    const rl = this.rl = Object.fromEntries((stage.rule || []).map(r => [r, 1])); this.eliteN = 0; this.swarmT = rl.swarm ? HARD.swarm.first : Infinity; this.baseB.hitT = 0; if (rl.thin) this.oxyRegen = this.regen0 *= HARD.thin;
+    const si = this.si = stage.hard ? HARDS.indexOf(stage) : Math.max(0, DATA.stages.indexOf(stage)); this.tier = Math.min(4, 1 + Math.floor((si + 1) / 5)); this.raidT = stage.waves.length ? (si ? 14 : 30) + Math.random() * 14 : Infinity;
+    this.waves = stage.waves.map(([enemy, from, every, count]) => ({ enemy, every, count, next: from })); this.boss = stage.boss ? { id: stage.boss[0], at: stage.boss[1] } : null; this.boss2 = stage.boss2 ? { id: stage.boss2, at: HARD.twinAt } : null;
   }
   deploy(i) {
     const c = this.deck[i]; if (!c || this.over || c.cd > 0 || this.oxygen < c.stats.cost) return false;
@@ -1158,7 +1226,7 @@ class Battle {
     if (!t || t.lay !== u.lay && !t.isBase && !t.isHero && u.lay) return; const goal = t.lay && !u.lay ? 0 : t.isBase ? Math.min(u.y, .2 + u.off * 2) : clamp(t.y + u.off, 0, 1), d = goal - u.y, ty = STYLES[u.atk].type; if ((ty === 'shot' || ty === 'chain') && Math.abs(d) < .16) return; u.y += clamp(d, -rate * dt, rate * dt);
   }
   damage(t, amount, src) {
-    if (t.dead || (t.isHero && this.heroDown > 0)) return 0; if (t === this.baseB && this.guard) { if (this.t - (this.ping || 0) > .5) { this.ping = this.t; this.text(t, '보호막', '#9ff0ff'); } return 0; } let d = amount;
+    if (t.dead || (t.isHero && this.heroDown > 0)) return 0; if (t === this.baseB && this.guard) { if (this.t - (this.ping || 0) > .5) { this.ping = this.t; this.text(t, '보호막', '#9ff0ff'); } return 0; } if (t === this.baseB) t.hitT = this.t; let d = amount;
     for (const [id, p] of t.skills) { const f = SKILLS[id].incoming; if (f) d = f(this, t, d, p, src); }
     d *= 1 - t.buff.guard; if (d <= 0) return 0; t.flash = .1; const dealt = d; if (this.on) t.acc = (t.acc || 0) + d;
     if (t.shield > 0) { const a = Math.min(t.shield, d); t.shield -= a; d -= a; }
@@ -1167,7 +1235,7 @@ class Battle {
     t.hp = 0; if (t.isBase) { this.over = this.over || (t.team < 0 ? 'win' : 'lose'); return dealt; }
     if (t.isHero) { this.heroDown = t.stats.respawn; this.falls++; this.emit('fall'); this.text(t, '지휘관 이탈', '#ffb09c'); return dealt; }
     for (const [id, p] of t.skills) if (SKILLS[id].onDeath?.(this, t, p)) return dealt;
-    t.dead = true; if (t.team < 0) { this.kills++; if (this.bn.hunt) this.oxygen = Math.min(this.oxyMax, this.oxygen + 4 * this.bn.hunt); } this.emit(t.boss ? 'bossDie' : 'die'); if (this.on && t.acc >= 1) { this.text(t, String(Math.round(t.acc)), t.team > 0 ? '#ffb0a0' : '#fff6c0'); t.acc = 0; } this.fx.push({ k: 'corpse', x: t.x, u: t, t: 0, life: .9 });
+    t.dead = true; if (t.team < 0) { this.kills++; if (this.bn.hunt) this.oxygen = Math.min(this.oxyMax, this.oxygen + 4 * this.bn.hunt); if (t.elite) { this.oxygen = Math.min(this.oxyMax, this.oxygen + HARD.elite.oxygen); this.text(t, `산소 +${HARD.elite.oxygen}`, '#aef0ff'); } } this.emit(t.boss ? 'bossDie' : 'die'); if (this.on && t.acc >= 1) { this.text(t, String(Math.round(t.acc)), t.team > 0 ? '#ffb0a0' : '#fff6c0'); t.acc = 0; } this.fx.push({ k: 'corpse', x: t.x, u: t, t: 0, life: .9 });
     if (src?.skills) for (const [id, p] of src.skills) SKILLS[id].onKill?.(this, src, t, p);
     return dealt;
   }
@@ -1186,7 +1254,7 @@ class Battle {
   /* 공격은 두 단계: begin()에서 모션 시작 → 모션의 타격 시점에 resolve() */
   begin(u, t) { u.act = { style: u.atk, t: 0, dur: Math.min(.62, .85 / (u.stats.attackSpeed * (1 + u.haste))), n: 0, target: t, dist: Math.abs(t.x - u.x) - t.r * .6 }; }
   resolve(u, t) {
-    this.emit('hit', u.atk); const st = STYLES[u.atk], k = 1 / (st.hits || 1); let dmg = u.stats.atk * k * (1 + u.buff.atk + u.buff.hero + u.buff.school) * (1 - u.buff.weak); if (u.team > 0 && this.bn.ride && this.flow?.dir > 0) dmg *= 1 + .25 * this.bn.ride;
+    this.emit('hit', u.atk); const st = STYLES[u.atk], k = 1 / (st.hits || 1); let dmg = u.stats.atk * k * (1 + u.buff.atk + u.buff.hero + u.buff.school) * (1 - u.buff.weak); if (u.team > 0 && this.bn.ride && this.flow?.dir > 0) dmg *= 1 + .25 * this.bn.ride; if (u.mad) dmg *= HARD.rage;
     for (const [id, p] of u.skills) { const f = SKILLS[id].outgoing; if (f) dmg = f(this, u, t, dmg, p); }
     const hitFx = x => this.fx.push({ k: 'hit', style: u.atk, x, u: t, by: u, f: u.team, t: 0, life: u.team > 0 ? .46 : .28 });
     if (st.type === 'shot') { this.shots.push({ u, t, x: u.x + u.team * u.r, x0: u.x + u.team * u.r, span: Math.max(20, Math.abs(t.x - u.x) - t.r * .5 - u.r), dir: Math.sign(t.x - u.x) || u.team, dmg, st, dist: 0, hit: st.through ? new Set : null }); return; }
@@ -1200,9 +1268,15 @@ class Battle {
     if (st.type === 'beam') this.fx.push({ k: 'beam', u, x: u.x + u.team * u.r, x1: u.x + u.team * (u.stats.range + 20), t: 0, life: .25 }); else hitFx((t.x - u.team * t.r * .5));
     this.strike(u, t, dmg); for (const o of line) this.strike(u, o, dmg * .6);
   }
-  spawnEnemy(id) {
-    const e = ENEMY[id], k = this.stage.scale * (this.stage.endless ? 1 + this.t / RULES.endlessGrow : 1); e._s = e._s || Balance.build(e.b, e.atk, e.sk || [], 1);
-    this.met[id] = 1; this.units.push(new Unit({ team: -1, x: this.W - 100, y: Math.random(), lay: e.floor || 0, stats: { ...e._s, hp: e._s.hp * k, atk: e._s.atk * k }, look: e.look, atk: e.atk, skills: e.sk || [], boss: e.boss, kind: e.id }));
+  /* own을 주면 스테이지 세기 대신 그 값을 씁니다(떼 습격). 어려움 모드에서는 일곱 마리마다 하나가 정예입니다. */
+  spawnEnemy(id, own) {
+    const e = ENEMY[id], k = own || this.stage.scale * (this.stage.endless ? 1 + this.t / RULES.endlessGrow : 1), el = this.stage.hard && !e.boss && !own && ++this.eliteN % HARD.elite.every === 0; e._s = e._s || Balance.build(e.b, e.atk, e.sk || [], 1);
+    this.met[id] = 1; this.units.push(new Unit({ team: -1, x: this.W - 100, y: Math.random(), lay: e.floor || 0, stats: { ...e._s, hp: e._s.hp * k * (el ? HARD.elite.hp : 1), atk: e._s.atk * k * (el ? HARD.elite.atk : 1) }, look: e.look, atk: e.atk, skills: e.sk || [], boss: e.boss, kind: e.id, elite: el }));
+  }
+  /* 떼 습격: 3초 전에 알리고, 작은 물고기 한 종류가 줄지어 나옵니다. */
+  swarm() {
+    const S = HARD.swarm, id = S.ids[Math.floor(Math.random() * S.ids.length)], n = S.n + Math.floor(this.si / 5); this.swarmT += S.gap; this.swarmSaid = 0;
+    for (let i = 0; i < n; i++) { this.spawnEnemy(id, S.k[0] + S.k[1] * this.si); this.units[this.units.length - 1].x -= i * 9; }
   }
   /* 보스는 언제나 우리 물고기보다 기지 쪽에서 나옵니다. */
   bossIn(id) { for (const u of this.units) if (u.team > 0) u.x = Math.min(u.x, this.W - 112); this.spawnEnemy(id); }
@@ -1211,7 +1285,7 @@ class Battle {
      우리 바닥 물고기가 막는 적 없이 기지에 다가가면 확률이 올라가지만, 항상 막으러 오지는 않습니다. */
   raid() {
     const near = this.units.filter(u => u.team > 0 && u.lay && u.x > this.W * .45).length, mine = near > 0, open = !this.units.some(u => u.team > 0 && u.lay) && this.stage !== DATA.stages[0], foe = this.units.some(u => u.team < 0 && u.lay), tm = this.stage.endless ? Math.min(4, 1 + Math.floor(this.t / 60)) : this.tier;
-    this.raidT = this.t + (mine && !foe ? 5 + Math.random() * 6 : open ? 7 + Math.random() * 8 : 12 + Math.random() * 14); if (Math.random() > (mine && !foe ? .7 : open ? .8 : .55)) return;
+    this.raidT = this.t + (mine && !foe ? 5 + Math.random() * 6 : open ? 7 + Math.random() * 8 : 12 + Math.random() * 14) * (this.rl.floor ? HARD.raid : 1); if (Math.random() > (mine && !foe ? .7 : open ? .8 : .55)) return;
     this.lone = open ? (this.lone || 0) + 1 : 0;   // 바닥을 계속 비워 두면 한 번에 오는 수가 늘어남
     const pool = DATA.enemies.filter(e => e.floor && !e.boss && e.tier <= tm && e.tier >= tm - 1), e = pool[Math.floor(Math.random() * pool.length)]; this.spawnEnemy(e.id); if (e.tier < 3 && Math.random() < (open ? .6 : .35)) this.spawnEnemy(e.id); for (let i = 1; i < Math.min(this.lone, 6 - e.tier); i++) if (Math.random() < .75) this.spawnEnemy(e.id); for (let i = 2; i < Math.min(near, 5); i++) if (Math.random() < .6) this.spawnEnemy(e.id);
   }
@@ -1220,8 +1294,11 @@ class Battle {
     this.t += dt; this.tide(); this.current(dt); this.oxygen = Math.min(this.oxyMax, this.oxygen + this.oxyRegen * dt); this.mana = Math.min(this.hero.stats.mana, this.mana + this.hero.stats.manaRegen * dt);
     for (const c of this.deck) c.cd = Math.max(0, c.cd - dt); for (const s of this.skills) s.cd = Math.max(0, s.cd - dt);
     for (const w of this.waves) if (this.t >= w.next) { for (let i = 0; i < w.count; i++) this.spawnEnemy(w.enemy); w.next = this.t + w.every / (1 + Math.min(this.t / 140, 2)); }
+    if (this.t >= this.swarmT - HARD.swarm.warn && !this.swarmSaid) { this.swarmSaid = 1; this.emit('swarm'); } if (this.t >= this.swarmT) this.swarm();
+    if (this.rl.rage) for (const u of this.units) if (u.team < 0) u.mad = u.hp < u.maxHp * .5;
+    if (this.rl.mend) { const B = this.baseB; this.mending = B.hp < B.maxHp && this.t - B.hitT > HARD.mend.wait; if (this.mending) B.hp = Math.min(B.maxHp, B.hp + B.maxHp * HARD.mend.pct * dt); }
     if (this.t >= this.raidT) this.raid(); if (this.t >= this.nextPick) { this.nextPick += RULES.pick; this.offer = this.roll(); }
-    if (this.boss && this.baseB.hp <= this.baseB.maxHp * this.boss.at) { this.emit('boss', this.boss.id); this.bossIn(this.boss.id); this.boss = null; }
+    if (this.boss && this.baseB.hp <= this.baseB.maxHp * this.boss.at) { this.emit('boss', this.boss.id); this.bossIn(this.boss.id); this.boss = this.boss2; this.boss2 = null; }
     if (this.stage.endless && this.t >= this.nextBoss) { const id = ['king_grouper', 'mako', 'abyss_angler', 'giant_squid', 'whaleshark', 'great_white'][Math.floor(this.nextBoss / 80 - 1) % 6]; this.nextBoss += 80; this.emit('boss', id); this.bossIn(id); }
     if (this.on && (this.numT -= dt) <= 0) { this.numT = .3; for (const u of [...this.units, this.baseB, this.baseA, this.hero]) if (u.acc >= 1) { this.text(u, String(Math.round(u.acc)), u.team > 0 ? '#ffb0a0' : '#ffffff'); u.acc = 0; } }
     const h = this.hero; h.swing = Math.max(0, h.swing - dt * 4); h.flash = Math.max(0, h.flash - dt); if ((h.shieldT -= dt) <= 0) h.shield = 0;
@@ -1246,7 +1323,7 @@ class Battle {
     u.flash = Math.max(0, u.flash - dt); if ((u.slowT -= dt) <= 0) u.slow = 0; if ((u.shieldT -= dt) <= 0) u.shield = 0; if ((u.hasteT -= dt) <= 0) u.haste = 0;
     if (u.dot) { const f = u.flash, by = u.dot.src; this.damage(u, u.dot.dps * dt, null); u.flash = f; if (u.dead) { for (const [id, p] of by?.skills || []) SKILLS[id].onKill?.(this, by, u, p); return; }   /* 독과 출혈로 쓰러뜨려도 처치로 칩니다 */ if (u.dot && (u.dot.t -= dt) <= 0) u.dot = null; }
     u.phase += dt * (u.moving ? 9 : 4); if (u.stun > 0) { u.stun -= dt; return; }
-    u.atkCd = Math.max(0, u.atkCd - dt * u.stats.attackSpeed * (1 + u.haste) * (1 - u.slow));
+    u.atkCd = Math.max(0, u.atkCd - dt * u.stats.attackSpeed * (1 + u.haste) * (1 - u.slow) * (u.mad ? HARD.rage : 1));
     if (u.act) { if (!u.lay && !u.act.target.dead) this.align(u, u.act.target, .5, dt);
       const a = u.act, hits = HITS[STYLES[a.style].hits || 1]; a.t += dt;
       while (a.n < hits.length && a.t >= a.dur * hits[a.n]) { a.n++; let t = a.target; if (t.dead || (t.isHero && this.heroDown > 0)) t = a.target = this.target(u); if (!t) { u.act = null; return; } this.resolve(u, t); if (u.dead) return; }
@@ -1948,6 +2025,7 @@ function drawDemo(c, S, type, shot, x, nose, end, y, k, t) {
   if (k > .36) drawHit(c, S, tip, y, 1, (k - .36) / .64, 7, y + 26, z);
 }
 /* 눕힌 폰에서는 맵을 넓게 보는 대신 물고기를 더 크게 그립니다. 중형(비단잉어급)을 기준으로 소형은 작게, 대형은 크게 차이를 둡니다. 실제 전투 거리와 능력은 그대로입니다. */
+const REDS = new WeakMap(), redOf = cv => { let r = REDS.get(cv); if (!r) { r = document.createElement('canvas'); r.width = cv.width; r.height = cv.height; const c = r.getContext('2d'); c.drawImage(cv, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#ff2a10'; c.fillRect(0, 0, r.width, r.height); REDS.set(cv, r); } return r; };
 const BIGLOOK = new WeakMap(), bigLook = (look, m) => { let s = BIGLOOK.get(look); if (!s) BIGLOOK.set(look, s = {}); if (s[m]) return s[m]; const q = look.len / 76, f = 1 + (Math.max(1, Math.min(1.45 * Math.min(1, q ** .15), 300 / look.len)) - 1) * m; return s[m] = { ...look, len: Math.round(look.len * f), eyeR: (look.eyeR || TPL[look.t].eyeR || 1.7) * (1 + (f - 1) * .8), sc: look.sc && look.sc * f }; };
 class Renderer {
   big(look) { return this.zoom ? bigLook(look, this.zoom) : look; }
@@ -2048,15 +2126,22 @@ class Renderer {
     if (u.buff.hero > 0) for (let i = 0; i < 3; i++) { const z = (b.t * .8 + i / 3 + u.off * 9) % 1; if (z > .7) continue; const X = Math.round(x + (hash(i, Math.floor(u.off * 999)) - .5) * L.len * .9), Y = Math.round(y + f.dn * .6 - z * (f.up + f.dn + 8)); c.fillStyle = z < .35 ? '#fff6b8' : '#ffd24a'; c.fillRect(X, Y - 1, 1, 3); c.fillRect(X - 1, Y, 3, 1); }   // 수달 곁에서 강해진 물고기는 반짝입니다
     if (u.rarity === 'L') { c.globalAlpha = .5 + .3 * Math.sin(b.t * 5); for (let i = 0; i < 5; i++) { const p = b.t * 1.4 + i * 1.257; c.fillStyle = '#fff2a0'; c.fillRect(Math.round(x + Math.cos(p) * L.len * .62), Math.round(y + Math.sin(p) * L.len * .32), 2, 2); } c.globalAlpha = 1; }
     c.save(); c.translate(x, y); c.scale(u.team * (m.flip ? -1 : 1), 1); if (m.rot) c.rotate(m.flip ? -m.rot : m.rot); if (m.s) c.scale(m.s, m.s); c.globalAlpha = u.team > 0 ? .8 : .6; c.drawImage(haloOf(f.cv, u.team > 0 ? 0 : 1), -Math.round(f.ax) - 1, -Math.round(f.ay) - 1); c.globalAlpha = 1; c.drawImage(f.cv, -Math.round(f.ax), -Math.round(f.ay));
+    if (u.mad) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = REDUCE ? .25 : .2 + .14 * Math.sin(b.t * 9); c.drawImage(redOf(f.cv), -Math.round(f.ax), -Math.round(f.ay)); c.globalAlpha = 1; }   /* 격노한 적은 붉게 달아오릅니다 */
     const g = Math.max(u.flash > 0 ? .55 : 0, (m.glow || 0) * .5); if (g > .02) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = g; c.drawImage(f.cv, -Math.round(f.ax), -Math.round(f.ay)); } c.restore();
     if (a?.style === 'inhale' && m.m) { c.fillStyle = '#e8fbff'; for (let i = 0; i < 9; i++) { const q = 1 - (k * 2.4 + i / 9) % 1; c.fillRect(Math.round(x + u.team * (L.len * .5 + q * 60)), Math.round(y + (hash(i, 2) - .5) * 44 * q), 2, 1); } }
-    if (u.shield > 0) this.bubble(x, y, L.len * .62, Math.max(12, (f.up + f.dn) * .8)); const top = y - f.up - 10; if (u.hp < u.maxHp || u.boss) this.hpbar(u, x, top, clamp(L.len * .6, 18, 70));
+    if (u.shield > 0) this.bubble(x, y, L.len * .62, Math.max(12, (f.up + f.dn) * .8)); const top = y - f.up - 10, bw = clamp(L.len * .6, 18, 70); if (u.hp < u.maxHp || u.boss || u.elite) this.hpbar(u, x, top, bw); if (u.elite) this.crown(x - Math.round(bw / 2) - 13, top - 5, b.t, x, y, L.len);
     const st = u.stun > 0 ? 'stun' : u.dot ? u.dot.kind : u.haste > 0 ? 'haste' : u.slow > 0 ? 'slow' : u.buff.weak > 0 ? 'weakenAura' : null; if (st) c.drawImage(iconCanvas(st), x - 6, top - 15, 12, 12);
+  }
+  /* 정예: 체력 막대 옆의 왕관과 몸을 도는 금빛 */
+  crown(X, Y, t, x, y, len) {
+    const c = this.c; for (const [q, w, z] of [['#3a2404', 1, 1], ['#ffcf3a', 0, 0]]) { c.fillStyle = q; for (const [a, d, e, h] of [[0, 5, 11, 4], [0, 1, 2, 5], [9, 1, 2, 5], [3, 3, 5, 3], [4, 0, 3, 4]]) c.fillRect(X + a - w, Y + d - z, e + w * 2, h + z * 2); } c.fillStyle = '#ff5a3c'; c.fillRect(X + 5, Y + 6, 1, 2);
+    c.globalAlpha = .75; for (let i = 0; i < 4; i++) { const p = (REDUCE ? 0 : t * 1.8) + i * 1.571; c.fillStyle = '#ffd24a'; c.fillRect(Math.round(x + Math.cos(p) * len * .58), Math.round(y + Math.sin(p) * len * .26), 2, 2); } c.globalAlpha = 1;
   }
   base(b, u, cv, dir) {
     const c = this.c, x = Math.round(u.x) + (u.flash > 0 ? Math.round(Math.random() * 2) : 0), y = this.gy + 6; c.save(); c.translate(x, y); c.scale(dir, 1); c.drawImage(cv, -70, -166);
     if (u.flash > 0) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .25; c.drawImage(cv, -70, -166); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
     for (let i = 0; i < 30; i++) { const w = Math.round(Math.sin(b.t * 4 - i * .25) * i * .1); c.fillStyle = dir > 0 ? (i > 8 && i < 14 ? '#fff4c8' : w > 0 ? '#e0b02c' : '#f6d655') : (i > 8 && i < 14 ? '#2a1010' : w > 0 ? '#a02a1c' : '#d23a26'); c.fillRect(-8 + i, -160 + w, 1, 17 - (i > 22 ? Math.abs(i - 30) < 4 ? 6 : 3 : 0)); } c.restore();
+    if (u === b.baseB && b.mending) { c.fillStyle = '#7af08a'; for (let i = 0; i < 6; i++) { const z = (b.t * .6 + i / 6) % 1, X = Math.round(x - 50 + (i * 37) % 92), Y = Math.round(y - 20 - z * 90); c.globalAlpha = 1 - z; c.fillRect(X - 3, Y - 1, 7, 2); c.fillRect(X, Y - 4, 2, 7); } c.globalAlpha = 1; }   /* 기지 재생 */
     /* 보스가 살아 있는 동안의 보호막. 맞으면 잠깐 밝아집니다 */
     if (u === b.baseB && b.guard) { const hit = b.t - (b.ping || -9) < .18; this.bubble(x, y - 62, 82, 88); if (hit) this.bubble(x, y - 62, 82, 88); c.globalAlpha = .75; oval(c, x, y - 62, 87, 93, hit ? '#ffffff' : '#7ad8f8', 2, 4, REDUCE ? 0 : b.t * 2); c.globalAlpha = 1; }
   }
@@ -2159,7 +2244,7 @@ const Snd = {
       case 'die': T(500 * r, .16, { type: 'triangle', v: .2, to: 160 }); T(900, .06, { type: 'sine', v: .12, at: .1, to: 1500 }); break; case 'bossDie': T(180, .8, { type: 'sawtooth', v: .3, to: 40 }); N(.7, { v: .4, f: 700, to: 100, type: 'lowpass' }); break;
       case 'cast': if (['pebbleRain', 'quake', 'anchorDrop'].includes(v)) { for (const a of [0, .12, .26]) { T(120 * r, .3, { type: 'sine', v: .6, to: 40, at: a }); N(.2, { v: .35, f: 400, to: 160, at: a }); } } else if (['bigWave', 'whirl', 'spout'].includes(v)) { N(.9, { v: .5, f: 300, to: 2200, q: .5 }); T(90, .7, { type: 'sine', v: .4, to: 180 }); } else if (v === 'spear' || v === 'waveSlash') { N(.3, { v: .4, f: 1200, to: 6000, q: 2 }); T(500, .2, { type: 'sawtooth', v: .16, to: 1400 }); } else if (v === 'lotusHeal' || v === 'glare') arp([659, 880, 1047, 1319], .07, { type: 'sine' }); else if (v === 'waterCannon') { N(.55, { v: .55, f: 500, to: 2600, q: .6 }); T(120, .4, { type: 'sine', v: .4, to: 60 }); } else if (v === 'bubbleShield') arp([523, 659, 784, 1047], .05, { type: 'sine' }); else for (const a of [0, .13, .26, .33]) T(130, .16, { type: 'sine', v: .6, to: 60, at: a }); break;
       case 'charge': T(260, .24, { type: 'sine', v: .32, to: v === 'warDrum' ? 700 : 1100 }); N(.22, { v: .12, f: 600, to: 2600 }); break; case 'clean': for (const a of [0, .2, .4, .6, .8]) N(.14, { v: .22, f: 2400 * r, to: 3600, q: 2, at: a }); break; case 'eat': for (const a of [0, .3, .7]) T(520 * r, .07, { type: 'sine', v: .24, to: 1200, at: a }); break;
-      case 'pump': arp([392, 523, 659], .06); N(.2, { v: .15, f: 600, to: 1800 }); break; case 'fall': T(400, .5, { type: 'triangle', v: .35, to: 90 }); break; case 'flowWarn': T(v > 0 ? 440 : 392, .14, { type: 'triangle', v: .22, to: v > 0 ? 587 : 294 }); T(v > 0 ? 587 : 294, .18, { type: 'triangle', v: .2, at: .16 }); break; case 'flow': N(1.1, { v: .16, f: v > 0 ? 400 : 1500, to: v > 0 ? 1700 : 350 }); break; case 'boss': for (const a of [0, .32, .64]) { T(110, .28, { type: 'sawtooth', v: .3, at: a, to: 98 }); T(116, .28, { type: 'square', v: .14, at: a }); } break;
+      case 'pump': arp([392, 523, 659], .06); N(.2, { v: .15, f: 600, to: 1800 }); break; case 'fall': T(400, .5, { type: 'triangle', v: .35, to: 90 }); break; case 'flowWarn': T(v > 0 ? 440 : 392, .14, { type: 'triangle', v: .22, to: v > 0 ? 587 : 294 }); T(v > 0 ? 587 : 294, .18, { type: 'triangle', v: .2, at: .16 }); break; case 'flow': N(1.1, { v: .16, f: v > 0 ? 400 : 1500, to: v > 0 ? 1700 : 350 }); break; case 'swarm': for (const a of [0, .13, .26]) T(660, .1, { type: 'square', v: .14, at: a, to: 520 }); break; case 'boss': for (const a of [0, .32, .64]) { T(110, .28, { type: 'sawtooth', v: .3, at: a, to: 98 }); T(116, .28, { type: 'square', v: .14, at: a }); } break;
       case 'win': arp([523, 659, 784, 1047, 784, 1047, 1319], .11, { type: 'square', v: .2 }); arp([262, 330, 392, 523], .22, { v: .3 }); break; case 'lose': arp([392, 349, 311, 262, 196], .17, { type: 'triangle' }); break;
       case 'star': T(880, .3, { type: 'triangle', v: .36 }); T(1320, .35, { type: 'triangle', v: .28, at: .07 }); break; case 'level': arp([523, 659, 784, 1047, 1319], .06, { type: 'square', v: .18 }); break; case 'feed': T(300, .06, { v: .2, to: 520, type: 'triangle' }); T(380, .06, { v: .2, to: 640, type: 'triangle', at: .08 }); break;
       case 'skin': N(.4, { v: .18, f: 800, to: 5000, q: 2 }); arp([784, 988, 1175, 1568], .07, { type: 'sine', v: .24 }); break; case 'hatch': N(.05, { v: .3, f: 3000 }); N(.05, { v: .3, f: 2400, at: .13 }); arp([659, 880, 1175], .08, { at: .3, type: 'sine' }); break;
@@ -2714,6 +2799,125 @@ function rescueSim(runs, vw = 736, vh = 339, skill = .6) {
     } out.push([G.n, G.hits]);
   } const a = out.map(o => o[0]).sort((p, q) => p - q), at = p => a[Math.floor(p * (a.length - 1))]; return { avg: +(a.reduce((p, q) => p + q, 0) / runs).toFixed(1), low: at(.1), mid: at(.5), high: at(.9), hits: +(out.reduce((p, q) => p + q[1], 0) / runs).toFixed(1), stars: RS.stars.map(s => +(a.filter(q => q >= s).length / runs).toFixed(2)) };
 }
+/* ═══════════════ 저장 검사와 백업 코드 ═══════════════
+   백업 코드: MINMUL1.길이.검사값.본문 (본문은 저장 JSON을 LZW로 줄여 6비트씩 글자로 바꾼 것)
+   길이로 잘린 코드를, 검사값(CRC32)으로 한 글자라도 달라진 코드를 가려냅니다. 앞뒤에 다른 글이 붙어 있어도 읽습니다. */
+const SAVEV = 8, ABC64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', bitsOf = n => 32 - Math.clz32(n - 1);
+function lzPack(t) {
+  const D = new Map(); let n = 0, acc = 0, have = 0, out = '', cur = ''; for (; n < 128; n++) D.set(String.fromCharCode(n), n);
+  const put = s => { acc = acc << bitsOf(n) | D.get(s); have += bitsOf(n); while (have >= 6) { have -= 6; out += ABC64[acc >> have & 63]; } acc &= (1 << have) - 1; };
+  for (const c of t) { if (D.has(cur + c)) { cur += c; continue; } put(cur); if (n < 32768) D.set(cur + c, n++); cur = c; } if (cur) put(cur); if (have) out += ABC64[acc << 6 - have & 63]; return out;
+}
+function lzOpen(t) {
+  const D = []; let acc = 0, have = 0, out = '', prev = null; for (let i = 0; i < 128; i++) D.push(String.fromCharCode(i));
+  for (const c of t) {
+    const v = ABC64.indexOf(c); if (v < 0) throw Error('글자'); acc = acc << 6 | v; have += 6; const w = bitsOf(Math.min(32768, D.length + (prev === null ? 0 : 1))); if (have < w) continue;
+    have -= w; const q = acc >> have; acc &= (1 << have) - 1; const s = q < D.length ? D[q] : prev !== null && q === D.length ? prev + prev[0] : null; if (s === null) throw Error('순서'); if (prev !== null && D.length < 32768) D.push(prev + s[0]); out += s; prev = s;
+  } return out;
+}
+const CRCT = [...Array(256)].map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0; }), crcOf = t => { let c = -1; for (let i = 0; i < t.length; i++) c = CRCT[(c ^ t.charCodeAt(i)) & 255] ^ c >>> 8; return ((c ^ -1) >>> 0).toString(36); };
+const makeCode = s => { const b = lzPack(JSON.stringify({ at: Date.now(), by: VER, s }).replace(/[\u007f-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'))); return `MINMUL1.${b.length.toString(36)}.${crcOf(b)}.${b}`; };
+/* 글에서 코드를 찾아 읽습니다. { err } 또는 { save, at, by } */
+function readCode(text) {
+  const t = String(text).replace(/[\s\u200b-\u200f\u2060\ufeff]/g, ''), m = /MINMUL1\.([0-9a-z]+)\.([0-9a-z]+)\.([\w-]*)/.exec(t);
+  if (!m) return { err: /MINMUL[2-9]/.test(t) ? '더 새로운 버전에서 만든 코드입니다. 게임을 새로고침해 최신 버전으로 바꾼 뒤 불러오세요.' : '저장 코드가 아닙니다. MINMUL1로 시작하는 글자 전체를 복사했는지 확인하세요.' };
+  const len = parseInt(m[1], 36), b = m[3].slice(0, len); if (b.length < len) return { err: `코드가 잘렸습니다. ${len}자 가운데 ${b.length}자만 있습니다. 처음부터 끝까지 다시 복사하세요.` }; if (crcOf(b) !== m[2]) return { err: '코드의 글자가 일부 달라졌습니다. 다시 복사해서 붙여넣으세요.' };
+  try { const o = JSON.parse(lzOpen(b)); if (!o.s || typeof o.s !== 'object') throw Error(); if (o.s.ver > SAVEV) return { err: `더 새로운 버전(${String(o.by).slice(0, 20).replace(/[<&]/g, '')})에서 만든 코드입니다. 게임을 새로고침해 최신 버전으로 바꾼 뒤 불러오세요.` }; const s = blank(false); load(s, o.s); fixSave(s); upSave(s); return { save: s, at: +o.at || 0 }; } catch { return { err: '코드를 읽지 못했습니다. 다시 복사해서 붙여넣으세요.' }; }
+}
+/* 같은 종류의 값만 옮깁니다. 모르는 항목과 깨진 값은 버리고 처음 값을 씁니다. */
+const load = (to, o) => { if (o && typeof o === 'object') for (const k in to) { const v = o[k]; if (v !== null && typeof v === typeof to[k] && Array.isArray(v) === Array.isArray(to[k]) && (typeof v !== 'number' || Number.isFinite(v))) to[k] = v; } };
+/* 저장 안의 값이 게임에 있는 것이고 알맞은 범위인지 확인해 고칩니다. 켤 때와 코드를 불러올 때 모두 거칩니다. */
+function fixSave(s) {
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v), num = (v, a, b, d = a) => Number.isFinite(v) ? clamp(Math.round(v), a, b) : d, B = blank(s.all), only = (k, ok) => { s[k] = [...new Set(s[k])].filter(v => typeof v === 'string' && ok(v)); }, trim = (o, ok) => { for (const k in o) if (!ok(k, o[k])) delete o[k]; };
+  for (const [k, a, b] of [['pearls', 0, 1e9], ['food', 0, 1e9], ['scales', 0, 1e9], ['best', 0, 1e6], ['xp', 0, 1e6], ['lv', 1, GROW.heroMax], ['cleared', 0, DATA.stages.length], ['hard', 0, HARDS.length], ['health', 0, 100], ['mealN', 0, 99], ['pity', 0, RULES.gacha.pity - 1], ['tank', 0, AQ.tanks.length - 1], ['shape', -1, AQ.tanks.length - 1], ['dk', 0, 2], ['coach', 0, 9], ['tut', 0, 2]]) s[k] = num(s[k], a, b, B[k]); s.algae = clamp(Math.round(s.algae * 10) / 10, 0, 100);
+  for (const k of ['deck', 'keep', 'had', 'out']) only(k, f => FISH[f]); only('own', q => { const [f, k] = q.split('/'); return FISH[f]?.skins.some(x => x.id === k && x.r !== 'N'); }); only('gears', g => GEAR[g]); only('got', () => 1);
+  for (const k of ['sands', 'backs', 'filters', 'lights']) { only(k, id => AQ[k].some(x => x.id === id)); s[k] = [...new Set([...B[k], ...s[k]])]; const one = k.slice(0, -1); if (!s.all && !s[k].includes(s[one]) || !AQ[k].some(x => x.id === s[one])) s[one] = B[one]; }
+  s.gear = { ...B.gear, ...s.gear }; trim(s.gear, k => k in B.gear); trim(s.skins, (f, v) => FISH[f] && typeof v === 'string'); trim(s.stars, (k, v) => STAGE[k] && Number.isInteger(v) && v > 0 && v < 8); trim(s.decos, (k, v) => DECO[k] && Number.isInteger(v) && v > 0); trim(s.prog, (k, v) => Number.isFinite(v)); s.rescue = { ...B.rescue, ...s.rescue }; for (const k of ['n', 'best']) s.rescue[k] = num(s.rescue[k], 0, 1e4);
+  s.pets = s.pets.filter(p => obj(p) && PETS[p.id] && Number.isFinite(p.t)); s.place = s.place.filter(p => obj(p) && DECO[p.id] && Number.isFinite(p.x) && Number.isFinite(p.d)); s.decks = [0, 1, 2].map(i => Array.isArray(s.decks[i]) ? [...new Set(s.decks[i])].filter(f => FISH[f]).slice(0, RULES.maxDeck) : []);
+  trim(s.fish, (f, r) => FISH[f] && obj(r)); for (const r of Object.values(s.fish)) { r.lv = num(r.lv, 1, GROW.maxLv); r.care = num(r.care, 0, 1e6); r.gen = num(r.gen, 0, GROW.maxGen); r.egg = num(r.egg, 0, GROW.hatch); if ('fry' in r) r.fry = num(r.fry, 0, GROW.fryGames); if ('miss' in r) r.miss = num(r.miss, 0, 99); if ('fryK' in r && typeof r.fryK !== 'string') r.fryK = ''; }
+  return s;
+}
+/* 저장 형식이 바뀔 때마다 여기에 한 줄씩. 켤 때와 코드를 불러올 때 같은 길을 지납니다. v8: 덱 저장 칸 */
+function upSave(s) { if (s.ver < 8) { s.ver = 8; s.decks[0] = [...s.deck]; } return s; }
+
+/* ── 예비 저장 ──
+   .bak 지난번에 무사히 열린 저장, .undo 불러오기나 초기화로 바뀌기 직전의 저장 하나, .bad 읽지 못한 저장의 원본 */
+const isNew = s => !s.cleared && s.lv === 1 && !s.tut && !s.own.length, sideKey = k => KEY + '.' + k; let undoMem = null;
+function stash(s, why) { if (isNew(s)) return; undoMem = { at: Date.now(), why, s: JSON.parse(JSON.stringify(s)) }; try { localStorage.setItem(sideKey('undo'), JSON.stringify(undoMem)); } catch { } }
+function undoOf() { if (!undoMem) try { const o = JSON.parse(localStorage.getItem(sideKey('undo')) || 'null'); if (o?.s) undoMem = o; } catch { } if (!undoMem || undoMem.s.ver > SAVEV) return null; const s = blank(false); load(s, undoMem.s); return { at: +undoMem.at || 0, why: undoMem.why === '초기화' ? '초기화' : '불러오기', save: upSave(fixSave(s)) }; }
+
+/* ── 저장 백업 창 ── */
+let svSeg = 'out', svGot = null, svText = '', backTitle = false; const inFrame = (() => { try { return window.top !== window; } catch { return true; } })();
+const whenOf = t => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }, agoOf = t => { const h = (Date.now() - t) / 36e5; return !t ? '아직 백업한 적이 없습니다' : `마지막 백업: ${h < 1 ? '방금' : h < 24 ? Math.floor(h) + '시간 전' : Math.floor(h / 24) + '일 전'}`; };
+const saveRows = s => [['수달', `Lv.${s.lv}`], ['깬 스테이지', `${s.cleared} / ${NST}${s.hard ? ` · 어려움 ${s.hard}` : ''}`], ['별', Object.values(s.stars).reduce((a, v) => a + (v & 1) + (v >> 1 & 1) + (v >> 2 & 1), 0) + '개'], ['어항 물고기', s.keep.length + '종'], ['모은 스킨', s.own.length + '개'], ['진주', s.pearls], ['먹이', s.food], ['비늘', s.scales]];
+const vsHTML = (a, A, b, B) => { const x = saveRows(a), y = saveRows(b); return `<table class="svt"><tr><th></th><th>${A}</th><th>${B}</th></tr>${x.map(([n, v], i) => `<tr><th>${n}</th><td>${v}</td><td class="${v === y[i][1] ? '' : 'df'}">${y[i][1]}</td></tr>`).join('')}</table>`; };
+const headLine = s => `민물 수비대 저장 · ${whenOf(Date.now())} · Lv.${s.lv}`, canShare = () => !PC && !!navigator.share;
+function saveSheet(seg = svSeg) {
+  svSeg = seg; tank = null; const U = undoOf(), s = db.real, out = seg === 'out'; if (out) { if (save === s) persist(); svText = headLine(s) + '\n' + makeCode(s); } else svGot = null;
+  openSheet('save', `<div class="who"><h2>저장 백업</h2></div><button class="x" data-x aria-label="닫기">×</button><div class="seg"><button data-sv="out" aria-pressed="${out}">내보내기</button><button data-sv="in" aria-pressed="${!out}">불러오기</button></div><div class="body sv">${out ? `
+    <p class="note">저장은 <b>이 기기의 이 브라우저</b>에만 있습니다. 방문 기록을 지우거나 폰을 바꾸면 사라지니, 코드를 메모장이나 메신저에 보관해 두세요.${save.all ? ' 테스트 모드가 아닌 <b>본편 저장</b>을 내보냅니다.' : ''}</p>
+    <div class="svk">${saveRows(s).slice(0, 5).map(([n, v]) => `<span class="nb">${n} <b>${v}</b></span>`).join('')}</div>
+    <textarea id="svOut" readonly rows="4" spellcheck="false" aria-label="저장 코드"></textarea><p class="note" id="svAgo">${agoOf(db.opt.bk)}</p>` : `
+    <p class="note">다른 기기나 브라우저에서 내보낸 코드를 붙여넣으세요. 바꾸기 전에 지금 저장과 비교해서 보여 줍니다.</p>
+    <textarea id="svIn" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="여기에 저장 코드를 붙여넣으세요" aria-label="저장 코드 붙여넣기"></textarea>
+    <div class="two2">${navigator.clipboard?.readText ? '<button class="btn alt" id="svPaste">붙여넣기</button>' : ''}<label class="btn alt">파일 열기<input type="file" id="svFile" accept=".txt,text/plain" hidden></label></div><div id="svMsg" role="status"></div>
+    ${U ? `<div class="undo"><span><b>${U.why} 전 저장이 남아 있습니다</b><small>${whenOf(U.at)} · 수달 Lv.${U.save.lv} · ${U.save.cleared}스테이지</small></span><button class="toggle" id="svUndo">되돌리기</button></div>` : ''}`}</div>
+    <div class="acts">${out ? `<button class="btn go" id="svCopy">코드 복사</button>${canShare() ? '<button class="btn alt" id="svShare">공유하기</button>' : inFrame ? '' : '<button class="btn alt" id="svSave">파일로 저장</button>'}` : '<button class="btn go" id="svGo" disabled>이 저장으로 바꾸기</button>'}</div>`);
+  if (out) $('svOut').value = svText;
+}
+function svCheck(t) {
+  const M = $('svMsg'); if (!M) return; svGot = null; if (t.trim()) { const r = readCode(t); if (r.err) M.innerHTML = `<p class="svx">${r.err}</p>`; else { svGot = r; M.innerHTML = vsHTML(db.real, '지금', r.save, '불러올 저장') + `<p class="note">${r.at ? whenOf(r.at) + '에 만든 코드입니다.' : ''}${r.save.cleared < db.real.cleared || r.save.hard < db.real.hard || r.save.lv < db.real.lv ? ' <b class="down">지금 저장이 더 앞서 있습니다.</b>' : ''}</p>`; } } else M.innerHTML = ''; $('svGo').disabled = !svGot; if (svGot) M.scrollIntoView?.call && ($('sheet').querySelector('.body').scrollTop = M.offsetTop - 60);
+}
+const backedUp = t => { db.opt.bk = Date.now(); persist(); Snd.play('coin'); toast(t); if ($('svAgo')) $('svAgo').textContent = agoOf(db.opt.bk); };
+async function copyCode() {
+  let ok = false; try { await navigator.clipboard.writeText(svText); ok = true; } catch { const t = $('svOut'); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(0, t.value.length); try { ok = document.execCommand('copy'); } catch { } } }
+  if (ok) return backedUp('저장 코드를 복사했습니다. 메모장이나 메신저에 붙여넣어 두세요'); Snd.play('no'); toast('복사가 막혀 있습니다. 위의 글자를 길게 눌러 모두 선택한 뒤 복사하세요');
+}
+async function shareCode() { try { await navigator.share({ title: '민물 수비대 저장', text: svText }); backedUp('저장 코드를 보냈습니다'); } catch (e) { if (e.name !== 'AbortError') { Snd.play('no'); toast('공유를 열지 못했습니다. 코드 복사를 써 주세요'); } } }
+function fileCode() { const a = document.createElement('a'), d = new Date(), p = v => String(v).padStart(2, '0'), u = URL.createObjectURL(new Blob([svText], { type: 'text/plain' })); a.href = u; a.download = `민물수비대_저장_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.txt`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 9000); backedUp('저장 파일을 내려받습니다. 다운로드 폴더를 확인하세요'); }
+/* 저장을 통째로 바꿉니다. 바뀌기 전 저장은 .undo에 하나 남겨 되돌릴 수 있습니다. */
+function putSave(s, why) {
+  if (isNew(db.real)) { if (why === '되돌리기') { undoMem = null; try { localStorage.removeItem(sideKey('undo')); } catch { } } } else stash(db.real, '불러오기');
+  db.real = save = s; db.useTest = false; db.opt.story = true; gifted = null; scaleGift = 0; crew = []; trial = null; aqMode = ''; edit = false; tab = 'home'; backTitle = false; $('overlay').hidden = true; closeSheet(); persist(); Snd.play('legend'); showTitle(); toast(why === '되돌리기' ? '전에 쓰던 저장으로 되돌렸습니다' : '저장을 불러왔습니다');
+}
+function askSave(s, why) {
+  Snd.play('tap'); askT = performance.now(); dialog(why === '되돌리기' ? '저장을 되돌릴까요?' : '저장을 바꿀까요?', `${vsHTML(db.real, '지금', s, '바꿀 저장')}<p class="c">${isNew(db.real) ? '지금은 새로 시작한 상태라 잃을 진행이 없습니다.' : '지금 저장은 따로 남겨 둡니다. <span class="nb">불러오기 창에서 한 번 되돌릴 수 있습니다.</span>'}</p>`, [['바꾸기', () => { if (!early()) putSave(s, why); }], ['취소', () => { $('overlay').hidden = true; }]]);
+}
+function saveClick(b, d) {
+  if (d.sv) { Snd.play('tap'); saveSheet(d.sv); return true; } switch (b.id) {
+    case 'toSave': Snd.play('tap'); saveSheet('out'); return true; case 'svCopy': copyCode(); return true; case 'svShare': shareCode(); return true; case 'svSave': fileCode(); return true;
+    case 'svPaste': navigator.clipboard.readText().then(t => { if ($('svIn')) { $('svIn').value = t; svCheck(t || ' x'); Snd.play(svGot ? 'pop' : 'no'); } }, () => { Snd.play('no'); toast('붙여넣기가 막혀 있습니다. 칸을 길게 눌러 붙여넣으세요'); }); return true;
+    case 'svGo': if (svGot) askSave(svGot.save, '불러오기'); return true; case 'svUndo': { const U = undoOf(); if (U) askSave(U.save, '되돌리기'); return true; }
+  } return false;
+}
+
+/* ── 어려움 모드 화면 ── 진행(save.hard)과 별(save.stars.h1~h20)은 보통과 따로 셉니다. */
+function drawHardBtn(H) {
+  const b = $('toHard'), open = hardOpen(); b.hidden = !open && save.cleared < HARD.need / 2; if (b.hidden) return; b.className = H ? 'on' : open ? save.seen.hard ? '' : 'nw' : 'off';
+  b.innerHTML = `${icon(open ? 'frenzy' : 'lock')}<span>${H ? '보통 모드로' : '어려움 모드'}<small>${H ? `${save.cleared} / ${NST} 되찾음` : open ? save.hard >= NST ? '모두 되찾음!' : `${save.hard} / ${NST} 되찾음` : `${HARD.need}스테이지 뒤`}</small></span>`;
+}
+function hardTap() {
+  const s = STAGE[save.stage]; if (!hardOpen()) { Snd.play('no'); return toast(`${HARD.need}스테이지를 깨면 열립니다`); } if (s.hard) { save.stage = 's' + (idx(s.id) + 1); Snd.play('tab'); return drawLobby(); }
+  save.stage = 'h' + Math.min(save.hard + 1, NST); Snd.play('tab'); if (!save.seen.hard) { save.seen.hard = 1; drawLobby(); return hardInfo(STAGE[save.stage], 1); } drawLobby();
+}
+/* 규칙 설명: 처음 들어올 때 한 번, 그 뒤에는 규칙 띠를 누를 때마다 */
+function hardInfo(s, hi) {
+  Snd.play('open'); const R = RULES.reward, i = idx(s.id), E = HARD.elite, p = Object.entries(HARD.prize).map(([k, v]) => `<span class="nb">${k}스테이지 ${v.skin ? DATA.rarity[v.skin] + ' 스킨' : `비늘 ${v.scales}`}</span>`).join(', ');
+  dialog(hi ? '어려움 모드' : `어려움 ${i + 1}. ${s.name}`, `${hi ? '<p class="c">되찾은 물길에 더 강한 적이 돌아왔습니다. <span class="nb">스테이지마다 특별한 규칙이 있습니다.</span></p>' : ''}<div class="abils">${s.rule.map(r => HARD.rules[r]).map(r => abil(r.ic, r.n, r.d)).join('')}${s.flow ? abil('wave', '물살', '물살이 흐르는 곳입니다. 순류에 밀어붙이고 역류에는 바닥 물고기로 버티세요.') : ''}${abil('atkAura', '정예', `일곱 마리마다 왕관을 쓴 정예가 섞여 나옵니다. 체력은 ${E.hp}배, 쓰러뜨리면 산소 ${E.oxygen}을 줍니다.`)}</div><p class="note">첫 승리: 진주 ${HARD.first}, 비늘 ${HARD.scale} (보스 ${HARD.scaleBoss}). 깜짝 보상: ${p}. 별과 진행은 보통 모드와 따로 셉니다.</p>`, [['확인', () => { $('overlay').hidden = true; }]]);
+}
+/* 어려움 5, 10, 15, 20스테이지의 첫 승리 보상. 스킨은 아직 없는 것 가운데 하나, 다 모았으면 비늘 */
+function hardPrize(n, news) {
+  const P = HARD.prize[n]; if (!P) return; let sc = P.scales || 0; if (P.skin) { const L = canGet().filter(q => !save.own.includes(q) && skinOf(FISH[q.split('/')[0]], q.split('/')[1]).r === P.skin); if (L.length) { const q = L[Math.floor(Math.random() * L.length)], [f, k] = q.split('/'), K = skinOf(FISH[f], k); save.own.push(q); news.push({ snd: 'legend', art: q, t: `${DATA.rarity[P.skin]} 스킨: ${K.name}`, s: `어려움 ${n}스테이지 보상. ${FISH[f].name}의 스킨에서 입힐 수 있습니다` }); } else sc = RULES.gacha.dupe[P.skin]; }
+  if (sc) { save.scales += sc; news.push({ snd: 'coin', ic: 'scale', t: `비늘 +${sc}`, s: `어려움 ${n}스테이지 보상` }); } if (n === NST) news.push({ snd: 'legend', ic: 'frenzy', t: '진정한 물의 수호자', s: '어려움 모드의 스무 곳을 모두 되찾았습니다!' });
+}
+
+/* ── 덱 저장 칸 ──
+   save.deck은 언제나 지금 쓰는 덱이고, save.decks[save.dk]에 그대로 따라 적습니다. 따로 저장 버튼을 누를 필요가 없습니다. */
+const deckTabs = () => `<div class="dks" role="group" aria-label="덱 고르기">${[0, 1, 2].map(i => `<button data-dk="${i}" aria-pressed="${save.dk === i}" aria-label="덱 ${i + 1}${save.decks[i].length || save.dk === i ? '' : ' (비어 있음)'}" class="${save.decks[i].length || save.dk === i ? '' : 'no'}"><i>덱 </i>${i + 1}</button>`).join('')}</div>`;
+function useDeck(n) {
+  if (n === save.dk) return Snd.play('tap'); save.decks[save.dk] = [...save.deck]; const want = save.decks[n], d = want.filter(f => FISH[f] && hasFish(f)), miss = want.length - d.length; save.dk = n;
+  if (d.length) save.deck = d; toast(d.length ? miss ? `덱 ${n + 1}: 어항에 없는 물고기 ${miss}종이 빠졌습니다` : `덱 ${n + 1}을 씁니다`.replace('2을', '2를') : `덱 ${n + 1}: 지금 덱을 복사했습니다. 바꾼 내용은 저절로 저장됩니다`); Snd.play('deploy'); drawLobby();
+}
 
 /* ═══════════════ 9. UI: 국기·카드 ═══════════════ */
 const rects = (...r) => r.map(([x, y, w, h, f]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`).join('');
@@ -2806,13 +3010,16 @@ class Tank {
 
 /* ═══════════════ 10. 저장과 성장 ═══════════════ */
 const $ = id => document.getElementById(id), KEY = 'freshwater-guard.v3', NST = DATA.stages.length; DATA.endless.waves && (STAGE.s0 = DATA.endless);
-const blank = all => ({ all, lv: 1, xp: 0, cleared: 0, stars: {}, pearls: all ? 99999 : RULES.start.pearls, food: all ? 99999 : 80, scales: all ? 99999 : 0, own: [], skins: {}, deck: [...RULES.start.fish], gear: { weapon: 'pebble_baton', armor: 'waterweed_cloak', accessory: 'amazon_totem' }, gears: [], met: {}, ver: 7, rescue: { day: '', n: 0, best: 0 }, coach: all ? 9 : 0, had: [], tank: 0, shape: -1, keep: [...RULES.start.fish], out: [], sand: 'gold', back: 'clear', sands: ['none', 'gold'], backs: ['clear'], decos: { vallis: 1 }, place: [{ id: 'vallis', x: .2, d: .7, r: 0 }], health: 70, algae: 0, filter: 'none', filters: ['none'], light: 'room', lights: ['room'], pets: [], meal: '', mealN: 0, stage: 's1', pity: 0, fish: {}, seen: {}, day: '', prog: {}, got: [], best: 0, tut: 0 });
-const db = { real: blank(false), test: blank(true), useTest: false, opt: { bgm: .6, sfx: .8, view: 'full', pad: 'stick', story: false } };
-const load = (to, o) => { if (o) for (const k in to) if (typeof o[k] === typeof to[k]) to[k] = o[k]; };
-try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'), v2 = !o && JSON.parse(localStorage.getItem('freshwater-guard.v2') || 'null'); if (o) { load(db.real, o.real); load(db.test, o.test); db.useTest = !!o.useTest; load(db.opt, o.opt); } else if (v2) for (const k of ['cleared', 'pearls', 'scales', 'own', 'pity']) if (typeof v2[k] === typeof db.real[k]) db.real[k] = v2[k]; } catch { /* 저장소를 못 쓰면 새로 시작 */ }
+const blank = all => ({ all, lv: 1, xp: 0, cleared: 0, stars: {}, pearls: all ? 99999 : RULES.start.pearls, food: all ? 99999 : 80, scales: all ? 99999 : 0, own: [], skins: {}, deck: [...RULES.start.fish], gear: { weapon: 'pebble_baton', armor: 'waterweed_cloak', accessory: 'amazon_totem' }, gears: [], met: {}, ver: SAVEV, decks: [[], [], []], dk: 0, hard: 0, rescue: { day: '', n: 0, best: 0 }, coach: all ? 9 : 0, had: [], tank: 0, shape: -1, keep: [...RULES.start.fish], out: [], sand: 'gold', back: 'clear', sands: ['none', 'gold'], backs: ['clear'], decos: { vallis: 1 }, place: [{ id: 'vallis', x: .2, d: .7, r: 0 }], health: 70, algae: 0, filter: 'none', filters: ['none'], light: 'room', lights: ['room'], pets: [], meal: '', mealN: 0, stage: 's1', pity: 0, fish: {}, seen: {}, day: '', prog: {}, got: [], best: 0, tut: 0 });
+const db = { real: blank(false), test: blank(true), useTest: false, opt: { bgm: .6, sfx: .8, view: 'full', pad: 'stick', story: false, bk: 0 } };
+/* 저장 읽기. 읽을 수 없으면 원본을 .bad에 남겨 두고, 지난번에 무사히 열린 .bak으로 이어 갑니다. */
+let OLD = null, healed = ''; { const get = k => { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' && v.real && typeof v.real === 'object' ? v : null; }; let raw = null;
+  try { raw = localStorage.getItem(KEY); OLD = get(KEY); } catch { } if (raw && !OLD && raw !== 'null') { healed = 'lost'; try { localStorage.setItem(KEY + '.bad', raw); OLD = get(KEY + '.bak'); if (OLD) healed = 'bak'; } catch { } } else if (OLD) try { localStorage.setItem(KEY + '.bak', raw); } catch { } }
+if (OLD) { for (const m of ['real', 'test']) { load(db[m], OLD[m]); db[m].ver = Number.isFinite(OLD[m]?.ver) ? OLD[m].ver : OLD[m] ? 0 : SAVEV; } db.useTest = !!OLD.useTest; load(db.opt, OLD.opt); } else try { const v2 = JSON.parse(localStorage.getItem('freshwater-guard.v2') || 'null'); if (v2) { load(db.real, { cleared: v2.cleared, pearls: v2.pearls, scales: v2.scales, own: v2.own, pity: v2.pity }); db.real.ver = 0; } } catch { }
+for (const s of [db.real, db.test]) fixSave(s);
 const unlockedIn = (s, f) => s.all || s.had.includes(f) || (FISH[f].lv ? s.lv >= FISH[f].lv : FISH[f].unlock <= s.cleared);
 /* v5 전의 저장: 어항 번호를 새 목록에 맞추고, 예전 해금 속도로 이미 연 물고기는 그대로 둡니다. */
-try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); for (const m of ['real', 'test']) { const s = db[m], v = o?.[m]?.ver || 0; if (v >= 5) continue; if (o?.[m]) s.tank = Math.max(0, AQ.tanks.findIndex(t => t.id === 't' + clamp(s.tank, 0, 7))); if (s.cleared + s.lv > 1) s.had = Object.keys(DATA.oldUnlock).filter(f => { const [u, lv] = DATA.oldUnlock[f]; return lv ? s.lv >= lv : u <= s.cleared; }); s.ver = 5; } } catch { }
+{ const o = OLD; for (const m of ['real', 'test']) { const s = db[m], v = s.ver; if (v >= 5) continue; if (o?.[m]) s.tank = Math.max(0, AQ.tanks.findIndex(t => t.id === 't' + clamp(s.tank, 0, 7))); if (s.cleared + s.lv > 1) s.had = Object.keys(DATA.oldUnlock).filter(f => { const [u, lv] = DATA.oldUnlock[f]; return lv ? s.lv >= lv : u <= s.cleared; }); s.ver = 5; } }
 /* v6: 수달 레벨 보상이 바뀌었습니다. 이미 받은 삼지창은 그대로 두고, 지난 레벨의 재화 차액을 한 번 드립니다. */
 let gifted = null; for (const s of [db.real, db.test]) if (s.ver < 6) {
   s.ver = 6; if (s.all || s.cleared || s.tut || s.lv > 1) s.coach = 9; if (s === db.test || s.lv < 2) continue; if (s.lv >= 10) s.gears.push('dragon_trident');
@@ -2823,9 +3030,9 @@ let scaleGift = 0; for (const s of [db.real, db.test]) if (s.ver < 7) { s.ver = 
 /* 치어 동행이 생기기 전에 새끼를 낳은 물고기도 5게임을 받습니다. fry가 한 번 적히면 다시 주지 않습니다. */
 for (const s of [db.real, db.test]) for (const r of Object.values(s.fish)) if (r.gen > 0 && r.fry === undefined) r.fry = GROW.fryGames;
 /* 어항이 없던 v3 저장: 이미 연 물고기가 모두 들어가는 어항을 그냥 줍니다. */
-try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if ((!o || !o.real?.ver) && db.real.cleared + db.real.lv > 1) { const n = DATA.fish.filter(f => unlockedIn(db.real, f.id)).length; while (AQ.tanks[db.real.tank].cap < n) db.real.tank++; } for (const m of ['real', 'test']) if (o?.[m]?.filter === 1) { db[m].filter = 'canister'; db[m].filters.push('canister'); } } catch { }
+{ const o = OLD; if (o && !o.real?.ver && db.real.cleared + db.real.lv > 1) { const n = DATA.fish.filter(f => unlockedIn(db.real, f.id)).length; while (AQ.tanks[db.real.tank].cap < n) db.real.tank++; } for (const m of ['real', 'test']) if (o?.[m]?.filter === 1) { db[m].filter = 'canister'; db[m].filters.push('canister'); } for (const s of [db.real, db.test]) upSave(s); }
 db.real.all = false; db.test.all = true; Snd.opt = db.opt; let save = db.useTest ? db.test : db.real;
-let saveBad = false; const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); saveBad = false; } catch { saveBad = true; } };
+let saveBad = false; const persist = () => { save.decks[save.dk] = [...save.deck]; try { localStorage.setItem(KEY, JSON.stringify(db)); saveBad = false; } catch { saveBad = true; } };
 const unlocked = f => unlockedIn(save, f), tankCap = () => save.all ? 999 : AQ.tanks[save.tank].cap, hasFish = f => save.all || unlocked(f) && save.keep.includes(f), lockText = F => F.lv ? `수달 Lv.${F.lv}` : `${F.unlock}스테이지`, hasSkin = (f, k) => save.all || k.r === 'N' || save.own.includes(f + '/' + k.id), hasGear = g => save.all || (g.price ? save.gears.includes(g.id) : g.lv ? save.lv >= g.lv || save.gears.includes(g.id) : g.unlock <= save.cleared), openStage = i => save.all || i <= save.cleared;
 const equipped = f => { const k = skinOf(FISH[f], save.skins[f]); return hasSkin(f, k) ? k.id : FISH[f].skins[0].id; }, gearIds = () => Object.values(save.gear), rec = f => save.fish[f] || (save.fish[f] = { lv: 1, care: 0, gen: 0, egg: 0 });
 gearNow = () => save.gear;
@@ -2898,10 +3105,12 @@ function tidy() {
   save.place = save.place.filter(p => DECO[p.id]).slice(0, AQ.tanks[save.tank].slots);
   save.deck = [...new Set(save.deck)].filter(f => FISH[f] && hasFish(f)).slice(0, RULES.maxDeck);
   for (const s in save.gear) { const g = GEAR[save.gear[s]]; if (!g || g.slot !== s || !hasGear(g)) save.gear[s] = DATA.gear.find(x => x.slot === s && hasGear(x)).id; }
-  if (!STAGE[save.stage] || (save.stage === 's0' ? !save.all && save.cleared < DATA.endless.need : !openStage(idx(save.stage)))) save.stage = DATA.stages[Math.min(save.cleared, NST - 1)].id;
+  if (!canPlay(STAGE[save.stage])) save.stage = DATA.stages[Math.min(save.cleared, NST - 1)].id;
 }
 const waiting = () => save.all ? [] : DATA.fish.map(f => f.id).filter(f => unlocked(f) && !save.keep.includes(f)), freeSlots = () => Math.max(0, tankCap() - save.keep.length);
-const idx = id => DATA.stages.findIndex(s => s.id === id), recLv = i => Math.round(1 + i * .7);
+/* 스테이지 번호: s1~s20 보통, h1~h20 어려움, s0 끝없는 급류(-1) */
+const idx = id => /^[sh]\d+$/.test(id) ? +id.slice(1) - 1 : -1, recLv = (i, hard) => hard ? Math.round(HARD.lv[0] + i * HARD.lv[1]) : Math.round(1 + i * .7);
+const hardOpen = () => save.all || save.cleared >= HARD.need, canPlay = s => !s ? false : s.hard ? hardOpen() && (save.all || idx(s.id) <= save.hard) : s.endless ? save.all || save.cleared >= DATA.endless.need : openStage(idx(s.id));
 const starsHTML = (n, cls = '') => `<span class="stars ${cls}">${[1, 2, 4].map(b => `<img class="ic ${n & b ? '' : 'off'}" src="${iconUrl.star || (icon('star'), iconUrl.star)}" alt="">`).join('')}</span>`;
 const ga = s => s + ((s.charCodeAt(s.length - 1) - 0xAC00) % 28 ? '이' : '가');
 let toastT; const toast = s => { $('toast').textContent = s; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 1900); };
@@ -3001,21 +3210,21 @@ function endTrial(yes) {
   drawLobby(); if (k === 'tank') pickSheet();
 }
 function drawMap() {
-  const s = STAGE[save.stage], i = idx(s.id), end = s.endless, st = save.stars[s.id] || 0, W = 68, pos = q => [44 + q * W, 44 + Math.round(Math.sin(q * 1.15) * 13)], n = NST + 1;
-  $('banner').innerHTML = `<button data-go="-1" aria-label="이전 스테이지" ${i === 0 ? 'disabled' : ''}>◀</button><div><small>${end ? '무한 도전' : `스테이지 ${i + 1} / ${NST}`}</small><h2>${s.name}</h2><small>${end ? `최고 기록 ${mmss(save.best)}` : `권장 물고기 Lv.${recLv(i)}${s.flow ? ' · <span class="fl">물살</span>' : ''}`}</small></div><button data-go="1" aria-label="다음 스테이지" ${end || !(i + 1 < NST ? openStage(i + 1) : save.all || save.cleared >= DATA.endless.need) ? 'disabled' : ''}>▶</button>`;
-  drawRescueBtn(); $('trail').style.width = 88 + (n - 1) * W + 'px'; const pts = [...Array(n)].map((_, q) => pos(q).join()).join(' ');
-  $('trail').innerHTML = `<svg width="${88 + (n - 1) * W}" height="88" shape-rendering="crispEdges"><polyline points="${pts}" fill="none" stroke="#5fb8c4" stroke-width="6" stroke-dasharray="6 8"/></svg>` + DATA.stages.map((q, j) => `<button class="node ${j < save.cleared || save.stars[q.id] ? 'done' : ''} ${q.boss ? 'boss' : ''}" style="left:${pos(j)[0]}px;top:${pos(j)[1]}px" data-stage="${q.id}" aria-pressed="${q === s}" aria-label="${j + 1}. ${q.name}${q.boss ? ' (보스)' : ''}" ${openStage(j) ? '' : 'disabled'}>${j + 1}${save.stars[q.id] ? starsHTML(save.stars[q.id]) : ''}</button>`).join('') + `<button class="node" style="left:${pos(NST)[0]}px;top:${pos(NST)[1]}px" data-stage="s0" aria-pressed="${!!end}" aria-label="끝없는 급류" ${save.all || save.cleared >= DATA.endless.need ? '' : 'disabled'}>${icon('wave')}</button>`;
+  const s = STAGE[save.stage], H = s.hard, L = H ? HARDS : DATA.stages, i = idx(s.id), end = s.endless, st = save.stars[s.id] || 0, W = 68, pos = q => [44 + q * W, 44 + Math.round(Math.sin(q * 1.15) * 13)], n = NST + (H ? 0 : 1); $('s-map').classList.toggle('hard', !!H);
+  $('banner').innerHTML = `<button data-go="-1" aria-label="이전 스테이지" ${i === 0 ? 'disabled' : ''}>◀</button><div><small>${end ? '무한 도전' : `${H ? '<b>어려움</b>' : '스테이지'} ${i + 1} / ${NST}`}</small><h2>${s.name}</h2><small>${end ? `최고 기록 ${mmss(save.best)}` : `권장 물고기 Lv.${recLv(i, H)}${s.flow ? ' · <span class="fl">물살</span>' : ''}`}</small></div><button data-go="1" aria-label="다음 스테이지" ${end || !canPlay(L[i + 1] || (H ? null : DATA.endless)) ? 'disabled' : ''}>▶</button>`;
+  drawRescueBtn(); drawHardBtn(H); $('trail').style.width = 88 + (n - 1) * W + 'px'; const pts = [...Array(n)].map((_, q) => pos(q).join()).join(' ');
+  $('trail').innerHTML = `<svg width="${88 + (n - 1) * W}" height="88" shape-rendering="crispEdges"><polyline points="${pts}" fill="none" stroke="#5fb8c4" stroke-width="6" stroke-dasharray="6 8"/></svg>` + L.map((q, j) => `<button class="node ${j < (H ? save.hard : save.cleared) || save.stars[q.id] ? 'done' : ''} ${q.boss ? 'boss' : ''}" style="left:${pos(j)[0]}px;top:${pos(j)[1]}px" data-stage="${q.id}" aria-pressed="${q === s}" aria-label="${j + 1}. ${q.name}${q.boss ? ' (보스)' : ''}" ${canPlay(q) ? '' : 'disabled'}>${j + 1}${save.stars[q.id] ? starsHTML(save.stars[q.id]) : ''}</button>`).join('') + (H ? '' : `<button class="node" style="left:${pos(NST)[0]}px;top:${pos(NST)[1]}px" data-stage="s0" aria-pressed="${!!end}" aria-label="끝없는 급류" ${canPlay(DATA.endless) ? '' : 'disabled'}>${icon('wave')}</button>`);
   const at = $('trail').querySelector('[aria-pressed=true]'); $('path').scrollTo({ left: at.offsetLeft - $('path').clientWidth / 2, behavior: 'smooth' });
-  const foes = [...new Set([...(s.boss ? [s.boss[0]] : []), ...s.waves.map(w => w[0])])];
+  const foes = [...new Set([...(s.boss ? [s.boss[0]] : []), ...(s.boss2 ? [s.boss2] : []), ...s.waves.map(w => w[0])])];
   $('brief').classList.toggle('many', foes.length > 5); $('brief').innerHTML = `<div id="foes">${foes.slice(0, foes.length > 8 ? 7 : 8).map(f => `<div class="foe ${ENEMY[f].boss ? 'boss' : ''}">${artBox('foe/' + f)}${ENEMY[f].name.length === 4 ? ENEMY[f].name.replace(/^../, '$&<wbr>') : nm(ENEMY[f].name).replace('초롱아귀', '초롱<wbr>아귀').replace('나폴레옹', '나폴<wbr>레옹')}${ENEMY[f].floor ? '<i>바닥</i>' : ''}</div>`).join('')}${foes.length > 8 ? `<div class="foe more"><b>+${foes.length - 7}</b>종 더</div>` : ''}</div><div id="goals">${end ? '<span>적이 갈수록 강해집니다.</span><span>60초마다 강화 셋 중 하나를 고릅니다.</span><span>오래 버틸수록 먹이를 많이 얻습니다.</span>' : [[1, '승리'], [2, '기지 체력 70% 이상'], [4, '수달이 쓰러지지 않기']].map(([b, t]) => `<span class="${st & b ? 'on' : 'off'}">${icon('star')} ${t}</span>`).join('')}</div>
-    ${save.algae >= 40 || save.health < 20 ? `<button id="care" data-tab="home">${icon(save.algae >= 40 ? 'algae' : 'health')}${save.algae >= 40 ? '이끼 때문에 전투 시야가 흐립니다. 청소하기' : '물고기 건강이 나빠 능력치가 떨어졌습니다. 사료 주기'}</button>` : save.deck.some(f => FLOOR.has(f)) || save.cleared < 1 ? '' : '<button id="care" data-tab="fish">바닥을 비우면 적이 몰려와 기지를 파냅니다. 바닥 물고기를 넣으세요</button>'}${s.flow ? `<p id="flowNote">${icon('wave')}<span>순류에 밀어붙이고, 역류에는 바닥 물고기로 버티세요</span></p>` : ''}<div class="deck">${deckHTML()}</div><div id="gorow"><button class="btn alt" id="toDeck">덱 편성</button><button class="btn go" id="go" ${save.deck.length ? '' : 'disabled'}>${icon('swords')}출격</button></div>`;
+    ${save.algae >= 40 || save.health < 20 ? `<button id="care" data-tab="home">${icon(save.algae >= 40 ? 'algae' : 'health')}${save.algae >= 40 ? '이끼 때문에 전투 시야가 흐립니다. 청소하기' : '물고기 건강이 나빠 능력치가 떨어졌습니다. 사료 주기'}</button>` : save.deck.some(f => FLOOR.has(f)) || save.cleared < 1 ? '' : '<button id="care" data-tab="fish">바닥을 비우면 적이 몰려와 기지를 파냅니다. 바닥 물고기를 넣으세요</button>'}${H ? `<button id="ruleNote" aria-label="이 스테이지의 규칙 보기">${s.rule.map(r => HARD.rules[r]).map(r => `<span>${icon(r.ic)}<b>${r.n}</b><small>${r.s}</small></span>`).join('')}<i>?</i></button>` : s.flow ? `<p id="flowNote">${icon('wave')}<span>순류에 밀어붙이고, 역류에는 바닥 물고기로 버티세요</span></p>` : ''}<div class="deck">${deckHTML()}</div><div id="gorow">${deckTabs()}<button class="btn alt" id="toDeck">편성</button><button class="btn go" id="go" ${save.deck.length ? '' : 'disabled'}>${icon('swords')}출격</button></div>`;
   const prev = Object.fromEntries(crew.map(c => [c.f, c])); crew = save.deck.map(f => { const look = lookOf(FISH[f], skinOf(FISH[f], equipped(f))), p = prev[f]; return Object.assign(p || { f, ph: Math.random() * 6 }, { look, gen: rec(f).gen, atk: resolveFish(f, equipped(f)).atk }); });
 }
 const deckHTML = () => [...Array(RULES.maxDeck)].map((_, i) => save.deck[i] ? cardHTML(save.deck[i], { v: 'mini', attrs: 'data-in="deck"' }) : '<button class="empty" data-empty aria-label="빈칸">+</button>').join('');
 const inFilt = (f, q = filt) => q === '전체' || (q === '바닥' ? FLOOR.has(f.id) : f.grade === q); const PHONE = matchMedia('(max-width:620px),(max-height:480px)'); PHONE.addEventListener('change', () => { if (tab === 'fish' && !$('lobby').hidden) drawLobby(); }); const isPhone = () => PHONE.matches || document.documentElement.classList.contains('framed'); let showLock = false;   // 아직 못 만난 물고기는 접어 둡니다
 function drawFishes() {
   const fam = familiesOn(save.deck).sort((a, b) => b.n / b.F.need - a.n / a.F.need), list = DATA.fish.filter(f => inFilt(f)), own = q => DATA.fish.filter(f => inFilt(f, q) && hasFish(f.id)).length; $('s-fish').classList.toggle('ed', edit);
-  $('dock').innerHTML = `<div class="head"><h2>출전 덱 ${save.deck.length}/${RULES.maxDeck}</h2><button class="toggle" id="edit" aria-pressed="${edit}">${edit ? '편성 끝내기' : '덱 편성'}</button></div><div class="deck">${deckHTML()}</div><div id="fams">${fam.length ? fam.map(({ F, n }) => `<button class="fam ${n >= F.need ? 'on' : ''}" data-fam="${F.id}">${F.name} ${Math.min(n, F.need)}/${F.need}${n >= F.need ? ' ' + F.desc : ''}</button>`).join('') : '<span class="fam">같은 무리의 물고기를 모으면 보너스가 붙습니다.</span>'}</div><p id="rngKey"><span class="nb"><span class="rng near">근</span>근접</span> <span class="nb"><span class="rng mid">중</span>중거리</span> <span class="nb"><span class="rng far">원</span>원거리</span> <span class="nb"><span class="rng area">광</span>여럿 공격</span></p>`;
+  $('dock').innerHTML = `<div class="head"><h2><i>출전 </i>덱 ${save.deck.length}/${RULES.maxDeck}</h2>${deckTabs()}<button class="toggle" id="edit" aria-pressed="${edit}">${edit ? '편성 끝내기' : '덱 편성'}</button></div><div class="deck">${deckHTML()}</div><div id="fams">${fam.length ? fam.map(({ F, n }) => `<button class="fam ${n >= F.need ? 'on' : ''}" data-fam="${F.id}">${F.name} ${Math.min(n, F.need)}/${F.need}${n >= F.need ? ' ' + F.desc : ''}</button>`).join('') : '<span class="fam">같은 무리의 물고기를 모으면 보너스가 붙습니다.</span>'}</div><p id="rngKey"><span class="nb"><span class="rng near">근</span>근접</span> <span class="nb"><span class="rng mid">중</span>중거리</span> <span class="nb"><span class="rng far">원</span>원거리</span> <span class="nb"><span class="rng area">광</span>여럿 공격</span></p>`;
   $('filter').innerHTML = GR.map(g => `<button data-filt="${g}" aria-pressed="${g === filt}">${g === '바다' ? '바다 적' : g} ${g === '바다' ? DATA.enemies.filter(e => save.all || save.met[e.id]).length + '/' + DATA.enemies.length : own(g)}</button>`).join('');
   if (filt === '바다') { $('collection').innerHTML = DATA.enemies.map(foeCard).join(''); return; }
   const far = f => !save.all && !unlocked(f.id), lk = list.filter(far).sort((a, b) => (a.lv || a.unlock) - (b.lv || b.unlock)), card = f => cardHTML(f.id, { v: isPhone() ? 'dex' : 'tile', cls: save.deck.includes(f.id) ? 'in' : '' });
@@ -3046,7 +3255,7 @@ function stepDojo(dt) {
 }
 function drawTasks() {
   $('s-task').innerHTML = `<div class="head"><h2>오늘의 임무</h2></div><div id="days">${daily().map(m => `<div class="panel task">${icon(m.icon, '', 'big')}<b>${m.name}</b><div style="grid-column:2"><div class="bar"><i style="width:${m.v / m.n * 100}%;background:#5ab86a"></i></div><small>${m.v}/${m.n} · 보상 ${m.pearls ? `진주 ${m.pearls}` : `먹이 ${m.food}`}${m.scales ? `, 비늘 ${m.scales}` : ''}</small></div><button class="btn" data-claim="${m.id}" ${m.got || m.v < m.n ? 'disabled' : ''}>${m.got ? '받음' : '받기'}</button></div>`).join('')}</div>
-    <div class="head" style="margin-top:16px"><h2>도전 스킨 ${DATA.special.filter(s => save.own.includes(s.fish + '/x')).length}/${DATA.special.length}</h2></div><p class="note">조건에 적힌 층만 지키면 됩니다. 다른 층의 물고기는 자유롭게 함께 쓸 수 있습니다. 어떤 스킨인지는 조건에 적힌 스테이지를 깨면 드러납니다.</p><div id="chals">${DATA.special.map(s => { const got = save.own.includes(s.fish + '/x'), see = shown(s.fish, skinOf(FISH[s.fish], 'x')); return `<button class="panel chal ${got ? 'got' : ''}" data-fish="${s.fish}" data-seg="skin">${see ? artBox(s.fish + '/x') : HID}<span><b>${see ? s.name : '???'}</b><small>${got ? '획득 완료' : condText(s)}</small></span></button>`; }).join('')}</div>`;
+    <div class="head" style="margin-top:16px"><h2>도전 스킨 ${DATA.special.filter(s => save.own.includes(s.fish + '/x')).length}/${DATA.special.length}</h2></div><p class="note">조건에 적힌 층만 지키면 됩니다. 다른 층의 물고기는 자유롭게 함께 쓸 수 있습니다. 어떤 스킨인지는 조건에 적힌 스테이지를 깨면 드러납니다.</p><div id="chals">${DATA.special.map(s => { const got = save.own.includes(s.fish + '/x'), see = shown(s.fish, skinOf(FISH[s.fish], 'x')); return `<button class="panel chal ${got ? 'got' : ''}" data-fish="${s.fish}" data-seg="skin">${see ? artBox(s.fish + '/x') : HID}<span><b>${see ? s.name : '???'}</b><i class="hv">${icon(got ? 'check' : 'lock')}${got ? '보유' : '미보유'}</i><small>${condText(s)}</small></span></button>`; }).join('')}</div>`;
 }
 /* 도전 스킨은 조건에 적힌 스테이지를 깨야 모습과 이름이 드러납니다. 조건은 늘 보여 줍니다. */
 const needOf = s => s.solo || s.stage, shown = (f, k) => k.r !== 'X' || hasSkin(f, k) || save.cleared >= needOf(k.cond), HID = '<div class="art hid" role="img" aria-label="아직 알 수 없는 스킨">?</div>';
@@ -3056,7 +3265,7 @@ const condMet = (s, i, used) => { const u = Object.keys(used).filter(f => layOf(
 
 /* 시트 */
 function openSheet(kind, html) { sheet = kind; $('sheet').innerHTML = html; $('sheet').classList.add('on'); $('veil').classList.add('on'); paintArt($('sheet')); }
-function closeSheet() { if (!sheet) return; sheet = ''; tank = null; $('sheet').classList.remove('on'); $('veil').classList.remove('on'); if (!battle) drawLobby(); }
+function closeSheet() { if (!sheet) return; sheet = ''; tank = null; if ($('sheet').contains(document.activeElement)) document.activeElement.blur(); $('sheet').classList.remove('on'); $('veil').classList.remove('on'); if (!battle) drawLobby(); if (backTitle) { backTitle = false; showTitle(); } }
 function fishSheet(f, seg = 'grow') {
   cur = { f, seg, view: null }; if (sheet !== 'fish') { openSheet('fish', '<div class="tank"><canvas></canvas><span id="tg"></span><button class="nav l" data-nav="-1" aria-label="이전 물고기">◀</button><button class="nav r" data-nav="1" aria-label="다음 물고기">▶</button></div><button class="x" data-x aria-label="닫기">×</button><div class="who"></div><div class="seg"></div><div class="body"></div><div class="acts"></div>'); tank = new Tank($('sheet').querySelector('canvas')); }
   const k = skinOf(FISH[f], equipped(f)), r = resolveFish(f, k.id), g = rec(f); tank.set(r.look, { atk: r.atk, gen: g.gen, egg: isLive(f) ? 0 : g.egg, fryL: g.fry > 0 && g.fryK ? lookOf(FISH[f], skinOf(FISH[f], g.fryK)) : null, grade: FISH[f].grade }); drawSheet();
@@ -3065,7 +3274,7 @@ function drawSheet() {
   const { f, seg } = cur, F = FISH[f], k = skinOf(F, cur.view || equipped(f)), own = hasSkin(f, k), hf = hasFish(f), g = growOf(f), R = rec(f), r = resolveFish(f, k.id, gearIds(), g), S = $('sheet'), q = s => S.querySelector(s), inD = save.deck.includes(f), full = save.deck.length >= RULES.maxDeck, live = isLive(f);
   $('tg').innerHTML = `<span class="grade card" data-grade="${F.grade}" style="position:absolute;width:auto;border:0;clip-path:none">${F.grade}</span>${flagHTML(F.origin)}`;
   q('.who').innerHTML = `<div class="nmz"><h2>${F.name}</h2>${k.name === F.name ? '' : `<span class="sk" data-r="${k.r}">${k.name}</span>`}</div>${hf ? seg === 'skin' ? `<span class="have ${own || k.r === 'X' || save.scales >= RULES.gacha.craft[k.r] ? '' : 'no'}">${icon('scale', '비늘')}<small>보유</small>${save.scales}</span>` : `<span class="have ${R.lv < GROW.maxLv && save.food < feedCost(f) ? 'no' : ''}">${icon('food', '먹이')}<small>보유</small>${save.food}</span>` : ''}<b>Lv.${g.lv}</b>`;
-  q('.seg').innerHTML = [['grow', '성장'], ['skin', `스킨 ${F.skins.length}`], ['stat', '능력']].map(([id, n]) => `<button data-seg="${id}" aria-pressed="${id === seg}">${n}</button>`).join('');
+  q('.seg').innerHTML = [['grow', '성장'], ['skin', `스킨 ${F.skins.filter(x => hasSkin(f, x)).length}/${F.skins.length}`], ['stat', '능력']].map(([id, n]) => `<button data-seg="${id}" aria-pressed="${id === seg}">${n}</button>`).join('');
   let body = '', acts = '';
   if (seg === 'grow') {
     const mx = R.lv >= GROW.maxLv, nx = resolveFish(f, k.id, gearIds(), { ...g, lv: g.lv + 1 }).stats, need = careNeed(f), top = R.gen >= GROW.maxGen, end = top && !breedOpen() && !R.egg;
@@ -3074,7 +3283,7 @@ function drawSheet() {
       <div class="r"><small>${end ? '최고 세대입니다' : R.egg ? live ? `새끼를 배고 있습니다. 전투 ${R.egg}번 뒤에 태어납니다` : `알을 품는 중입니다. 전투 ${R.egg}번 뒤에 부화합니다` : breedWait(f) ? '교배 준비 완료! 부모를 골라 주세요' : `전투에서 소환 ${Math.min(R.care, need)}/${need}마리`}</small><span class="gens" title="${R.gen}세대">${[...Array(GROW.maxGen)].map((_, i) => `<img class="ic ${i < R.gen ? '' : 'off'}" src="${iconUrl.fry || (icon('fry'), iconUrl.fry)}" alt="">`).join('')}</span></div><small>${top ? `최고 세대: 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100 * R.gen)}%` : `한 세대마다 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100)}%`}</small>${R.fry > 0 ? `<small class="up">${icon('fry')} 치어가 함께 나갑니다. 앞으로 ${R.fry}게임 동안 매초 체력 ${GROW.fryHeal * 100}% 회복</small>` : `<small>치어가 태어나면 ${GROW.fryGames}게임 동안 따라다니며 체력을 채워 줍니다</small>`}</div>${hf ? breedHTML(f) : ''}${hf && !save.all ? `<button class="toggle" id="part" ${save.keep.length < 2 ? 'disabled' : ''}>어항에서 내보내기 (성장은 그대로 남습니다)</button>` : ''}`;
     acts = !hf ? '' : `<button class="btn go" id="feed" ${mx || save.food < feedCost(f) ? 'disabled' : ''}>${icon('food')}${mx ? '최고 레벨' : `레벨업 ${feedCost(f)}`}</button>`;
   } else if (seg === 'skin') {
-    body = `<div class="skins">${F.skins.map(s => `<button class="sk1" data-skin="${s.id}" data-r="${s.r}" aria-pressed="${s === k}">${shown(f, s) ? artBox(f + '/' + s.id) : HID}${hasSkin(f, s) ? '' : icon('lock', '미보유', 'lk')}<span><em>${DATA.rarity[s.r]}</em><br>${shown(f, s) ? nm(s.name) : '???'}</span></button>`).join('')}</div>${atkInfo(r)}<p class="tip2"><b>비늘 얻는 곳</b> 스테이지 첫 승리 +${RULES.reward.scale} (보스 +${RULES.reward.scaleBoss}), 오늘의 임무 모두 완료 +${DATA.missions.find(m => m.id === 'all').scales}, 물고기 구조 별 2개부터 +${RS.scales[1]}~${RS.scales[2]}, 수달 5레벨마다, 뽑기에서 나온 중복 스킨</p>`;
+    body = `<div class="skins">${F.skins.map(s => { const o = hasSkin(f, s), on = o && hf && equipped(f) === s.id; return `<button class="sk1 ${o ? 'own' : 'no'}" data-skin="${s.id}" data-r="${s.r}" aria-pressed="${s === k}">${shown(f, s) ? artBox(f + '/' + s.id) : HID}<i class="hv ${on ? 'on' : ''}">${icon(o ? 'check' : 'lock')}${on ? '착용 중' : o ? '보유' : '미보유'}</i><span><em>${DATA.rarity[s.r]}</em><br>${shown(f, s) ? nm(s.name) : '???'}</span></button>`; }).join('')}</div>${atkInfo(r)}<p class="tip2"><b>비늘 얻는 곳</b> 스테이지 첫 승리 +${RULES.reward.scale} (보스 +${RULES.reward.scaleBoss}), 오늘의 임무 모두 완료 +${DATA.missions.find(m => m.id === 'all').scales}, 물고기 구조 별 2개부터 +${RS.scales[1]}~${RS.scales[2]}, 수달 5레벨마다, 뽑기에서 나온 중복 스킨</p>`;
     if (hf && !own) acts = k.r === 'X' ? `<button class="btn" disabled style="font-size:14px">${condText(k.cond)}</button>` : `<button class="btn go" id="craft" ${save.scales < RULES.gacha.craft[k.r] ? 'disabled' : ''}>${icon('scale')}<span><span class="nb">비늘 ${RULES.gacha.craft[k.r]}개로</span> <span class="nb">교환</span></span></button>`; else if (hf) acts = `<button class="btn pale" disabled>${icon('check')}착용 중</button>`;
   } else {
     const ref = resolveFish(f, F.skins[0].id, gearIds(), g).stats; body = `<div class="abil">${icon('tank')}<b>${FLOOR.has(f) ? '바닥층' : '중상류층'}</b><span>${FLOOR.has(f) ? '바닥으로 오는 적하고만 싸웁니다. 바닥 적이 없으면 적 기지까지 지나갑니다.' : '중상류로 오는 적하고만 싸웁니다. 바닥 적은 막지 못합니다.'}</span></div><dl class="stats">${STAT_UI.map(([n, t, m]) => { const v = r.stats[n], d = v / ref[n] - 1, c = Math.abs(d) < .005 ? '' : (d > 0) !== (n === 'cooldown') ? 'up' : 'down'; return `<dt>${t}</dt><div class="bar"><i style="width:${clamp(Math.sqrt(v / m) * 100, 3, 100)}%"></i></div><dd class="${c}">${num(v)}${n === 'cooldown' ? '초' : ''}${c ? (d > 0 ? ' ▲' : ' ▼') : ''}</dd>`; }).join('')}</dl>${atkInfo(r)}${r.skills.map(([id, p]) => abil(id, SKDEF[id].name, skillDesc(id, p))).join('')}${FAMILY.filter(x => x.fish.includes(f)).map(x => `<div class="abil">${icon('school')}<b>${x.name}</b><span>${x.need}종 이상 함께 편성하면 ${x.desc}</span></div>`).join('')}`;
@@ -3086,10 +3295,10 @@ function foeSheet(id) {
   const e = ENEMY[id]; if (!save.all && !save.met[id]) { Snd.play('no'); return toast('전투에서 만나면 기록됩니다'); } Snd.play('tap'); openSheet('foe', `<div class="tank"><canvas></canvas></div><button class="x" data-x aria-label="닫기">×</button><div class="who"><div class="nmz"><h2>${e.name}</h2><span class="sk">${e.boss ? '보스' : `${e.tier}티어`} · ${e.floor ? '바닥층' : '중상류층'}</span></div></div><div class="body">${abil(e.atk, STYLES[e.atk].name, STYLES[e.atk].desc)}${(e.sk || []).map(([i, p]) => abil(i, SKDEF[i].name, skillDesc(i, p))).join('')}<div class="abil">${icon('map')}<b>나오는 곳</b><span>${[...DATA.stages, DATA.endless].filter(s => s.waves.some(w => w[0] === id) || s.boss?.[0] === id).map(s => s.name).concat(e.floor && !e.boss ? ['그 밖의 스테이지에도 가끔 숨어 듭니다'] : []).join(', ')}</span></div></div>`); tank = new Tank($('sheet').querySelector('canvas')); tank.set(e.look, { atk: e.atk });
 }
 function gearSheet(slot, ask) {
-  const A = GEAR[ask], short = A && A.price - save.pearls; if (A) askT = performance.now(); openSheet('gear', `<div class="who"><h2>${{ weapon: '무기', armor: '방어구', accessory: '장신구' }[slot]} 고르기</h2></div><button class="x" data-x aria-label="닫기">×</button>${A ? `<div class="askbox" role="alertdialog" aria-label="구매 확인">${artBox('gear/' + ask)}<div><b>${A.name}</b><p>${A.desc}</p>${A.sp ? `<p>전용 스킬 <b>${A.sp.name}</b>: ${A.sp.desc}</p>` : ''}<p class="ask2">${icon('pearl')}${A.price} · ${short > 0 ? `진주가 ${short}개 모자랍니다` : '구매하시겠습니까?'}</p></div><div class="two"><button class="btn pale" data-gbuy="0" data-slot="${slot}">구매 취소</button><button class="btn go" data-gbuy="${ask}" ${short > 0 ? 'disabled' : ''}>구매하기</button></div></div>` : ''}<div class="body">${DATA.gear.filter(g => g.slot === slot).map(g => `<button class="gear" data-equip="${g.id}" aria-pressed="${save.gear[slot] === g.id}" ${hasGear(g) || g.price ? '' : 'disabled'}>${artBox('gear/' + g.id)}<b>${g.name}</b><span>${g.desc}${g.sp ? `<u>전용 스킬 ${g.sp.name}: ${g.sp.desc}</u>` : ''}${hasGear(g) ? '' : g.price ? `<em>${icon('pearl')}${g.price}에 구매</em>` : `<em>${g.lv ? `수달 Lv.${g.lv}에 해금` : `${g.unlock}스테이지 보상`}</em>`}</span></button>`).join('')}</div>`); }   // ask: 사기 전에 한 번 더 묻는 장비
+  const A = GEAR[ask], short = A && A.price - save.pearls; if (A) askT = performance.now(); openSheet('gear', `<div class="who"><h2>${{ weapon: '무기', armor: '방어구', accessory: '장신구' }[slot]} 고르기</h2></div><button class="x" data-x aria-label="닫기">×</button>${A ? `<div class="askbox" role="alertdialog" aria-label="구매 확인">${artBox('gear/' + ask)}<div><b>${A.name}</b><p>${A.desc}</p>${A.sp ? `<p>전용 스킬 <b>${A.sp.name}</b>: ${A.sp.desc}</p>` : ''}<p class="ask2">${icon('pearl')}${A.price} · ${short > 0 ? `진주가 ${short}개 모자랍니다` : '구매하시겠습니까?'}</p></div><div class="two"><button class="btn pale" data-gbuy="0" data-slot="${slot}">구매 취소</button><button class="btn go" data-gbuy="${ask}" ${short > 0 ? 'disabled' : ''}>구매하기</button></div></div>` : ''}<div class="body">${[['own', '보유한 장비', g => hasGear(g)], ['buy', '진주로 살 수 있는 장비', g => !hasGear(g) && g.price], ['lock', '아직 열리지 않은 장비', g => !hasGear(g) && !g.price]].map(([k, t, ok]) => { const L = DATA.gear.filter(g => g.slot === slot && ok(g)); return L.length ? `<h3 class="gh ${k}">${k === 'own' ? icon('check') : icon(k === 'buy' ? 'pearl' : 'lock')}${t} <small>${L.length}개</small></h3>` + L.map(g => `<button class="gear ${k}" data-equip="${g.id}" aria-pressed="${save.gear[slot] === g.id}" ${k === 'lock' ? 'aria-disabled="true"' : ''}>${artBox('gear/' + g.id)}<i class="gt">${save.gear[slot] === g.id ? '착용 중' : { own: '보유', buy: '미보유', lock: '잠김' }[k]}</i><b>${g.name}</b><span>${g.desc}${g.sp ? `<u>전용 스킬 ${g.sp.name}: ${g.sp.desc}</u>` : ''}${hasGear(g) ? '' : g.price ? `<em>${icon('pearl')}${g.price}에 구매</em>` : `<em>${g.lv ? `수달 Lv.${g.lv}에 해금` : `${g.unlock}스테이지를 깨면 해금`}</em>`}</span></button>`).join('') : ''; }).join('')}</div>`); }   // ask: 사기 전에 한 번 더 묻는 장비
 let wipe = 0; function setSheet() {
   openSheet('set', `<div class="who"><h2>설정</h2></div><button class="x" data-x aria-label="닫기">×</button><div class="body"><label class="set">배경음악<input type="range" id="vBgm" min="0" max="1" step=".1" value="${db.opt.bgm}"></label><label class="set">효과음<input type="range" id="vSfx" min="0" max="1" step=".1" value="${db.opt.sfx}"></label>
-    <div class="set"><span>이동 버튼<br><small>전장을 누른 채 손가락을 움직여도 이동합니다.</small></span><span class="views">${[['stick', '조이스틱'], ['arrow', '화살표']].map(([k, n]) => `<button data-pad="${k}" aria-pressed="${db.opt.pad === k}">${n}</button>`).join('')}</span></div><label class="set"><span>테스트 모드<br><small>모든 물고기와 스킨이 열린 별도 저장입니다. 본편 진행에는 영향이 없습니다.</small></span><input type="checkbox" id="test" ${db.useTest ? 'checked' : ''}></label>${PC ? '<p class="note">키보드: 메뉴 1~6 · 모험에서 ← → 스테이지, Enter 출격<br>전투에서 방향키 이동 · 1~6 물고기 · 7 8 9 0 또는 Q W E R 스킬 · F 배속 · Esc 일시정지</p>' : ''}${PC ? `<div class="set"><span>화면 비율<br><small>폰에서 보이는 모습을 PC에서 미리 볼 수 있습니다.</small></span><span class="views">${VIEWS.map(([k, n]) => `<button data-view="${k}" aria-pressed="${db.opt.view === k}">${n}</button>`).join('')}</span></div>` : ''}<div class="two2"><button class="btn alt" id="again1">이야기 다시 보기</button><button class="btn alt" id="again2">튜토리얼 다시 하기</button></div><p class="note">버전 ${VER} · 화면 ${innerWidth}×${innerHeight}/${screen.height} · 위 ${getComputedStyle(document.documentElement).getPropertyValue('--st0') || 0} · ${document.documentElement.className || '일반'}</p>${save.all ? '<button class="btn alt" id="lvup">테스트: 수달 레벨 +1</button>' : ''}<button class="btn pale" id="wipe">${save.all ? '테스트 진행' : '본편 진행'} 초기화</button></div>`); wipe = 0;
+    <div class="set"><span>이동 버튼<br><small>전장을 누른 채 손가락을 움직여도 이동합니다.</small></span><span class="views">${[['stick', '조이스틱'], ['arrow', '화살표']].map(([k, n]) => `<button data-pad="${k}" aria-pressed="${db.opt.pad === k}">${n}</button>`).join('')}</span></div><label class="set"><span>테스트 모드<br><small>모든 물고기와 스킨이 열린 별도 저장입니다. 본편 진행에는 영향이 없습니다.</small></span><input type="checkbox" id="test" ${db.useTest ? 'checked' : ''}></label>${PC ? '<p class="note">키보드: 메뉴 1~6 · 모험에서 ← → 스테이지, Enter 출격<br>전투에서 방향키 이동 · 1~6 물고기 · 7 8 9 0 또는 Q W E R 스킬 · F 배속 · Esc 일시정지</p>' : ''}${PC ? `<div class="set"><span>화면 비율<br><small>폰에서 보이는 모습을 PC에서 미리 볼 수 있습니다.</small></span><span class="views">${VIEWS.map(([k, n]) => `<button data-view="${k}" aria-pressed="${db.opt.view === k}">${n}</button>`).join('')}</span></div>` : ''}<div class="set"><span>저장 백업<br><small>${agoOf(db.opt.bk)}</small></span><button class="toggle" id="toSave">내보내기·불러오기</button></div><div class="two2"><button class="btn alt" id="again1">이야기 다시 보기</button><button class="btn alt" id="again2">튜토리얼 다시 하기</button></div><p class="note">버전 ${VER} · 화면 ${innerWidth}×${innerHeight}/${screen.height} · 위 ${getComputedStyle(document.documentElement).getPropertyValue('--st0') || 0} · ${document.documentElement.className || '일반'}</p>${save.all ? '<button class="btn alt" id="lvup">테스트: 수달 레벨 +1</button>' : ''}<button class="btn pale" id="wipe">${save.all ? '테스트 진행' : '본편 진행'} 초기화</button></div>`); wipe = 0;
 }
 
 /* 뽑기 */
@@ -3148,7 +3357,7 @@ $('lobby').addEventListener('click', e => {
   const q = s => e.target.closest(s), b = q('button'); if (!b) return; const d = b.dataset;
   if (d.tab) return goTab(d.tab); if (d.aq) { aqMode = aqMode === d.aq ? '' : d.aq; Snd.play('tab'); return drawLobby(); } if (d.cat) { aqCat = d.cat; Snd.play('tap'); return drawLobby(); } if (d.cl) { clCat = d.cl; Snd.play('tap'); return drawLobby(); } if (d.buy) return endTrial(+d.buy); if (d.it) return aquaItem(d.it, b); if (d.foe) return foeSheet(d.foe);
   if (d.dp) { const p = av().place[homeA.sel]; if (!p) return; if (trial && d.dp === 'off') { if (p === trial.p) return endTrial(0); trial.v.place = trial.v.place.filter(q => q !== p); } Snd.play('tap'); if (d.dp === 'flip') p.r = p.r ? 0 : 1; if (d.dp === 'depth') p.d = p.d < .5 ? .85 : .15; if (d.dp === 'off') { save.place.splice(homeA.sel, 1); homeA.sel = -1; } return drawLobby(); } if (b.id === 'cog') { trial = null; Snd.play('tap'); return setSheet(); } if (b.id === 'go') return tryStart(); if (b.id === 'toRescue') return rescueSheet(); if (b.id === 'pick') { Snd.play('tap'); return pickSheet(); }
-  if (d.stage || d.go) { if (d.stage) save.stage = d.stage; else { const i = save.stage === 's0' ? NST : idx(save.stage), j = i + +d.go; save.stage = j >= NST ? 's0' : DATA.stages[j].id; } Snd.play('tab'); return drawLobby(); }
+  if (d.dk) return useDeck(+d.dk); if (b.id === 'toHard') return hardTap(); if (b.id === 'ruleNote') return hardInfo(STAGE[save.stage]); if (d.stage || d.go) { if (d.stage) save.stage = d.stage; else { const H = STAGE[save.stage].hard, i = save.stage === 's0' ? NST : idx(save.stage), j = i + +d.go, q = (H ? HARDS : DATA.stages)[j] || (H ? null : DATA.endless); if (canPlay(q)) save.stage = q.id; } Snd.play('tab'); return drawLobby(); }
   if (b.id === 'toDeck' || d.empty != null) { tab = 'fish'; edit = true; Snd.play('tab'); return drawLobby(); }
   if (b.id === 'more') { showLock = !showLock; Snd.play('tap'); return drawLobby(); }
   if (b.id === 'edit') { edit = !edit; Snd.play('tap'); return drawLobby(); } if (d.filt) { filt = d.filt; Snd.play('tap'); return drawLobby(); }
@@ -3162,10 +3371,16 @@ $('lobby').addEventListener('click', e => {
   V.addEventListener('pointermove', e => { if (!drag) return; const [x, y] = at(e); drag.p.x = clamp((x - drag.x) / homeA.base(DECO[drag.p.id][3]?.fl), .06, .94); if (!DECO[drag.p.id][3]?.fl) drag.p.d = clamp(drag.d + (drag.y - y) / (homeA.sh * .9), 0, 1); }); for (const n of ['pointerup', 'pointercancel']) V.addEventListener(n, () => { if (drag) { drag = null; aquaTools(); persist(); } }); }
 function toggleDeck(f, el) { const i = save.deck.indexOf(f); if (!hasFish(f)) { Snd.play('no'); if (unlocked(f)) return toast('어항 자리를 기다리는 중입니다. 카드를 눌러 어항에 들이세요'); return toast(FISH[f].lv ? `수달 레벨 ${FISH[f].lv}에 해금됩니다` : `${FISH[f].unlock}스테이지를 클리어하면 해금됩니다`); } if (i < 0 && save.deck.length >= RULES.maxDeck) { Snd.play('tap'); return swapSheet(f); } if (el) Fx.burst(el, ['#fff', '#8fe4f4'], 12, .6); i >= 0 ? save.deck.splice(i, 1) : save.deck.push(f); Snd.play(i >= 0 ? 'tap' : 'deploy'); if (sheet) drawSheet(); else drawLobby(); }
 $('veil').addEventListener('click', closeSheet);
+/* 닫기 버튼: 목록이 미끄러지는 중에는 폰이 click을 삼키기도 해서, 손가락을 떼는 순간 바로 닫습니다.
+   뒤이어 오는 click이 뒤쪽 화면을 누르지 않도록 0.4초 동안 막습니다. */
+let xAt = null, xShut = -9e9;
+$('sheet').addEventListener('pointerdown', e => { xAt = e.pointerType !== 'mouse' && e.target.closest('.x') ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; });
+addEventListener('pointerup', e => { const a = xAt; xAt = null; if (!a || !sheet || a.id !== e.pointerId || Math.hypot(e.clientX - a.x, e.clientY - a.y) > 30) return; xShut = performance.now(); Snd.play('tap'); closeSheet(); });
+document.addEventListener('click', e => { if (performance.now() - xShut < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
 /* 창이 떠 있는 동안 뒤쪽 버튼은 받지 않습니다 (빠른 두 번 누르기, Tab 키) */
 $('lobby').addEventListener('click', e => { if ((sheet || !$('reveal').hidden || !$('overlay').hidden) && !e.target.closest('#sheet,#veil,#reveal,#overlay')) { e.stopPropagation(); e.preventDefault(); } }, true);
 $('sheet').addEventListener('click', e => {
-  if (!sheet) return; const b = e.target.closest('button'), d = b?.dataset; if (e.target.closest('.tank') && !b) return tank?.attack(); if (!b) return; if ('x' in d) { Snd.play('tap'); return closeSheet(); }
+  if (!sheet) return; const b = e.target.closest('button'), d = b?.dataset; if (e.target.closest('.tank') && !b) return tank?.attack(); if (!b) return; if ('x' in d) { Snd.play('tap'); return closeSheet(); } if (saveClick(b, d)) return;
   if (d.pick) { const i = picks.indexOf(d.pick); if (i >= 0) picks.splice(i, 1); else if (picks.length < freeSlots()) picks.push(d.pick); else { Snd.play('no'); return toast('빈자리만큼 다 골랐습니다. 고른 물고기를 누르면 빠집니다'); } Snd.play('tap'); const y = $('sheet').querySelector('.body').scrollTop; pickSheet(); $('sheet').querySelector('.body').scrollTop = y; return; }
   if (b.id === 'pickOk') { save.keep.push(...picks); save.out = save.out.filter(f => !picks.includes(f)); toast(`${picks.length}종이 어항에 들어왔습니다`); picks = []; Snd.play('hatch'); return closeSheet(); }
   if (d.swap) { const old = save.deck[+d.swap]; save.deck[+d.swap] = d.to; Snd.play('deploy'); toast(`${FISH[old].name} 대신 ${ga(FISH[d.to].name)} 덱에 들어갔습니다`); return closeSheet(); }
@@ -3181,15 +3396,17 @@ $('sheet').addEventListener('click', e => {
   if (b.id === 'craft') { const k = skinOf(FISH[cur.f], cur.view), c = RULES.gacha.craft[k.r]; if (save.scales < c) return; return askBuy({ kind: 'scales', price: c, art: cur.f + '/' + k.id, name: k.name, desc: `${FISH[cur.f].name} · ${DATA.rarity[k.r]} 스킨`, yes() { if (save.own.includes(cur.f + '/' + k.id)) return; save.scales -= c; save.own.push(cur.f + '/' + k.id); save.skins[cur.f] = k.id; Snd.play('epic'); tank.cheer(); drawTop(); drawSheet(); } }); }
   if (b.id === 'part') { save.keep = save.keep.filter(f => f !== cur.f); save.out.push(cur.f); save.deck = save.deck.filter(f => f !== cur.f); tidy(); Snd.play('tab'); toast(`${FISH[cur.f].name}: 어항에서 나갔습니다`); return drawSheet(); }
   if (b.id === 'join') { if (save.keep.length >= tankCap()) { closeSheet(); goTab('home'); aqMode = 'tank'; return drawLobby(); } save.out = save.out.filter(f => f !== cur.f); save.keep.push(cur.f); Snd.play('hatch'); tank.cheer(); return drawSheet(); }
-  if (b.id === 'toggle') return toggleDeck(cur.f); if (d.equip) { const G0 = GEAR[d.equip]; if (!hasGear(G0)) { Snd.play('tap'); return gearSheet(G0.slot, G0.id); } save.gear[GEAR[d.equip].slot] = d.equip; Snd.play('coin'); return closeSheet(); }
+  if (b.id === 'toggle') return toggleDeck(cur.f); if (d.equip) { const G0 = GEAR[d.equip]; if (!hasGear(G0) && !G0.price) { Snd.play('no'); return toast(G0.lv ? `수달 레벨 ${G0.lv}에 해금됩니다` : `${G0.unlock}스테이지를 깨면 해금됩니다`); } if (!hasGear(G0)) { Snd.play('tap'); return gearSheet(G0.slot, G0.id); } save.gear[GEAR[d.equip].slot] = d.equip; Snd.play('coin'); return closeSheet(); }
   if (b.id === 'lvup') { if (save.lv < GROW.heroMax) { save.xp = xpNeed(save.lv); const n = []; levelHero(n); Snd.play('level'); toast(n.map(x => x.t).join(' ')); drawTop(); } return; }
-  if (b.id === 'wipe') { if (!wipe++) { b.textContent = '정말 초기화할까요? 한 번 더 누르면 지워집니다'; b.classList.remove('pale'); return; } const n = blank(save.all); if (save.all) db.test = n; else db.real = n; save = n; gifted = null; db.opt.story = false; tab = 'home'; closeSheet(); showTitle(); }
+  if (b.id === 'wipe') { if (!wipe++) { b.innerHTML = '정말 초기화할까요? <span class="nb">한 번 더 누르면 지워집니다</span>'; b.classList.remove('pale'); return; } if (!save.all) stash(save, '초기화'); const n = blank(save.all); if (save.all) db.test = n; else db.real = n; save = n; gifted = null; db.opt.story = false; tab = 'home'; closeSheet(); showTitle(); }
   if (d.pad) { db.opt.pad = d.pad; Snd.play('tab'); applyPad(); persist(); return setSheet(); }
   if (d.view) { db.opt.view = d.view; Snd.play('tab'); applyView(); persist(); return setSheet(); }
   if (b.id === 'again1') { closeSheet(); return showStory(); }
   if (b.id === 'again2') { closeSheet(); save.coach = 0; save.stage = 's1'; tab = 'home'; drawLobby(); return startCoach(0); }
 });
-$('sheet').addEventListener('input', e => { const t = e.target; if (t.id === 'vBgm' || t.id === 'vSfx') { db.opt[t.id === 'vBgm' ? 'bgm' : 'sfx'] = +t.value; Snd.apply(); if (t.id === 'vSfx') Snd.play('tap'); persist(); } if (t.id === 'test') { db.useTest = t.checked; save = t.checked ? db.test : db.real; crew = []; Snd.play('tab'); drawLobby(); setSheet(); } });
+$('sheet').addEventListener('change', e => { const t = e.target; if (t.id !== 'svFile' || !t.files[0]) return; const F = t.files[0]; t.value = ''; if (F.size > 2e6) return svCheck('x'); F.text().then(v => { if ($('svIn')) { $('svIn').value = v; svCheck(v || ' x'); Snd.play(svGot ? 'pop' : 'no'); } }, () => toast('파일을 열지 못했습니다')); });
+$('sheet').addEventListener('focusout', e => { if (e.target.id === 'svIn') scrollTo(0, 0); });
+$('sheet').addEventListener('input', e => { const t = e.target; if (t.id === 'svIn') return svCheck(t.value); if (t.id === 'vBgm' || t.id === 'vSfx') { db.opt[t.id === 'vBgm' ? 'bgm' : 'sfx'] = +t.value; Snd.apply(); if (t.id === 'vSfx') Snd.play('tap'); persist(); } if (t.id === 'test') { db.useTest = t.checked; save = t.checked ? db.test : db.real; crew = []; Snd.play('tab'); drawLobby(); setSheet(); } });
 $('homeView').addEventListener('click', e => { const r = $('homeView').getBoundingClientRect(), x = (e.clientX - r.left) / homeR.sc, y = (e.clientY - r.top) / homeR.sc; let u = null, bd = 45; for (const c of crew) { const d = Math.hypot(c.px - x, c.y - y); if (d < bd) { bd = d; u = c; } } Fx.burst([e.clientX, e.clientY], ['#fff', '#d8f8ff'], 7, .4); if (u) { u.act = { k: 0, style: u.atk }; Snd.play('hit', u.atk); } else Snd.play('hit', 'bubble'); });
 let rs; addEventListener('resize', () => { applyView(); fitScreen(); clearTimeout(rs); rs = setTimeout(() => { fitScreen(); paintArt(document); }, 150); });
 
@@ -3233,9 +3450,9 @@ function startBattle() {
   $('overlay').hidden = true; if (!save.deck.length) return toLobby(); battle = new Battle(STAGE[save.stage], save.deck.map(f => ({ fish: f, skin: equipped(f), lv: rec(f).lv, gen: rec(f).gen, fry: rec(f).fry || 0, fryK: rec(f).fryK, home: homeMul(f) })), gearIds(), { heroLv: save.lv }); battle.algae = save.algae;
   battle.on = (k, v) => { Snd.play(k, v); if (k === 'cast' && v !== 'bubbleShield' && v !== 'warDrum' && v !== 'lotusHeal') renderer.shake = ['quake', 'anchorDrop', 'spout'].includes(v) ? 8 : 4; if (k === 'bossDie') renderer.shake = 8; if (k === 'boss') { renderer.shake = 6; Snd.music('boss'); $('warn')?.remove(); $('stage').insertAdjacentHTML('beforeend', `<div id="warn">보스 출현<br>${ENEMY[v].name}<small>쓰러뜨릴 때까지 <span class="nb">적 기지는 다치지 않습니다</span></small></div>`); setTimeout(() => $('warn')?.remove(), 2300); } };
   $('lobby').hidden = true; $('battle').hidden = false; paused = false; acc = 0; letGo(); held.moved = false; renderer.camF = 0; $('warn')?.remove(); Snd.music('battle');
-  $('hand').innerHTML = battle.deck.map((d, i) => cardHTML(d.fish.id, { v: 'mini', attrs: `data-i="${i}" aria-label="${d.fish.name} 소환, 산소 ${d.stats.cost}, 단축키 ${i + 1}"` })).join(''); for (const el of $('hand').children) el.insertAdjacentHTML('beforeend', `<kbd>${el.dataset.i * 1 + 1}</kbd><span class="cool"></span>`); $('stTag').innerHTML = battle.stage.endless ? `<b>무한</b> ${battle.stage.name}` : `<b>${idx(battle.stage.id) + 1}스테이지</b> ${battle.stage.name}`; $('buffs').innerHTML = ''; $('buffs').dataset.k = ''; buffT = 0;
+  $('hand').innerHTML = battle.deck.map((d, i) => cardHTML(d.fish.id, { v: 'mini', attrs: `data-i="${i}" aria-label="${d.fish.name} 소환, 산소 ${d.stats.cost}, 단축키 ${i + 1}"` })).join(''); for (const el of $('hand').children) el.insertAdjacentHTML('beforeend', `<kbd>${el.dataset.i * 1 + 1}</kbd><span class="cool"></span>`); $('stTag').innerHTML = battle.stage.endless ? `<b>무한</b> ${battle.stage.name}` : `<b>${battle.stage.hard ? '어려움 ' : ''}${idx(battle.stage.id) + 1}스테이지</b> ${battle.stage.name}${(battle.stage.rule || []).map(r => `<br>${HARD.rules[r].n}`).join('')}`; $('buffs').innerHTML = ''; $('buffs').dataset.k = ''; buffT = 0;
   $('skills').innerHTML = battle.skills.map((s, i) => `<button data-i="${i}" aria-label="${s.name}, 마나 ${s.mana}" title="${s.name}: ${s.desc}" class="${s.sp ? 'sp' : ''}">${icon(s.id)}${s.mana}<kbd>${'QWER'[i]}</kbd><span class="cool"></span></button>`).join('');
-  renderer.fit(); paintArt($('hand')); warm([...battle.deck.map(d => d.look), ...battle.waves.map(w => ENEMY[w.enemy].look), ...(battle.boss ? [ENEMY[battle.boss.id].look] : [])]); $('flow').hidden = !battle.flow; $('stage').classList.toggle('fl', !!battle.flow); syncHud(); coach = null; if (save.coach < 2) startCoach(1);
+  renderer.fit(); paintArt($('hand')); warm([...battle.deck.map(d => d.look), ...battle.waves.map(w => ENEMY[w.enemy].look), ...(battle.boss ? [ENEMY[battle.boss.id].look] : []), ...(battle.boss2 ? [ENEMY[battle.boss2.id].look] : [])]); $('flow').hidden = !battle.flow; $('stage').classList.toggle('fl', !!battle.flow); syncHud(); coach = null; if (save.coach < 2) startCoach(1);
   if (battle.flow && !save.seen.flow) { save.seen.flow = 1; persist(); paused = true; dialog('물살이 흐릅니다', `${abil('wave', '순류 ▶▶', '적 기지 쪽으로 흐릅니다. 우리는 빨라지고 적은 밀려나니 이때 밀어붙이세요.')}${abil('whirl', '역류 ◀◀', '우리 기지 쪽으로 흐릅니다. 적이 빨라지니 산소를 모아 두었다가 막으세요.')}${abil('anchorDrop', '바닥 물고기', '바닥에 붙어 있어 물살에 덜 밀립니다. 적의 바닥 물고기도 같습니다.')}<p class="note">바뀌기 3초 전에 화면 위쪽에서 알려 줍니다.</p>`, [['시작하기', resume]]); }
 }
 /* 스프라이트를 전투 시작 직후 조금씩 미리 만들어 첫 등장 때 끊기지 않게 합니다. */
@@ -3245,7 +3462,7 @@ function dialog(title, body, buttons) {
   $('overlay').innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-label="${title}"><h2>${title}</h2>${body}<div class="dbt">${buttons.map(([n], i) => `<button class="btn ${i ? 'pale' : 'go'}" data-b="${i}">${n}</button>`).join('')}</div></div>`;
   $('overlay').hidden = false; $('overlay').scrollTop = 0; $('overlay').querySelectorAll('[data-b]').forEach((b, i) => { b.onclick = () => { Snd.play('tap'); buttons[i][1](); }; }); $('overlay').querySelector('[data-b]').focus({ preventScroll: true }); paintArt($('overlay'));
 }
-function pause() { if (resc) return pauseRescue(); if (!battle || battle.over || paused) return; paused = true; letGo(); dialog('일시정지', `<div class="abils">${battle.skills.map((s, i) => `<div class="abil">${icon(s.id)}<b>${s.name}${PC ? ` (${'QWER'[i]})` : ''}${s.sp ? ' · 무기 스킬' : ''}</b><span>${s.desc}</span></div>`).join('')}</div>${boonText(battle)}${PC ? '<p class="note">이동 방향키 · 물고기 1~6 · 스킬 7 8 9 0 또는 Q W E R · 배속 F · 일시정지 Esc</p>' : ''}`, [['계속하기', resume], ['다시 시작', startBattle], battle.stage.endless ? ['그만하고 보상 받기', () => { battle.over = 'lose'; finish(); }] : ['포기하고 나가기', toLobby]]); }
+function pause() { if (resc) return pauseRescue(); if (!battle || battle.over || paused) return; paused = true; letGo(); dialog('일시정지', `<div class="abils">${battle.skills.map((s, i) => `<div class="abil">${icon(s.id)}<b>${s.name}${PC ? ` (${'QWER'[i]})` : ''}${s.sp ? ' · 무기 스킬' : ''}</b><span>${s.desc}</span></div>`).join('')}</div>${boonText(battle)}${PC ? '<p class="note">이동 방향키 · 물고기 1~6 · 스킬 7 8 9 0 또는 Q W E R · 배속 F · 일시정지 Esc</p>' : ''}`, [['계속하기', resume], ['다시 시작', () => { save.stage = battle.stage.id; startBattle(); }], battle.stage.endless ? ['그만하고 보상 받기', () => { battle.over = 'lose'; finish(); }] : ['포기하고 나가기', toLobby]]); }
 /* 급류 강화 고르기. 전투 중 누르던 손가락이 잘못 고르지 않도록 처음 0.5초는 받지 않습니다. */
 const boonText = b => { const l = BOONS.filter(q => b.bn[q.id]).map(q => `<span class="nb">${q.n}${b.bn[q.id] > 1 ? ' ×' + b.bn[q.id] : ''}</span>`); return l.length ? `<p class="note">고른 강화: ${l.join(', ')}</p>` : ''; };
 function pickBoon() {
@@ -3256,17 +3473,18 @@ function pickBoon() {
 function resume() { if (battle?.offer) return; paused = false; $('overlay').hidden = true; }
 /* 전투가 끝나면: 보상 → 별 → 번식·부화 → 도전 스킨 → 수달 레벨 */
 function finish() {
-  paused = true; const b = battle, end = b.stage.endless, win = b.over === 'win', i = end ? -1 : idx(b.stage.id), first = win && !save.all && i >= save.cleared, R = RULES.reward, news = [], sum = Object.values(b.used).reduce((a, c) => a + c, 0);
+  paused = true; const b = battle, end = b.stage.endless, win = b.over === 'win', H = b.stage.hard, i = end ? -1 : idx(b.stage.id), first = win && !save.all && i >= (H ? save.hard : save.cleared), R = H ? { ...RULES.reward, first: HARD.first, scale: HARD.scale, scaleBoss: HARD.scaleBoss, repeat: HARD.pearls[0], repeatStage: HARD.pearls[1] } : RULES.reward, news = [], sum = Object.values(b.used).reduce((a, c) => a + c, 0);
   let food, pearls, xp, st = 0; if (end) { food = Math.floor(b.t * 1.3); pearls = Math.min(400, Math.floor(b.t / 1.7)); xp = Math.floor(b.t * .9); if (b.t > save.best) { save.best = Math.floor(b.t); news.push({ snd: 'star', ic: 'wave', t: '최고 기록!', s: mmss(b.t) + ' 동안 버텼습니다' }); } }
-  else { const m = first ? 2 : 1, z = win ? 1 : .15 + .35 * (1 - b.baseB.hp / b.baseB.maxHp); food = Math.round((50 + 25 * (i + 1)) * m * z); xp = Math.round((30 + 12 * (i + 1)) * m * z); pearls = first ? R.first : win ? R.repeat + R.repeatStage * (i + 1) : R.lose; if (win) { st = 1 | (b.baseA.hp >= b.baseA.maxHp * .7 ? 2 : 0) | (b.falls ? 0 : 4); food = Math.round(food * (1 + decoPct() / 100)); const old = save.stars[b.stage.id] || 0, nw = [1, 2, 4].filter(x => st & x && !(old & x)).length; save.stars[b.stage.id] = old | st; pearls += nw * R.star; } } const scales = first ? b.stage.boss ? R.scaleBoss : R.scale : 0; save.scales += scales;
+  else { const m = first ? 2 : 1, z = win ? 1 : .15 + .35 * (1 - b.baseB.hp / b.baseB.maxHp); food = Math.round((H ? HARD.food[0] + HARD.food[1] * (i + 1) : 50 + 25 * (i + 1)) * m * z); xp = Math.round((H ? HARD.xp[0] + HARD.xp[1] * (i + 1) : 30 + 12 * (i + 1)) * m * z); pearls = first ? R.first : win ? R.repeat + R.repeatStage * (i + 1) : R.lose; if (win) { st = 1 | (b.baseA.hp >= b.baseA.maxHp * .7 ? 2 : 0) | (b.falls ? 0 : 4); food = Math.round(food * (1 + decoPct() / 100)); const old = save.stars[b.stage.id] || 0, nw = [1, 2, 4].filter(x => st & x && !(old & x)).length; save.stars[b.stage.id] = old | st; pearls += nw * R.star; } } const scales = first ? b.stage.boss ? R.scaleBoss : R.scale : 0; save.scales += scales;
   save.food += food; save.pearls += pearls; save.xp += xp; if (win) track('win'); track('summon', sum); track('kill', b.kills); save.tut = Math.max(save.tut, i === 1 ? 2 : 1); Object.assign(save.met, b.met);
   { const a0 = save.algae, h0 = save.health; save.algae = clamp(Math.round(a0 + algaeGain()), 0, 100); save.health = Math.max(0, h0 - AQ.decay); if (save.mealN > 0) save.mealN--; if (a0 < 40 && save.algae >= 40) news.push({ snd: 'no', ic: 'algae', t: '어항에 이끼가 끼었습니다', s: '전투 시야가 흐려집니다. 어항에서 청소하세요' }); if (h0 >= 35 && save.health < 35) news.push({ snd: 'no', ic: 'health', t: '물고기들이 배고파합니다', s: '건강이 20 아래로 내려가면 능력치가 떨어집니다' }); }
-  if (first) { save.cleared = i + 1; tidy(); for (const f of DATA.fish.filter(f => f.unlock === i + 1 && !save.had.includes(f.id))) news.push({ snd: 'epic', art: f.id + '/' + f.skins[0].id, t: `${f.name} 해금`, s: hasFish(f.id) ? `${f.grade}등급 · ${i + 1}스테이지 보상` : '대기 중입니다. 어항에서 들일 물고기를 고르거나 어항을 넓히세요' }); for (const g of DATA.gear.filter(g => g.unlock === i + 1)) news.push({ snd: 'epic', art: 'gear/' + g.id, t: g.name, s: g.desc }); if (i + 1 === RS.open) news.push({ snd: 'epic', ic: 'rescue', t: '물고기 구조 개방', s: '모험 화면에서 갇힌 물고기를 구하고 먹이와 비늘을 받으세요' }); if (i + 1 === BR.open) { save.seen.breed = 1; news.push({ snd: 'epic', ic: 'fry', t: '교배 개방', s: '물고기 창의 성장에서 부모 두 마리를 골라 새 무늬를 노려 보세요' }); } if (i + 1 === DATA.endless.need) news.push({ snd: 'epic', ic: 'wave', t: '끝없는 급류 개방', s: '얼마나 오래 버티는지 도전해 보세요' }); }
+  if (first && H) { save.hard = i + 1; hardPrize(i + 1, news); }
+  if (first && !H) { save.cleared = i + 1; tidy(); if (i + 1 === HARD.need) news.push({ snd: 'legend', ic: 'frenzy', t: '어려움 모드 개방', s: '스무 곳을 모두 되찾았습니다! 모험 화면에서 새 규칙과 정예가 기다리는 어려움 모드에 도전하세요' }); for (const f of DATA.fish.filter(f => f.unlock === i + 1 && !save.had.includes(f.id))) news.push({ snd: 'epic', art: f.id + '/' + f.skins[0].id, t: `${f.name} 해금`, s: hasFish(f.id) ? `${f.grade}등급 · ${i + 1}스테이지 보상` : '대기 중입니다. 어항에서 들일 물고기를 고르거나 어항을 넓히세요' }); for (const g of DATA.gear.filter(g => g.unlock === i + 1)) news.push({ snd: 'epic', art: 'gear/' + g.id, t: g.name, s: g.desc }); if (i + 1 === RS.open) news.push({ snd: 'epic', ic: 'rescue', t: '물고기 구조 개방', s: '모험 화면에서 갇힌 물고기를 구하고 먹이와 비늘을 받으세요' }); if (i + 1 === BR.open) { save.seen.breed = 1; news.push({ snd: 'epic', ic: 'fry', t: '교배 개방', s: '물고기 창의 성장에서 부모 두 마리를 골라 새 무늬를 노려 보세요' }); } if (i + 1 === DATA.endless.need) news.push({ snd: 'epic', ic: 'wave', t: '끝없는 급류 개방', s: '얼마나 오래 버티는지 도전해 보세요' }); }
   for (const d of b.deck) if (rec(d.fish.id).fry > 0) rec(d.fish.id).fry--;   // 치어는 함께 나간 게임 수만큼만 따라다닙니다
   growAll(b.used, news);
   if (win && !end) for (const s of DATA.special) if (!save.own.includes(s.fish + '/x') && hasFish(s.fish) && condMet(s, i, b.used)) { save.own.push(s.fish + '/x'); news.push({ snd: 'legend', art: s.fish + '/x', t: `도전 스킨: ${s.name}`, s: `${FISH[s.fish].name}의 특별 스킨을 얻었습니다` }); }
   /* 이기면 다음 스테이지를 골라 둡니다. 다시 도전을 누를 때만 방금 깬 곳으로 돌아갑니다. */
-  const next = win && !end && openStage(i + 1) && DATA.stages[i + 1], here = b.stage.id; if (next) save.stage = next.id; levelHero(news); persist(); const btn = [['다시 도전', () => { save.stage = here; startBattle(); }], ['로비로', toLobby]]; if (next) btn.unshift(['다음 스테이지', () => { toLobby(); if (save.coach === 9) tryStart(); }]); else if (!win) btn.splice(1, 1, ['물고기 키우러 가기', () => { tab = 'fish'; toLobby(); }], ['로비로', toLobby]);
+  const nx = (H ? HARDS : DATA.stages)[i + 1], next = win && !end && canPlay(nx) && nx, here = b.stage.id; if (next) save.stage = next.id; levelHero(news); persist(); const btn = [['다시 도전', () => { save.stage = here; startBattle(); }], ['로비로', toLobby]]; if (next) btn.unshift(['다음 스테이지', () => { toLobby(); if (save.coach === 9) tryStart(); }]); else if (!win) btn.splice(1, 1, ['물고기 키우러 가기', () => { tab = 'fish'; toLobby(); }], ['로비로', toLobby]);
   Snd.music(''); Snd.play(win || end ? 'win' : 'lose'); dialog(end ? '기록 종료' : win ? '승리!' : '패배', `${win ? `<div class="big3">${[1, 2, 4].map((x, q) => `<img class="ic ${st & x ? 'on' : 'off'}" style="animation-delay:${.25 + q * .25}s" src="${iconUrl.star || (icon('star'), iconUrl.star)}" alt="">`).join('')}</div>` : ''}<p class="c">${mmss(b.t)} · 소환 ${sum}마리 · 처치 ${b.kills}마리</p>${boonText(b)}<div class="gain">${[['pearl', pearls], ['food', food], ['scale', scales], ['xp', xp]].filter(([a, n]) => n || a !== 'scale').map(([a, n]) => `<span class="chip">${icon(a, { pearl: '진주', food: '먹이', scale: '비늘', xp: '경험치' }[a])}+${n}</span>`).join('')}</div>${news.map((n, q) => `<div class="news" style="animation-delay:${1 + q * .45}s">${n.art ? artBox(n.art) : `<span style="text-align:center">${icon(n.ic, '', 'big')}</span>`}<span><b>${n.t}</b><br>${n.s}</span></div>`).join('')}`, btn);
   const at = battle; [1, 2, 4].forEach((x, q) => { if (st & x) setTimeout(() => { if (battle !== at) return; Snd.play('star'); const el = $('overlay').querySelectorAll('.big3 .ic')[q]; if (el) Fx.burst(el, ['#ffcf3a', '#fff'], 18, .8); }, 450 + q * 250); }); news.forEach((n, q) => setTimeout(() => { if (battle !== at) return; Snd.play(n.snd); const el = $('overlay').querySelectorAll('.news')[q]; if (el) Fx.burst(el, ['#ffcf3a', '#fff', '#8af09a'], 20, .8); }, 1100 + q * 450));
 }
@@ -3280,7 +3498,7 @@ const deploy = i => { if (!battle.deploy(i)) Snd.play('no'); }, cast = i => { if
 $('hand').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && battle && !paused) deploy(+b.dataset.i); }); $('skills').addEventListener('click', e => { const b = e.target.closest('button'); if (b && battle && !paused) cast(+b.dataset.i); });
 $('pause').onclick = pause; $('speed').onclick = () => { speed = speed % 2 + 1; $('speed').textContent = speed + '×'; Snd.play('tap'); }; document.addEventListener('contextmenu', e => { if (battle || resc) e.preventDefault(); });
 addEventListener('keydown', e => {
-  if (intro) { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) introNext(); } else if (e.code === 'Escape' && intro === 'story') endStory(); return; }
+  if (e.target.tagName === 'TEXTAREA' && e.code !== 'Escape') return; if (intro) { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) introNext(); } else if (e.code === 'Escape' && intro === 'story') endStory(); return; }
   if (coachOn()) { const s = coach.s[coach.i]; if (!s.act) { if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat) { e.preventDefault(); coachNext(); } return; } if (e.code === 'Escape' || e.code === 'KeyP') return; }
   if (PC && rescueKey(e)) return; if (!PC || e.ctrlKey || e.metaKey || e.altKey) return; const arrow = e.code.startsWith('Arrow'), sk = Math.max(['KeyQ', 'KeyW', 'KeyE', 'KeyR'].indexOf(e.code), ['7', '8', '9', '0'].indexOf(e.code.replace(/^(Digit|Numpad)/, '')));
   if (!$('overlay').hidden && (arrow || !battle)) { const l = [...$('overlay').querySelectorAll('.btn,.boon')], i = l.indexOf(document.activeElement); if (arrow) { e.preventDefault(); l[(i + (e.code === 'ArrowUp' || e.code === 'ArrowLeft' ? -1 : 1) + l.length) % l.length]?.focus(); } if (!battle && e.code === 'Escape') $('overlay').hidden = true; return; }
@@ -3309,7 +3527,7 @@ function syncHud() {
   b.deck.forEach((d, i) => { const el = $('hand').children[i], off = b.oxygen < d.stats.cost || d.cd > 0; if (el._off && !off) { el.classList.remove('ready'); void el.offsetWidth; el.classList.add('ready'); } el._off = off; el.classList.toggle('off', b.oxygen < d.stats.cost); el.lastElementChild.style.transform = `scaleY(${d.cd / d.stats.cooldown})`; }); b.skills.forEach((s, i) => { const el = $('skills').children[i]; el.disabled = b.mana < s.mana || b.heroDown > 0; el.lastElementChild.style.transform = `scaleY(${s.cd / s.cooldown})`; });
   if (Math.abs(b.t - buffT) >= .3 || !buffT) { buffT = b.t || .01; const L = activeBuffs(b), k = L.map(x => x[0].fish.id + x[1] + x[2]).join(), B = $('buffs'); if (B.dataset.k !== k) { B.dataset.k = k; B.innerHTML = L.map(([d, n, v]) => `<div>${artBox(d.fish.id + '/' + d.skin.id)}<span>${n}<b>${v}</b></span></div>`).join(''); paintArt(B); } $('stage').style.setProperty('--mm', Math.round((18 + renderer.top) * renderer.sc + 4) + 'px'); }
   if (b.flow) { const w = b.flow, d = w.dir || w.next, soon = !w.dir && w.left <= RULES.flow.warn, n = d > 0 ? '순류 ▶▶' : '◀◀ 역류', sec = Math.max(1, Math.ceil(w.left)), s = w.dir ? `<b>${n}</b>${sec}초` : soon ? `<b>곧 ${n}</b>${sec}` : `잔잔한 물 · ${sec}초 뒤 ${d > 0 ? '순류' : '역류'}`, F = $('flow'); F.hidden = !w.dir && w.left > 30; if (F.dataset.s !== s) { F.dataset.s = s; F.innerHTML = s; F.className = (w.dir || soon ? d > 0 ? 'go' : 'back' : '') + (soon ? ' soon' : ''); } }
-  let tip = '';
+  let tip = b.swarmT - b.t <= HARD.swarm.warn ? `떼 습격! ${Math.max(1, Math.ceil(b.swarmT - b.t))}초 뒤 작은 물고기 떼가 몰려옵니다` : '';
   if (!tip && b.t - (b.floorTip ?? b.t) < 5 && b.units.some(u => u.team < 0 && u.lay && u.x < b.W * .72) && !b.units.some(u => u.team > 0 && u.lay)) tip = b.deck.some(d => FLOOR.has(d.fish.id)) ? '바닥 적이 지나갑니다! 바닥 물고기를 소환하세요' : '바닥 적이 지나갑니다! 물대포로 막고, 다음엔 덱에 바닥 물고기를 넣으세요', b.floorTip ??= b.t; if ($('tip').textContent !== tip) { $('tip').textContent = tip; $('tip').hidden = !tip; }
 }
 const STEP = 1 / 60; let menuT = 0;
@@ -3326,14 +3544,14 @@ function frame(now) {
 }
 
 /* ═══════════════ 첫 화면 · 이야기 · 튜토리얼 · 화면 비율 ═══════════════ */
-const VER = 'v8.4.1 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
+const VER = 'v8.6 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
 var intro = '', storyI = 0, storyT = 0, tCrew = [];   // intro: 'title' | 'story' | ''
-function showTitle() { intro = 'title'; $('intro').hidden = false; $('intro').className = 'title'; $('ver').textContent = VER + (saveBad ? ' · 이 브라우저에서는 저장되지 않습니다' : ''); tCrew = save.deck.map(f => ({ f, ph: Math.random() * 6, gen: 0, look: lookOf(FISH[f], skinOf(FISH[f], equipped(f))) })); }
+function showTitle() { intro = 'title'; $('intro').hidden = false; $('intro').className = 'title'; $('ver').textContent = VER + (saveBad ? ' · 이 브라우저에서는 저장되지 않습니다' : ''); $('svLoad').hidden = !isNew(db.real) || db.useTest; tCrew = save.deck.map(f => ({ f, ph: Math.random() * 6, gen: 0, look: lookOf(FISH[f], skinOf(FISH[f], equipped(f))) })); }
 function introNext() { Snd.init(); if (intro === 'title') { Snd.play('open'); return db.opt.story ? begin() : showStory(); } Snd.play('tab'); if (++storyI >= STORY.length) return endStory(); drawStoryText(); }
 function showStory() { intro = 'story'; storyI = 0; $('intro').hidden = false; $('intro').className = 'story'; drawStoryText(); }
 function endStory() { db.opt.story = true; persist(); begin(); }
 function begin() {
-  intro = ''; $('intro').hidden = true; drawLobby(); if (gifted) { toast(`수달 레벨 보상이 늘어 지난 레벨 몫을 받았습니다. ${giftText(gifted)}`); gifted = null; } else if (scaleGift) toast(`스테이지 첫 승리에 비늘 보상이 생겨 지난 몫 ${scaleGift}개를 받았습니다`); else if (!save.all && breedOpen() && !save.seen.breed) toast('교배가 열렸습니다. 물고기를 눌러 성장 칸을 보세요'); if (breedOpen()) save.seen.breed = 1; scaleGift = 0;
+  intro = ''; $('intro').hidden = true; drawLobby(); if (healed) { toast(healed === 'bak' ? '저장이 깨져 있어 지난번 저장으로 이어서 시작합니다' : '저장이 깨져 있어 새로 시작합니다. 백업 코드가 있으면 설정에서 불러오세요'); healed = ''; } else if (gifted) { toast(`수달 레벨 보상이 늘어 지난 레벨 몫을 받았습니다. ${giftText(gifted)}`); gifted = null; } else if (scaleGift) toast(`스테이지 첫 승리에 비늘 보상이 생겨 지난 몫 ${scaleGift}개를 받았습니다`); else if (!save.all && breedOpen() && !save.seen.breed) toast('교배가 열렸습니다. 물고기를 눌러 성장 칸을 보세요'); else if (!save.all && hardOpen() && !save.seen.hard) toast('어려움 모드가 열렸습니다. 모험 화면에서 도전해 보세요'); if (breedOpen()) save.seen.breed = 1; scaleGift = 0;
   if (save.coach < 2) { save.stage = 's1'; startCoach(0); } else if (save.coach === 2) startCoach(2);
 }
 /* 장면: st 배경 스테이지, tint 화면 색, who: [물고기 또는 적, 가로 0~1, 높이 0~1, 속도(음수면 왼쪽)], otter: [가로, 방향] */
@@ -3354,7 +3572,7 @@ function drawIntro(dt) {
   if (S.otter) R.sprite(swimFrame(Math.floor(homeT * 8) % 8, ''), S.otter[0] * vw + Math.sin(homeT) * 6, gy - 62 + Math.sin(homeT * 1.6) * 5, S.otter[1]);
   if (S.tint) { c.fillStyle = S.tint; c.fillRect(0, 0, vw, vh); } R.bubbles(homeT); if (t < .5) { c.globalAlpha = 1 - t * 2; c.fillStyle = '#0d4452'; c.fillRect(0, 0, vw, vh); c.globalAlpha = 1; }
 }
-$('intro').addEventListener('click', e => { if (e.target.closest('#skip')) { Snd.play('tap'); return endStory(); } introNext(); });
+$('intro').addEventListener('click', e => { if (e.target.closest('#svLoad')) { Snd.play('tap'); intro = ''; $('intro').hidden = true; drawLobby(); saveSheet('in'); backTitle = true; return; } if (e.target.closest('#skip')) { Snd.play('tap'); return endStory(); } introNext(); });
 
 /* 튜토리얼: at 가리킬 곳, act 직접 눌러야 넘어감(done), hold 설명하는 동안 전투 멈춤 */
 var coach = null, coachT0 = 0;
@@ -3410,7 +3628,7 @@ function applyView() {
 
 /* 가로로 넘치는 목록은 마우스로도 끌어서 넘깁니다. (터치는 브라우저가 처리합니다) */
 { let s = null, moved = false; const box = (t, ax = 'X') => { for (let e = t; e && e !== BODY && e.nodeType === 1; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e)['overflow' + ax]) && (ax === 'X' ? e.scrollWidth > e.clientWidth + 2 : e.scrollHeight > e.clientHeight + 2)) return e; return null; };
-  document.addEventListener('pointerdown', e => { moved = false; if (e.pointerType !== 'mouse' || e.button || e.target.closest('input,#dojoView,#aquaView')) return; const el = box(e.target); s = el && { el, x: e.clientX, l: el.scrollLeft, m: false }; }, true);
+  document.addEventListener('pointerdown', e => { moved = false; if (e.pointerType !== 'mouse' || e.button || e.target.closest('input,textarea,#dojoView,#aquaView')) return; const el = box(e.target); s = el && { el, x: e.clientX, l: el.scrollLeft, m: false }; }, true);
   document.addEventListener('pointermove', e => { if (!s) return; if (!(e.buttons & 1)) { s = null; return; } const d = e.clientX - s.x; if (Math.abs(d) > 5) s.m = moved = true; if (s.m) s.el.scrollLeft = s.l - d; }, true);
   document.addEventListener('pointerup', () => { s = null; }, true); document.addEventListener('click', e => { if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); } }, true); document.addEventListener('dragstart', e => e.preventDefault());
   document.addEventListener('wheel', e => { if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || box(e.target, 'Y')) return; const el = box(e.target); if (el) { el.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); }
@@ -3427,9 +3645,9 @@ const RG = {
     } return +(win / runs).toFixed(2);
   },
   /* 그 스테이지에 도착했을 때 가질 만한 물고기와 레벨로 봇이 플레이. lv: 물고기 레벨, hlv: 수달 레벨, deck: ['guppy', …] */
-  sim(i, runs = 10, { rarity = 'N', deck = null, gear = null, lv = recLv(i), hlv = recLv(i) } = {}) {
-    const st = DATA.stages[i] || DATA.endless, out = []; for (let r = 0; r < runs; r++) {
-      const own = DATA.fish.filter(f => f.lv ? f.lv <= hlv : f.unlock <= i), sh = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  sim(i, runs = 10, { rarity = 'N', deck = null, gear = null, hard = false, lv = recLv(i, hard), hlv = lv } = {}) {
+    const st = hard ? HARDS[i] : DATA.stages[i] || DATA.endless, out = []; for (let r = 0; r < runs; r++) {
+      const own = DATA.fish.filter(f => f.lv ? f.lv <= hlv : hard || f.unlock <= i), sh = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
       const cheap = sh(own.filter(f => f.b.cost < 45)).slice(0, 2), rest = own.filter(f => !cheap.includes(f)).sort((a, b) => a.b.cost - b.b.cost), fl = sh(rest.filter(f => FLOOR.has(f.id)).slice(-3)).slice(0, cheap.some(f => FLOOR.has(f.id)) ? 1 : 2), d = (deck ? deck.map(f => FISH[f]) : [...cheap, ...fl, ...sh(rest.filter(f => !FLOOR.has(f.id)).slice(-8)).slice(0, 4 - fl.length)]).map(f => { const ks = f.skins.filter(k => k.r !== 'X' && 'NREL'.indexOf(k.r) <= 'NREL'.indexOf(rarity)); return { fish: f.id, skin: ks[ks.length - 1].id, lv }; });
       const g = new Battle(st, d, gear || ['pebble_baton', 'waterweed_cloak'], { heroLv: hlv }); let want = 0, n = d.length;
       while (!g.over && g.t < 900) { if (g.deploy(want) || g.deck[want].cd > 3) { const w = [0, 0]; for (const u of g.units) w[u.lay] += u.team < 0 ? u.hp : -u.hp; const L = w[1] > 0 && w[1] > w[0] ? 1 : w[1] < -200 ? 0 : -1, c = g.deck.map((q, i) => i).filter(i => L < 0 || layOf(g.deck[i].fish.id) === L); want = c.length ? c[Math.floor(Math.random() * c.length)] : Math.floor(Math.random() * n); } const mine = g.units.filter(u => u.team > 0), front = mine.length ? Math.max(...mine.map(u => u.x)) - 70 : 150, dx = front - g.hero.x; g.heroDir = Math.abs(dx) > 12 ? Math.sign(dx) : 0; if (g.units.filter(u => u.team < 0 && Math.abs(u.x - g.hero.x) < 350).length >= 3) { g.heroFace = 1; g.cast(Math.floor(Math.random() * 4)); } g.step(1 / 30); if (g.offer) g.take(Math.floor(Math.random() * g.offer.length)); }
@@ -3437,6 +3655,8 @@ const RG = {
     } return { win: +(out.filter(o => o[0]).length / runs).toFixed(2), t: Math.round(out.reduce((s, o) => s + o[1], 0) / runs) };
   }
 };
+RG.hard = { HARD, HARDS, hardTap, hardInfo, hardPrize };
+RG.save5 = { makeCode, readCode, lzPack, lzOpen, crcOf, fixSave, saveSheet, undoOf, putSave, useDeck, svCheck, isNew };
 RG.breed = { broodOdds, growAll, hatchOut, layBrood, pairOf, breedWait, careNeed, rec };
 RG.rescue = { Rescue, sim: rescueSim, pay: rescuePay, left: rescueLeft, sheet: rescueSheet, start: startRescue, exit: exitRescue, junkCv, cageCv, get game() { return resc; }, get view() { return rescR; } };
 RG.fx = { SIG, sigOf, lookOf, drawHit, drawFly, drawBeam, drawBurst };
