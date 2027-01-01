@@ -304,6 +304,7 @@ html.app #top::before,html.app #hud::before{content:"";position:fixed;left:0;rig
 @media(max-width:340px){#pulls .pull{width:calc((100% - 14px)/3)!important}.foe .art{height:22px}#brief{gap:5px;padding:5px 8px 6px}#s-map{grid-template-rows:minmax(90px,1fr) auto auto}}
 /* 눕힌 폰: 닫기 버튼은 화면 오른쪽 위, 레벨 옆 */
 @media(max-height:480px) and (orientation:landscape){#sheet .who{padding-right:56px}#sheet .who b{padding-right:0}.tank .flag{right:9px}#sheet .x{height:40px}}
+#reveal{align-content:safe center}@media(max-height:480px) and (orientation:landscape){#pulls:not(.one) .pull{width:calc((100% - 52px)/5);aspect-ratio:auto;height:118px}}.gchip{display:inline-block;min-width:16px;padding:0 4px 1px;margin-left:4px;background:var(--gc);color:#fff;font:400 12px/15px var(--t);text-align:center;vertical-align:1px}.gchip[data-grade=D]{--gc:var(--D)}.gchip[data-grade=C]{--gc:var(--C)}.gchip[data-grade=B]{--gc:var(--B)}.gchip[data-grade=A]{--gc:var(--A)}.gchip[data-grade=S]{--gc:var(--S)}.sk1[aria-pressed=true] .gchip{box-shadow:0 0 0 1px #fff}.gup{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:2px 0 8px;padding:6px 10px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-size:13px;line-height:1.5}.gup .gchip{margin-left:0}.gup em{font-style:normal}.gup em.up{color:#1a7038}.gup em.down{color:#b03020}.gup>span>.nb{margin-right:6px}
 .tip2{font-size:12px;line-height:1.5;color:var(--soft);background:#fff3c4;padding:6px 10px}.tip2 b{font-weight:400;color:var(--ink)}
 /* 일시정지: 눕힌 폰에서는 스킬 네 개를 두 줄로 */
 .abils{display:grid;gap:8px}.mech{display:inline-block;background:#fff3b8;padding:0 6px;font-size:11px}
@@ -560,11 +561,11 @@ textarea{width:100%;font:13px/1.45 ui-monospace,Consolas,monospace;padding:8px 1
   "oxygen": { "start": 100, "max": 400, "regen": 10 },
   "balance": { "refCost": 30, "fieldBudget": 600, "rangeRef": 40, "rangeDiv": 600, "cooldownDiv": 13,
     "gradeReal": { "D": 1.0, "C": 1.05, "B": 1.1, "A": 1.15, "S": 1.2 },
-    "rarityMul": { "N": 1.0, "R": 1.05, "E": 1.12, "L": 1.25, "X": 1.2 }, "legendFloor": 1.4 },
+    "rarityMul": { "N": 1.0, "R": 1.05, "E": 1.12, "L": 1.25, "X": 1.2 }, "legendFloor": 1.4 , "up": {"k": {"sumatra/moss_green": 1.1, "sumatra/albino": 1.1, "betta/crowntail": 1.08, "koi/yamabuki_ogon": 1.1, "elephantnose/albino": 1.1, "rummynose/golden": 1.06, "frog/blue": 1.12, "gourami/flame": 1.12, "angelfish/black": 1.1, "duboisi/maswa": 1.06}, "keep": 0.7, "real": {"D": {"R": 1.15, "E": 1.3, "X": 1.36}, "C": {"R": 1.16, "E": 1.28, "X": 1.34}, "B": {"R": 1.18, "E": 1.28, "X": 1.35, "L": 1.7}, "A": {"R": 1.22, "E": 1.32, "X": 1.4, "L": 1.68}, "S": {"R": 1.27, "E": 1.37, "X": 1.45, "L": 1.76}}}},
   "gacha": { "single": 100, "ten": 900, "rates": { "R": 0.76, "E": 0.2, "L": 0.04 }, "pity": 50,
     "dupe": { "R": 10, "E": 40, "L": 200 }, "dupePearl": { "R": 20, "E": 60, "L": 300 }, "craft": { "R": 40, "E": 160, "L": 700 } },
   "start": { "pearls": 300, "fish": ["guppy", "minnow", "neon", "danio", "platy", "cory"], "gear": ["pebble_baton", "waterweed_cloak", "amazon_totem"] },
-  "reward": { "first": 300, "repeat": 50, "repeatStage": 8, "lose": 20, "star": 40, "scale": 10, "scaleBoss": 25 }, "dig": 2.5, "pick": 60, "endlessGrow": 140, "flow": { "floor": 0.35, "boss": 0.5, "hero": 0.25, "warn": 3 }, "tide": { "time": 100, "pct": 0.7, "max": 200 },
+  "reward": { "first": 300, "repeat": 50, "repeatStage": 8, "lose": 20, "star": 40, "scale": 10, "scaleBoss": 25 }, "dig": 2.5, "pick": 60, "endlessGrow": 140, "endlessRush": [600, 60], "flow": { "floor": 0.35, "boss": 0.5, "hero": 0.25, "warn": 3 }, "tide": { "time": 100, "pct": 0.7, "max": 200 },
   "rescue": { "open": 3, "time": 30, "plays": 3, "stars": [15, 30, 45], "food": [20, 3], "pay": [0.4, 0.7, 1], "scales": [0, 1, 2], "gold": 5, "goldAt": [8, 19], "speed": [120, 190], "swim": 260, "rise": 1.05, "every": [1.9, 1.5], "harm": [1.45, 0.8], "calm": 2.6, "hookAt": 7, "netAt": 14, "drop": 5, "safe": 1.6, "loose": 2.4 }
 },
 "rarity": { "N": "기본", "R": "레어", "E": "에픽", "L": "전설", "X": "도전" },
@@ -1072,7 +1073,7 @@ textarea{width:100%;font:13px/1.45 ui-monospace,Consolas,monospace;padding:8px 1
   {"id": "spyglass", "slot": "accessory", "price": 750, "name": "망원경", "desc": "사거리 100 이상인 물고기의 공격력 +13%", "look": {"k": "scope", "c": ["#8a5a30", "#f0c040"]}, "effects": [{"scope": "ally", "stat": "atk", "op": "mul", "value": 1.13, "when": {"far": true}}]},
   {"id": "boxing_gloves", "slot": "accessory", "price": 780, "name": "권투 장갑", "desc": "사거리 100 미만인 물고기의 공격력 +12%", "look": {"k": "gloves", "c": ["#e02a34", "#ffffff"]}, "effects": [{"scope": "ally", "stat": "atk", "op": "mul", "value": 1.12, "when": {"near": true}}]},
   {"id": "echo_shell", "slot": "accessory", "price": 1100, "name": "메아리 소라", "desc": "아군이 쓰러지면 소환 산소의 12%를 돌려받음", "look": {"k": "echo", "c": ["#ffe0c8", "#f0a090"]}, "effects": [{"scope": "trick", "stat": "echo", "op": "add", "value": 0.12}]},
-  {"id": "big_chain", "slot": "accessory", "price": 1750, "name": "거물 목걸이", "desc": "A·S등급 물고기의 소환 비용 -11%", "look": {"k": "chain", "c": ["#ffc828", "#e0303c"]}, "effects": [{"scope": "ally", "stat": "cost", "op": "mul", "value": 0.89, "when": {"gradeIn": ["A", "S"]}}]},
+  {"id": "big_chain", "slot": "accessory", "price": 1750, "name": "거물 목걸이", "desc": "A·S등급 물고기의 소환 비용 -11% (스킨으로 승급한 등급도 인정)", "look": {"k": "chain", "c": ["#ffc828", "#e0303c"]}, "effects": [{"scope": "ally", "stat": "cost", "op": "mul", "value": 0.89, "when": {"gradeIn": ["A", "S"]}}]},
   {"id": "snorkel", "slot": "accessory", "unlock": 12, "name": "스노클", "desc": "전층 물고기의 공격력 +16%, 체력 +12%", "look": {"k": "snorkel", "c": ["#28a0c8", "#ffe04a"]}, "effects": [{"scope": "ally", "stat": "atk", "op": "mul", "value": 1.16, "when": {"reach": true}}, {"scope": "ally", "stat": "hp", "op": "mul", "value": 1.12, "when": {"reach": true}}]},
   {"id": "lucky_coin", "slot": "accessory", "resc": 18, "name": "행운의 동전", "desc": "물고기를 부를 때 10% 확률로 산소를 전부 돌려받음", "look": {"k": "coin", "c": ["#ffd040", "#fff4b0"]}, "effects": [{"scope": "trick", "stat": "luck", "op": "add", "value": 0.1}]},
   {"id": "boss_bell", "slot": "accessory", "best": 120, "name": "보스 방울", "desc": "아군이 보스에게 주는 피해 +25%", "look": {"k": "bell", "c": ["#f0c030", "#d84028"]}, "effects": [{"scope": "trick", "stat": "bossDmg", "op": "add", "value": 0.25}]},
@@ -1340,6 +1341,11 @@ const ALLF = new Set(DATA.reach), allOf = id => ALLF.has(id), ALLK = 1.08;   // 
 const Balance = {
   focus(cost) { const b = RULES.balance; return Math.sqrt((1 + cost / b.fieldBudget) / (1 + b.refCost / b.fieldBudget)); },
   real(grade, rarity) { const b = RULES.balance, r = b.gradeReal[grade] * b.rarityMul[rarity]; return rarity === 'L' ? Math.max(b.legendFloor, r) : r; },
+  /* 스킨 승급: 스킨을 입은 물고기의 비용과 효율 R. 비용은 덜 오르고, 전투력은 v9.4의 값(had)보다 낮아지지 않습니다 */
+  skin(fish, skin) {
+    const b = RULES.balance, c0 = skin.m?.cost || fish.b.cost, cost = Math.round(fish.b.cost + (c0 - fish.b.cost) * b.up.keep), had = c0 * this.real(fish.grade, skin.r) / this.focus(c0);
+    return { cost, R: Math.max(had * this.focus(cost) / cost, b.up.real[fish.grade][skin.r] || 0) * (b.up.k[fish.id + '/' + skin.id] || 1) };   // k: 기본 스킨의 좋은 기술을 잃어 손해를 보던 스킨의 보정
+  },
   range(r) { const b = RULES.balance; return 1 + (r - b.rangeRef) / b.rangeDiv; },
   build(b, style, skills, R) {
     const st = STYLES[style], range = b.range || st.range, kf = skills.reduce((k, s) => k * SKDEF[s[0]].factor, st.factor);
@@ -1347,25 +1353,28 @@ const Balance = {
     return { cost: b.cost, hp: Math.round(G * q), atk: Math.round(G / q / b.as * 10) / 10, attackSpeed: b.as, moveSpeed: b.ms, range, cooldown: Math.round(b.cost / RULES.balance.cooldownDiv * 10) / 10, power: P };
   }
 };
+/* 승급한 등급: 레어 +, 에픽 한 단계, 도전 한 단계와 +, 전설 두 단계. 최고는 S+입니다 */
+const GRADES = ['D', 'C', 'B', 'A', 'S'], UPSTEP = { N: 0, R: .5, E: 1, X: 1.5, L: 2 };
+const gradeUp = (fish, skin) => { const n = Math.min(4.5, GRADES.indexOf(fish.grade) + UPSTEP[skin.r]); return GRADES[Math.floor(n)] + (n % 1 ? '+' : ''); };
 function applyGear(stats, scope, gearIds, ctx = {}) {
   for (const g of gearIds) for (const e of (GEAR[g]?.effects || [])) {
     if (e.scope !== scope || !(e.stat in stats)) continue;
-    const w = e.when; if (w && (w.originIn && !w.originIn.includes(ctx.origin) || w.floor && !ctx.floor || w.reach && !ctx.reach || w.gradeIn && !w.gradeIn.includes(ctx.grade) || w.maxCost && ctx.cost >= w.maxCost || w.far && !ctx.far || w.near && ctx.far || w.fam && !ctx.fam)) continue;
+    const w = e.when; if (w && (w.originIn && !w.originIn.includes(ctx.origin) || w.floor && !ctx.floor || w.reach && !ctx.reach || w.gradeIn && !w.gradeIn.includes(ctx.grade) && !w.gradeIn.includes(ctx.up) || w.maxCost && ctx.cost >= w.maxCost || w.far && !ctx.far || w.near && ctx.far || w.fam && !ctx.fam)) continue;
     stats[e.stat] = e.op === 'mul' ? stats[e.stat] * e.value : stats[e.stat] + e.value;
   }
   return stats;
 }
 /* g = { lv: 레벨, gen: 세대, fam: 발동한 무리 효과 } */
 function resolveFish(fishId, skinId, gearIds = [], g = {}) {
-  const fish = FISH[fishId], skin = skinOf(fish, skinId), atk = skin.atk || fish.atk, skills = skin.sk || fish.sk || [];
-  const stats = applyGear(Balance.build({ ...fish.b, ...(skin.m || {}) }, atk, skills, Balance.real(fish.grade, skin.r) / (allOf(fishId) ? ALLK : 1)), 'ally', gearIds, { origin: fish.origin, floor: FLOOR.has(fishId), reach: allOf(fishId), grade: fish.grade, cost: fish.b.cost, far: (fish.b.range || STYLES[atk].range) >= 100, fam: g.fam?.length });
+  const fish = FISH[fishId], skin = skinOf(fish, skinId), atk = skin.atk || fish.atk, skills = skin.sk || fish.sk || [], up = Balance.skin(fish, skin), grade = gradeUp(fish, skin);
+  const stats = applyGear(Balance.build({ ...fish.b, ...(skin.m || {}), cost: up.cost }, atk, skills, up.R / (allOf(fishId) ? ALLK : 1)), 'ally', gearIds, { origin: fish.origin, floor: FLOOR.has(fishId), reach: allOf(fishId), grade: fish.grade, up: grade[0], cost: fish.b.cost, far: (fish.b.range || STYLES[atk].range) >= 100, fam: g.fam?.length });
   const k = (1 + GROW.lvPct * ((g.lv || 1) - 1)) * (1 + (g.gen || 0) * (isLive(fishId) ? GROW.livePct : GROW.eggPct));
   stats.hp = Math.round(stats.hp * k); stats.atk = Math.round(stats.atk * k * 10) / 10;
   for (const F of g.fam || []) if (F.fish.includes(fishId)) stats[F.stat] = F.op === 'mul' ? stats[F.stat] * F.value : stats[F.stat] + F.value;
   stats.cost *= 1 + GROW.lvCost * ((g.lv || 1) - 1);   // 레벨이 오른 물고기는 산소도 조금 더 듭니다
   if (g.home) { stats.hp *= g.home.hp; stats.atk = Math.round(stats.atk * g.home.atk * 10) / 10; }   // 어항 건강과 사료 효과
   stats.cost = Math.round(stats.cost); stats.hp = Math.round(stats.hp);
-  return { fish, skin, stats, look: lookOf(fish, skin), atk, skills };
+  return { fish, skin, stats, look: lookOf(fish, skin), atk, skills, grade };
 }
 
 /* ═══════════════ 3. 스킬 레지스트리 ═══════════════
@@ -1428,6 +1437,8 @@ const BOSSK = {
   giant_squid: { ic: 'ink', n: '먹물 비', d: '먹물 덩이 셋이 떨어져 느려집니다. 기둥 사이의 빈틈으로 들어가세요.', cd: 9, warn: 1.5, dmg: .9, hero: .2, slow: .5, make: (b, u, a) => { const q = (Math.random() - .5) * 60; return [-165, 0, 165].map(d => ({ x: a.x + d + q, r: 62 })); } },
   great_white: { ic: 'frenzy', n: '피의 추적', d: '수달을 따라 세 번 연달아 물어뜯습니다. 멈추지 말고 계속 움직이세요.', cd: 11, warn: 1.1, dmg: 1.1, hero: .26, make: (b, u, a) => [0, 1, 2].map(i => ({ x: a.x, r: 72, wait: i * .65 })) }
 };
+/* 끝없는 급류에서 적이 강해지는 배수. 10분(가장 긴 해금 기록) 뒤부터는 빠르게 강해져, 강화가 쌓인 덱도 언젠가는 밀립니다 */
+const endlessK = t => 1 + t / RULES.endlessGrow + (Math.max(0, t - RULES.endlessRush[0]) / RULES.endlessRush[1]) ** 2;
 class Battle {
   constructor(stage, loadout, gear = [], { heroLv = 1, aid = 0 } = {}) {
     const R = RULES, H = DATA.hero;
@@ -1455,7 +1466,7 @@ class Battle {
     if (this.tk.luck && Math.random() < this.tk.luck) { this.oxygen = Math.min(this.oxyMax, this.oxygen + c.stats.cost); this.text(this.baseA, '공짜!', '#ffe27a'); }
     for (let k = c.fish.b.cost < 45 && Math.random() < .3 * (this.bn.swarm || 0) ? 2 : 1; k--;) this.join(c, 100 - k * 14); return true;
   }
-  join(c, x) { const u = new Unit({ team: 1, x, y: Math.random(), lay: layOf(c.fish.id), all: allOf(c.fish.id), stats: c.stats, look: c.look, atk: c.atk, skills: c.skills, grade: c.fish.grade, rarity: c.skin.r, kind: c.fish.id, gen: c.gen, fry: c.fry, fryL: c.fryL }); this.units.push(u); if (this.on) this.fx.push({ k: 'splash', x, u, t: 0, life: .5 }); return u; }
+  join(c, x) { const u = new Unit({ team: 1, x, y: Math.random(), lay: layOf(c.fish.id), all: allOf(c.fish.id), stats: c.stats, look: c.look, atk: c.atk, skills: c.skills, grade: c.grade, rarity: c.skin.r, kind: c.fish.id, gen: c.gen, fry: c.fry, fryL: c.fryL }); this.units.push(u); if (this.on) this.fx.push({ k: 'splash', x, u, t: 0, life: .5 }); return u; }
   emit(k, v) { this.on?.(k, v); }
   /* 덱과 이미 나와 있는 아군의 능력치를 함께 올립니다(같은 stats 객체를 씁니다). */
   boost(stat, k, only) { for (const c of this.deck) if (!only || only(c)) { c.stats[stat] *= k; if (stat === 'hp') for (const u of this.units) if (u.stats === c.stats) { u.maxHp *= k; u.hp *= k; } } }
@@ -1616,7 +1627,7 @@ class Battle {
   }
   /* own을 주면 스테이지 세기 대신 그 값을 씁니다(떼 습격). 어려움 모드에서는 일곱 마리마다 하나가 정예입니다. */
   spawnEnemy(id, own) {
-    const e = ENEMY[id], k = own || this.stage.scale * (this.stage.endless ? 1 + this.t / RULES.endlessGrow : 1), el = this.stage.hard && !e.boss && !own && ++this.eliteN % HARD.elite.every === 0; e._s = e._s || Balance.build(e.b, e.atk, e.sk || [], e.reach ? 1 / ALLK : 1);
+    const e = ENEMY[id], k = own || this.stage.scale * (this.stage.endless ? endlessK(this.t) : 1), el = this.stage.hard && !e.boss && !own && ++this.eliteN % HARD.elite.every === 0; e._s = e._s || Balance.build(e.b, e.atk, e.sk || [], e.reach ? 1 / ALLK : 1);
     this.met[id] = 1; this.units.push(new Unit({ team: -1, x: this.W - 100, y: Math.random(), lay: e.floor || 0, stats: { ...e._s, hp: e._s.hp * k * (el ? HARD.elite.hp : 1), atk: e._s.atk * k * (el ? HARD.elite.atk : 1) }, look: e.look, atk: e.atk, skills: e.sk || [], boss: e.boss, all: e.boss || !!e.reach, kind: e.id, elite: el }));
   }
   /* 떼 습격: 3초 전에 알리고, 작은 물고기 한 종류가 줄지어 나옵니다. */
@@ -2474,7 +2485,7 @@ function paletteOf(look) {
 const SIGS = new WeakMap(), BULK = { D: .9, C: 1, B: 1.12, A: 1.28, S: 1.5 };
 function sigOf(look, atk) {
   const o = LOOKOF.get(look); if (!o) return null; let s = SIGS.get(look); if (s && s.atk === atk) return s; const d = SIG[o.fish.id], own = d && atk === o.fish.atk;
-  s = { atk, own, name: own ? d[0] : STYLES[atk].name, desc: own ? d[1] + '. ' : STYLES[atk].desc, mech: own ? MECH[atk] : '', hit: own ? d[2] : ALTFX[atk] || ['peck'], pal: own && o.skin.r === 'N' ? d[3] : paletteOf(look), fly: own ? d[4] : '', s: BULK[o.fish.grade] * (o.skin.r === 'L' || o.skin.r === 'X' ? 1.12 : 1), gl: { E: 5, L: 9, X: 9 }[o.skin.r] || 0, gold: o.skin.r === 'L' }; SIGS.set(look, s); return s;
+  s = { atk, own, name: own ? d[0] : STYLES[atk].name, desc: own ? d[1] + '. ' : STYLES[atk].desc, mech: own ? MECH[atk] : '', hit: own ? d[2] : ALTFX[atk] || ['peck'], pal: own && o.skin.r === 'N' ? d[3] : paletteOf(look), fly: own ? d[4] : '', s: BULK[gradeUp(o.fish, o.skin)[0]] * (o.skin.r === 'L' || o.skin.r === 'X' ? 1.12 : 1), gl: { E: 5, L: 9, X: 9 }[o.skin.r] || 0, gold: o.skin.r === 'L' }; SIGS.set(look, s); return s;
 }
 const HEART = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'], plus = (R, x, y, q, a, b) => { if (q < .5) return; R(x - q, y, q * 2 + 1, 1, a); R(x, y - q, 1, q * 2 + 1, a); if (q > 2) { R(x - 1, y - 1, 3, 3, a); R(x, y, 1, 1, b); } };
 /* 타격 그림. k 진행도, o 남은 정도, s 크기, A·B·C 색, f 때린 방향, r 고정 난수 */
@@ -3605,16 +3616,19 @@ const CUT = /(.)(대형메기|철갑상어|망둥어|해파리|새우|거북|물
 const layTag = f => allOf(f) ? '<span class="flr all">전층</span>' : FLOOR.has(f) ? '<span class="flr">바닥</span>' : '', foeTag = e => e.boss || e.reach ? '<span class="flr all">전층</span>' : e.floor ? '<span class="flr">바닥</span>' : '', guards = f => FLOOR.has(f) || allOf(f);
 /* 카드의 무리 딱지: 첫 무리의 이름과 그 밖의 무리 수. 자세한 것은 버프 조합 창에서 봅니다. */
 const famTag = f => { const l = FAMILY.filter(F => F.fish.includes(f)); return l.length ? `<span class="ftag">${l[0].tag}${l.length > 1 ? `<i>+${l.length - 1}</i>` : ''}</span>` : ''; };
+/* 지금 등급: 입힌 스킨으로 승급한 등급. 카드 색, 거르기, 차례가 모두 이 등급을 따릅니다 */
+const gradeNow = f => hasFish(f) ? gradeUp(FISH[f], skinOf(FISH[f], equipped(f))) : FISH[f].grade, gradeIx = f => GRADES.indexOf(gradeNow(f)[0]) + (gradeNow(f)[1] ? .5 : 0);
+const gchip = g => `<b class="gchip" data-grade="${g[0]}">${g}</b>`, upText = (F, k) => { const g = gradeUp(F, k); return g === F.grade ? '' : `${F.grade} → ${g}`; };
 function cardHTML(f, { v = 'dex', tag = 'button', attrs = '', cls = '', skin = equipped(f), full = false } = {}) {
-  const F = FISH[f], own = full || hasFish(f), g = growOf(f), r = resolveFish(f, skin, gearIds(), g), rec = save.fish[f] || {};
+  const F = FISH[f], own = full || hasFish(f), g = growOf(f), r = resolveFish(f, skin, gearIds(), g), gd = own ? r.grade : F.grade, rec = save.fish[f] || {};
   const badge = !own ? '' : rec.egg ? `<span class="badge egg" title="전투 ${rec.egg}번 뒤에 태어납니다">${icon(isLive(f) ? 'fry' : 'egg', '태어나기까지')}${rec.egg}</span>` : save.fish[f] && breedWait(f) && !pairOf(f) ? `<span class="badge" title="부모를 고르면 교배를 시작합니다">${icon('fry')}교배</span>` : rec.fry > 0 ? `<span class="badge" title="치어가 앞으로 ${rec.fry}게임 동안 따라다닙니다">${icon('fry', '치어 동행')}${rec.fry}판</span>` : g.gen ? `<span class="badge" title="${g.gen}세대">${g.gen}세대</span>` : '', label = own ? F.name : unlocked(f) ? '<small>해금됨</small>어항 대기' : `<small>획득 방법</small>${lockHow(F)}`;
   /* 어느 카드든 글자는 그림 위아래 줄에만 둡니다. 줄 안에서는 서로 밀어내므로 딱지끼리 겹칠 수 없습니다. */
-  if (v === 'mini') return `<${tag} class="card mini ${cls}" data-grade="${F.grade}" data-fish="${f}" ${attrs}><span class="mh"><span class="grade">${F.grade}</span>${layTag(f)}${reachHTML(r)}</span><div class="art"><canvas data-art="${f}/${skin}"></canvas></div><span class="mf"><span class="lv"><i>Lv</i>${g.lv}</span><span class="cost">${r.stats.cost}</span></span><span class="name">${nm(F.name)}</span></${tag}>`;
-  return `<${tag} class="card mini dex ${cls} ${own ? '' : unlocked(f) ? 'wait' : 'locked'}" data-grade="${F.grade}" data-fish="${f}" ${attrs}><span class="mh"><span class="grade">${F.grade}</span>${layTag(f)}${own ? reachHTML(r) : ''}</span><div class="art"><canvas data-art="${f}/${skin}"></canvas>${badge}</div><span class="mf">${own ? `<span class="lv"><i>Lv</i>${g.lv}</span>${flagHTML(F.origin)}<span class="cost" aria-label="산소 ${r.stats.cost}">${r.stats.cost}</span>` : flagHTML(F.origin)}</span><span class="name">${own ? nm(label) : label}</span>${famTag(f)}</${tag}>`;
+  if (v === 'mini') return `<${tag} class="card mini ${cls}" data-grade="${gd[0]}" data-fish="${f}" ${attrs}><span class="mh"><span class="grade">${gd}</span>${layTag(f)}${reachHTML(r)}</span><div class="art"><canvas data-art="${f}/${skin}"></canvas></div><span class="mf"><span class="lv"><i>Lv</i>${g.lv}</span><span class="cost">${r.stats.cost}</span></span><span class="name">${nm(F.name)}</span></${tag}>`;
+  return `<${tag} class="card mini dex ${cls} ${own ? '' : unlocked(f) ? 'wait' : 'locked'}" data-grade="${gd[0]}" data-fish="${f}" ${attrs}><span class="mh"><span class="grade">${gd}</span>${layTag(f)}${own ? reachHTML(r) : ''}</span><div class="art"><canvas data-art="${f}/${skin}"></canvas>${badge}</div><span class="mf">${own ? `<span class="lv"><i>Lv</i>${g.lv}</span>${flagHTML(F.origin)}<span class="cost" aria-label="산소 ${r.stats.cost}">${r.stats.cost}</span>` : flagHTML(F.origin)}</span><span class="name">${own ? nm(label) : label}</span>${famTag(f)}</${tag}>`;
 }
 const foeCard = e => { const met = save.all || save.met[e.id]; return `<button class="card mini dex sea ${met ? '' : 'locked'}" data-grade="${'DCBAS'[e.tier - 1]}" data-foe="${e.id}"><span class="mh"><span class="grade">${e.boss ? '보스' : e.tier}</span>${foeTag(e)}</span><div class="art"><canvas data-art="foe/${e.id}"></canvas></div><span class="name">${met ? nm(e.name) : '???'}</span></button>`; };
 /* 카드 그림: 스프라이트를 정수배로 확대해 도트가 뭉개지지 않게 합니다. */
-const artCache = {}, lookByKey = key => { const [a, b] = key.split('/'); return a === 'foe' ? [ENEMY[b].look, ''] : [lookOf(FISH[a], skinOf(FISH[a], b)), FISH[a].grade]; };
+const artCache = {}, lookByKey = key => { const [a, b] = key.split('/'); return a === 'foe' ? [ENEMY[b].look, ''] : [lookOf(FISH[a], skinOf(FISH[a], b)), gradeUp(FISH[a], skinOf(FISH[a], b))[0]]; };
 function artBg(W, H, g) {
   const key = [W, H, g].join(); if (artCache[key]) return artCache[key]; const [a, b] = ({ S: ['#fff6d0', '#ffc860'], A: ['#ffe8f8', '#e8a0d8'] }[g] || ['#e4fcf8', '#84d4dc']).map(hexRgb);
   return artCache[key] = buildLayer(W, H, B => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = H * .86 + (noise(x * .1, W) - .5) * 5; B.set(x, y, y > e ? shade(mix(b, [250, 230, 184], .8), .95 + noise(x * .6, y * .8) * .12, x, y, 14) : mix(a, b, Math.round((y / H + (BAYER[(x & 3) + (y & 3) * 4] / 16 - .5) * .1) * 9) / 9)); } });
@@ -3886,7 +3900,7 @@ function drawMap() {
   const prev = Object.fromEntries(crew.map(c => [c.f, c])); crew = save.deck.map(f => { const look = lookOf(FISH[f], skinOf(FISH[f], equipped(f))), p = prev[f]; return Object.assign(p || { f, ph: Math.random() * 6 }, { look, gen: rec(f).gen, atk: resolveFish(f, equipped(f)).atk }); });
 }
 const deckHTML = () => [...Array(RULES.maxDeck)].map((_, i) => save.deck[i] ? cardHTML(save.deck[i], { v: 'mini', attrs: 'data-in="deck"' }) : '<button class="empty" data-empty aria-label="빈칸">+</button>').join('');
-const famF = (q = filt) => q.startsWith('fam:') && FAMILY.find(F => F.id === q.slice(4)), inFilt = (f, q = filt) => q === '전체' || (famF(q) ? famF(q).fish.includes(f.id) : q === '바닥' ? FLOOR.has(f.id) : q === '전층' ? allOf(f.id) : f.grade === q); const PHONE = matchMedia('(max-width:620px),(max-height:480px)'); PHONE.addEventListener('change', () => { if (tab === 'fish' && !$('lobby').hidden) drawLobby(); }); const isPhone = () => PHONE.matches || document.documentElement.classList.contains('framed'); let showLock = false;   // 아직 못 만난 물고기는 접어 둡니다
+const famF = (q = filt) => q.startsWith('fam:') && FAMILY.find(F => F.id === q.slice(4)), inFilt = (f, q = filt) => q === '전체' || (famF(q) ? famF(q).fish.includes(f.id) : q === '바닥' ? FLOOR.has(f.id) : q === '전층' ? allOf(f.id) : gradeNow(f.id)[0] === q); const PHONE = matchMedia('(max-width:620px),(max-height:480px)'); PHONE.addEventListener('change', () => { if (tab === 'fish' && !$('lobby').hidden) drawLobby(); }); const isPhone = () => PHONE.matches || document.documentElement.classList.contains('framed'); let showLock = false;   // 아직 못 만난 물고기는 접어 둡니다
 const moreMark = () => { const F = $('filter'); F.classList.toggle('mr', F.scrollWidth - F.clientWidth - F.scrollLeft > 6); }; $('filter').addEventListener('scroll', moreMark, { passive: true }); addEventListener('resize', () => requestAnimationFrame(moreMark));
 function drawFishes() {
   const on = activeFam(save.deck).length, FF = famF(), list = DATA.fish.filter(f => inFilt(f)), own = q => DATA.fish.filter(f => inFilt(f, q) && hasFish(f.id)).length; $('s-fish').classList.toggle('ed', edit);
@@ -3894,7 +3908,7 @@ function drawFishes() {
   $('filter').innerHTML = (FF ? `<button data-filt="전체" aria-pressed="true" aria-label="${FF.name} 거르기 풀기">${FF.name} ×</button>` : '') + GR.map(g => `<button data-filt="${g}" aria-pressed="${g === filt}">${g === '바다' ? '바다 적' : g} ${g === '바다' ? DATA.enemies.filter(e => save.all || save.met[e.id]).length + '/' + DATA.enemies.length : own(g)}</button>`).join('');
   moreMark(); if (filt === '바다') { $('collection').innerHTML = DATA.enemies.map(foeCard).join(''); return; }
   const far = f => !save.all && !unlocked(f.id), lk = list.filter(far).sort((a, b) => nearTo(b) - nearTo(a)), card = f => cardHTML(f.id, { cls: save.deck.includes(f.id) ? 'in' : '' });
-  $('collection').innerHTML = list.filter(f => !far(f)).sort((a, b) => hasFish(b.id) - hasFish(a.id) || 'DCBAS'.indexOf(a.grade) - 'DCBAS'.indexOf(b.grade) || a.b.cost - b.b.cost).map(card).join('') + (lk.length ? `<button id="more" aria-expanded="${showLock}">아직 못 만난 물고기 ${lk.length}종 ${showLock ? '접기 ▲' : '보기 ▼'}</button>${showLock ? lk.map(card).join('') : ''}` : '');
+  $('collection').innerHTML = list.filter(f => !far(f)).sort((a, b) => hasFish(b.id) - hasFish(a.id) || gradeIx(a.id) - gradeIx(b.id) || a.b.cost - b.b.cost).map(card).join('') + (lk.length ? `<button id="more" aria-expanded="${showLock}">아직 못 만난 물고기 ${lk.length}종 ${showLock ? '접기 ▲' : '보기 ▼'}</button>${showLock ? lk.map(card).join('') : ''}` : '');
 }
 /* 버프 조합 창: 켜진 조합, 조금만 더 모으면 되는 조합, 나머지. 줄을 누르면 어떤 물고기가 속하는지 펼칩니다. */
 let famOpen = '', famFrom = null;   // famFrom: 조합에서 편성으로 건너온 자리. 되돌아가기 버튼이 씁니다
@@ -3969,11 +3983,17 @@ function openSheet(kind, html) { sheet = kind; if (coach && kind === 'fish') coa
 function closeSheet() { if (!sheet) return; sheet = ''; tank = null; if ($('sheet').contains(document.activeElement)) document.activeElement.blur(); $('sheet').classList.remove('on'); $('veil').classList.remove('on'); if (!battle) drawLobby(); if (backTitle) { backTitle = false; showTitle(); } }
 function fishSheet(f, seg = 'grow') {
   cur = { f, seg, view: null }; if (sheet !== 'fish') { openSheet('fish', '<div class="tank"><canvas></canvas><span id="tg"></span><button class="nav l" data-nav="-1" aria-label="이전 물고기">◀</button><button class="nav r" data-nav="1" aria-label="다음 물고기">▶</button></div><button class="x" data-x aria-label="닫기">×</button><div class="who fw"></div><div class="seg"></div><div class="body"></div><div class="acts"></div>'); tank = new Tank($('sheet').querySelector('canvas')); }
-  const k = skinOf(FISH[f], equipped(f)), r = resolveFish(f, k.id), g = rec(f); tank.set(r.look, { atk: r.atk, gen: g.gen, egg: isLive(f) ? 0 : g.egg, fryL: g.fry > 0 && g.fryK ? lookOf(FISH[f], skinOf(FISH[f], g.fryK)) : null, grade: FISH[f].grade }); drawSheet();
+  const k = skinOf(FISH[f], equipped(f)), r = resolveFish(f, k.id), g = rec(f); tank.set(r.look, { atk: r.atk, gen: g.gen, egg: isLive(f) ? 0 : g.egg, fryL: g.fry > 0 && g.fryK ? lookOf(FISH[f], skinOf(FISH[f], g.fryK)) : null, grade: r.grade[0] }); drawSheet();
+}
+/* 스킨 칸의 승급 줄: 기본 스킨과 견준 체력, 초당 공격, 산소 */
+function upInfo(f, k, r, g) {
+  const F = FISH[f]; if (k.r === 'N') return '<p class="gup"><span>스킨을 입히면 등급이 오릅니다. <span class="nb">레어 +,</span> <span class="nb">에픽 한 단계,</span> <span class="nb">도전 한 단계와 +,</span> <span class="nb">전설 두 단계</span> <span class="nb">(최고 S+)</span></span></p>';
+  const a = resolveFish(f, F.skins[0].id, gearIds(), g).stats, b = r.stats, q = x => x >= 2 ? `${x.toFixed(1)}배` : `${x < .995 ? '' : '+'}${Math.round((x - 1) * 100)}%`, one = (n, x) => `<span class="nb">${n} <em class="${x > 1.004 ? 'up' : x < .996 ? 'down' : ''}">${q(x)}</em></span>`;
+  return `<p class="gup"><span class="nb">${gchip(F.grade)} → ${gchip(r.grade)} 승급</span><span>${one('체력', b.hp / a.hp)} ${one('초당 공격', b.atk * b.attackSpeed / (a.atk * a.attackSpeed))} <span class="nb">산소 ${a.cost === b.cost ? a.cost : `${a.cost} → ${b.cost}`}</span></span></p>`;
 }
 function drawSheet() {
   const { f, seg } = cur, F = FISH[f], k = skinOf(F, cur.view || equipped(f)), own = hasSkin(f, k), hf = hasFish(f), g = growOf(f), R = rec(f), r = resolveFish(f, k.id, gearIds(), g), S = $('sheet'), q = s => S.querySelector(s), inD = save.deck.includes(f), full = save.deck.length >= RULES.maxDeck, live = isLive(f);
-  $('tg').innerHTML = `<span class="grade card" data-grade="${F.grade}" style="position:absolute;width:auto;border:0;clip-path:none">${F.grade}</span>${flagHTML(F.origin)}`;
+  $('tg').innerHTML = `<span class="grade card" data-grade="${(shown(f, k) ? r.grade : F.grade)[0]}" style="position:absolute;width:auto;border:0;clip-path:none">${shown(f, k) ? r.grade : F.grade}</span>${flagHTML(F.origin)}`;
   const have = (ic, n, v, no) => `<span class="have ${no ? 'no' : ''}" title="${n} ${v}개 보유">${icon(ic, n)}<small>보유</small><em>${amt(v)}</em></span>`;
   q('.who').innerHTML = `<h2 class="${F.name.length > 8 ? 'ln' : ''}">${F.name}</h2><span class="sk" data-r="${k.r}">${shown(f, k) ? k.name === F.name ? '기본 무늬' : k.name : '???'}</span>${hf ? seg === 'skin' ? have('scale', '비늘', save.scales, !(own || k.r === 'X' || save.scales >= RULES.gacha.craft[k.r])) : have('food', '먹이', save.food, R.lv < GROW.maxLv && save.food < feedCost(f)) : ''}<b>Lv.${g.lv}</b>`;
   q('.seg').innerHTML = [['grow', '성장'], ['skin', `스킨 ${F.skins.filter(x => hasSkin(f, x)).length}/${F.skins.length}`], ['stat', '능력']].map(([id, n]) => `<button data-seg="${id}" aria-pressed="${id === seg}">${n}</button>`).join('');
@@ -3985,7 +4005,7 @@ function drawSheet() {
       <div class="r"><small>${end ? '최고 세대입니다' : R.egg ? live ? `새끼를 배고 있습니다. 전투 ${R.egg}번 뒤에 태어납니다` : `알을 품는 중입니다. 전투 ${R.egg}번 뒤에 부화합니다` : breedWait(f) ? '교배 준비 완료! 부모를 골라 주세요' : `전투에서 소환 ${Math.min(R.care, need)}/${need}마리`}</small><span class="gens" title="${R.gen}세대">${[...Array(GROW.maxGen)].map((_, i) => `<img class="ic ${i < R.gen ? '' : 'off'}" src="${iconUrl.fry || (icon('fry'), iconUrl.fry)}" alt="">`).join('')}</span></div><small>${top ? `최고 세대: 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100 * R.gen)}%` : `한 세대마다 체력과 공격력 +${Math.round((live ? GROW.livePct : GROW.eggPct) * 100)}%`}</small>${R.fry > 0 ? `<small class="up">${icon('fry')} 치어가 함께 나갑니다. 앞으로 ${R.fry}게임 동안 매초 체력 ${GROW.fryHeal * 100}% 회복</small>` : `<small>치어가 태어나면 ${GROW.fryGames}게임 동안 따라다니며 체력을 채워 줍니다</small>`}</div>${hf ? breedHTML(f) : ''}${hf && !save.all ? `<button class="toggle" id="part" ${save.keep.length < 2 ? 'disabled' : ''}>어항에서 내보내기 (성장은 그대로 남습니다)</button>` : ''}`;
     acts = !hf ? '' : `<button class="btn go" id="feed" ${mx || save.food < feedCost(f) ? 'disabled' : ''}>${icon('food')}${mx ? '최고 레벨' : `레벨업 ${feedCost(f)}`}</button>`;
   } else if (seg === 'skin') {
-    body = `<div class="skins">${F.skins.map(s => { const o = hasSkin(f, s), on = o && hf && equipped(f) === s.id; return `<button class="sk1 ${o ? 'own' : 'no'}" data-skin="${s.id}" data-r="${s.r}" aria-pressed="${s === k}">${shown(f, s) ? artBox(f + '/' + s.id) : HID}<i class="hv ${on ? 'on' : ''}">${icon(o ? 'check' : 'lock')}${on ? '착용 중' : o ? '보유' : '미보유'}</i><span><em>${DATA.rarity[s.r]}</em><br>${shown(f, s) ? nm(s.name) : '???'}</span></button>`; }).join('')}</div>${own || k.r === 'X' ? '' : `<button class="tipq" data-tip="1" aria-expanded="${!!cur.tip}">비늘 얻는 곳<i>?</i></button>`}${own || k.r === 'X' || !cur.tip ? '' : `<p class="tip2">스테이지 첫 승리 +${RULES.reward.scale} (보스 +${RULES.reward.scaleBoss}), 오늘의 임무 모두 완료 +${DATA.missions.find(m => m.id === 'all').scales}, 물고기 구조 별 2개부터 +${RS.scales[1]}~${RS.scales[2]}, 수달 5레벨마다, 뽑기에서 나온 중복 스킨</p>`}${atkInfo(r)}`;
+    body = `<div class="skins">${F.skins.map(s => { const o = hasSkin(f, s), on = o && hf && equipped(f) === s.id; return `<button class="sk1 ${o ? 'own' : 'no'}" data-skin="${s.id}" data-r="${s.r}" aria-pressed="${s === k}">${shown(f, s) ? artBox(f + '/' + s.id) : HID}<i class="hv ${on ? 'on' : ''}">${icon(o ? 'check' : 'lock')}${on ? '착용 중' : o ? '보유' : '미보유'}</i><span><em>${DATA.rarity[s.r]}${gchip(gradeUp(F, s))}</em><br>${shown(f, s) ? nm(s.name) : '???'}</span></button>`; }).join('')}</div>${shown(f, k) ? upInfo(f, k, r, g) : ''}${own || k.r === 'X' ? '' : `<button class="tipq" data-tip="1" aria-expanded="${!!cur.tip}">비늘 얻는 곳<i>?</i></button>`}${own || k.r === 'X' || !cur.tip ? '' : `<p class="tip2">스테이지 첫 승리 +${RULES.reward.scale} (보스 +${RULES.reward.scaleBoss}), 오늘의 임무 모두 완료 +${DATA.missions.find(m => m.id === 'all').scales}, 물고기 구조 별 2개부터 +${RS.scales[1]}~${RS.scales[2]}, 수달 5레벨마다, 뽑기에서 나온 중복 스킨</p>`}${atkInfo(r)}`;
     if (hf && !own) acts = k.r === 'X' ? `<button class="btn" disabled style="font-size:14px">${condText(k.cond)}</button>` : `<button class="btn go" id="craft" ${save.scales < RULES.gacha.craft[k.r] ? 'disabled' : ''}>${icon('scale')}<span><span class="nb">비늘 ${RULES.gacha.craft[k.r]}개로</span> <span class="nb">교환</span></span></button>`; else if (hf) acts = `<button class="btn pale" disabled>${icon('check')}착용 중</button>`;
   } else {
     const ref = resolveFish(f, F.skins[0].id, gearIds(), g).stats; body = `<div class="abil">${icon('tank')}<b>${allOf(f) ? '전층' : FLOOR.has(f) ? '바닥층' : '중상류층'}</b><span>${allOf(f) ? '바닥과 중상류의 적을 모두 막고 공격합니다. 그만큼 두 층의 적에게 모두 공격받습니다.' : FLOOR.has(f) ? '바닥으로 오는 적하고만 싸웁니다. 바닥 적이 없으면 적 기지까지 지나갑니다.' : '중상류로 오는 적하고만 싸웁니다. 바닥 적은 막지 못합니다.'}</span></div><dl class="stats">${STAT_UI.map(([n, t, m]) => { const v = r.stats[n], d = v / ref[n] - 1, c = Math.abs(d) < .005 ? '' : (d > 0) !== (n === 'cooldown') ? 'up' : 'down'; return `<dt>${t}</dt><div class="bar"><i style="width:${clamp(Math.sqrt(v / m) * 100, 3, 100)}%"></i></div><dd class="${c}">${num(v)}${n === 'cooldown' ? '초' : ''}${c ? (d > 0 ? ' ▲' : ' ▼') : ''}</dd>`; }).join('')}</dl>${atkInfo(r)}${r.skills.map(([id, p]) => abil(id, SKDEF[id].name, skillDesc(id, p))).join('')}${FAMILY.filter(x => x.fish.includes(f)).map(x => mateRow(x, f)).join('')}`;
@@ -4052,10 +4072,10 @@ async function pullRun(n) {
   V.hidden = false; V.innerHTML = '<canvas class="clam" width="100" height="84"></canvas><p>화면을 누르면 빨라집니다</p>'; const cv = V.querySelector('canvas'), c = cv.getContext('2d'); c.drawImage(clamCv(0), 0, 0);
   for (let i = 0; i < 3; i++) { await wait(260); cv.classList.add('shk'); Snd.play('shake'); Fx.burst(cv, i === 2 ? col[best] : ['#fff', '#bff2ff'], 8 + i * 8, .7); await wait(300); cv.classList.remove('shk'); }
   c.clearRect(0, 0, 100, 84); c.drawImage(clamCv(1), 0, 0); Snd.play('open'); Fx.burst(cv, col[best], 70, 1.7); await wait(650);
-  const grid = () => `<div id="pulls" class="${n === 1 ? 'one' : ''}">${out.map(({ f, k, dup, op }) => `<div class="pull ${op ? 'open' : ''}"><div class="bub"></div><div class="face" data-r="${k.r}">${artBox(f.id + '/' + k.id)}${dup ? '<span class="nw dp">중복</span>' : '<span class="nw">NEW</span>'}<p><em>${DATA.rarity[k.r]}</em><br>${nm(k.name)}<br><small>${nm(f.name)}</small></p>${dup ? `<div class="back">${icon('pearl')}+${RULES.gacha.dupePearl[k.r]} ${icon('scale')}+${RULES.gacha.dupe[k.r]}</div>` : ''}</div></div>`).join('')}</div>`;
+  const grid = () => `<div id="pulls" class="${n === 1 ? 'one' : ''}">${out.map(({ f, k, dup, op }) => `<div class="pull ${op ? 'open' : ''}"><div class="bub"></div><div class="face" data-r="${k.r}">${artBox(f.id + '/' + k.id)}${dup ? '<span class="nw dp">중복</span>' : '<span class="nw">NEW</span>'}<p><em>${DATA.rarity[k.r]}${gchip(gradeUp(f, k))}</em><br>${nm(k.name)}<br><small>${nm(f.name)}</small></p>${dup ? `<div class="back">${icon('pearl')}+${RULES.gacha.dupePearl[k.r]} ${icon('scale')}+${RULES.gacha.dupe[k.r]}</div>` : ''}</div></div>`).join('')}</div>`;
   V.innerHTML = grid(); await wait(350);
   for (let i = 0; i < n; i++) {
-    const { f, k } = out[i]; if (k.r === 'L') { Snd.play('legend'); V.innerHTML = `<div class="show"><div class="rays"></div><p>전설 스킨</p><div class="tank"><canvas></canvas></div><h2>${k.name}</h2><p>${f.name}</p></div>`; const r = resolveFish(f.id, k.id); rtank = new Tank(V.querySelector('canvas')); rtank.set(lookOf(f, f.skins[0]), { grade: f.grade }); { const q = document.body.getBoundingClientRect(); Fx.burst([q.left + q.width / 2, q.top + q.height / 2], col.L, 90, 2); } await wait(500); rtank.swap(r.look, 'L', r.atk); await wait(3000); rtank = null; out[i].op = 1; V.innerHTML = grid(); paintArt(V); await wait(150); continue; }
+    const { f, k } = out[i]; if (k.r === 'L') { Snd.play('legend'); V.innerHTML = `<div class="show"><div class="rays"></div><p>전설 스킨</p><div class="tank"><canvas></canvas></div><h2>${k.name}</h2><p>${f.name}${upText(f, k) ? ` · ${upText(f, k)} 승급` : ''}</p></div>`; const r = resolveFish(f.id, k.id); rtank = new Tank(V.querySelector('canvas')); rtank.set(lookOf(f, f.skins[0]), { grade: f.grade }); { const q = document.body.getBoundingClientRect(); Fx.burst([q.left + q.width / 2, q.top + q.height / 2], col.L, 90, 2); } await wait(500); rtank.swap(r.look, 'L', r.atk); rtank.grade = r.grade[0]; await wait(3000); rtank = null; out[i].op = 1; V.innerHTML = grid(); paintArt(V); await wait(150); continue; }
     out[i].op = 1; const el = V.querySelectorAll('.pull')[i]; el.classList.add('open'); paintArt(el); Snd.play(k.r === 'E' ? 'epic' : 'pop'); Fx.burst(el, col[k.r], k.r === 'E' ? 26 : 10, k.r === 'E' ? 1 : .6); await wait(k.r === 'E' ? 420 : 170);
   }
   const dups = out.filter(o => o.dup), sum = t => dups.reduce((s, o) => s + RULES.gacha[t][o.k.r], 0); if (dups.length) V.insertAdjacentHTML('beforeend', `<p class="backsum">중복 ${dups.length}개 보상 ${icon('pearl')}+${sum('dupePearl')} ${icon('scale')}+${sum('dupe')}</p>`);
@@ -4114,9 +4134,9 @@ $('sheet').addEventListener('click', e => {
   if (d.mk) { const R = rec(cur.f), i = cur.mate; if (i !== 0 && i !== 1) return; R.pair = [R.pair?.[0] || '', R.pair?.[1] || '']; R.pair[i] = d.mk; cur.mate = R.pair[1 - i] ? null : 1 - i; Snd.play('skin'); return drawSheet(); }
   if (b.id === 'mateX') { delete rec(cur.f).pair; cur.mate = null; Snd.play('tab'); return drawSheet(); }
   if (b.id === 'mateGo') { if (!breedWait(cur.f) || !pairOf(cur.f)) return; layBrood(cur.f); tank.egg = isLive(cur.f) ? 0 : GROW.hatch; Snd.play('pop'); tank.cheer(['#ffb868', '#fff', '#ff9ac0']); return drawSheet(); }
-  if (d.skin) { const k = skinOf(FISH[cur.f], d.skin), r = resolveFish(cur.f, k.id); if (!shown(cur.f, k)) { Snd.play('no'); return toast(`${needOf(k.cond)}스테이지를 깨면 어떤 스킨인지 드러납니다`); } if (tank.look === r.look) return tank.attack(); cur.view = k.id; if (hasFish(cur.f) && hasSkin(cur.f, k)) save.skins[cur.f] = k.id; Snd.play(k.r === 'L' || k.r === 'X' ? 'legend' : 'skin'); tank.swap(r.look, k.r, r.atk); return drawSheet(); }
+  if (d.skin) { const k = skinOf(FISH[cur.f], d.skin), r = resolveFish(cur.f, k.id); if (!shown(cur.f, k)) { Snd.play('no'); return toast(`${needOf(k.cond)}스테이지를 깨면 어떤 스킨인지 드러납니다`); } if (tank.look === r.look) return tank.attack(); cur.view = k.id; if (hasFish(cur.f) && hasSkin(cur.f, k)) save.skins[cur.f] = k.id; Snd.play(k.r === 'L' || k.r === 'X' ? 'legend' : 'skin'); tank.swap(r.look, k.r, r.atk); tank.grade = r.grade[0]; return drawSheet(); }
   if (b.id === 'feed') { const c = feedCost(cur.f), R = rec(cur.f); if (save.food < c || R.lv >= GROW.maxLv) return; return askBuy({ kind: 'food', price: c, art: cur.f + '/' + equipped(cur.f), name: FISH[cur.f].name, desc: `Lv.${R.lv} → Lv.${R.lv + 1}`, q: '레벨업하시겠습니까?', ok: '레벨업', yes() { save.food -= c; R.lv++; track('feed'); Snd.play('feed'); Snd.play('level'); tank.cheer(); Fx.burst($('sheet').querySelector('.who b'), ['#ffcf3a', '#fff'], 16, .6); drawTop(); drawSheet(); } }); }
-  if (b.id === 'craft') { const k = skinOf(FISH[cur.f], cur.view), c = RULES.gacha.craft[k.r]; if (save.scales < c) return; return askBuy({ kind: 'scales', price: c, art: cur.f + '/' + k.id, name: k.name, desc: `${FISH[cur.f].name} · ${DATA.rarity[k.r]} 스킨`, yes() { if (save.own.includes(cur.f + '/' + k.id)) return; save.scales -= c; save.own.push(cur.f + '/' + k.id); save.skins[cur.f] = k.id; Snd.play('epic'); tank.cheer(); drawTop(); drawSheet(); } }); }
+  if (b.id === 'craft') { const k = skinOf(FISH[cur.f], cur.view), c = RULES.gacha.craft[k.r]; if (save.scales < c) return; return askBuy({ kind: 'scales', price: c, art: cur.f + '/' + k.id, name: k.name, desc: `${FISH[cur.f].name} · ${DATA.rarity[k.r]} 스킨${upText(FISH[cur.f], k) ? ` · ${upText(FISH[cur.f], k)} 승급` : ''}`, yes() { if (save.own.includes(cur.f + '/' + k.id)) return; save.scales -= c; save.own.push(cur.f + '/' + k.id); save.skins[cur.f] = k.id; Snd.play('epic'); tank.cheer(); drawTop(); drawSheet(); } }); }
   if (b.id === 'part') { save.keep = save.keep.filter(f => f !== cur.f); save.out.push(cur.f); save.deck = save.deck.filter(f => f !== cur.f); tidy(); Snd.play('tab'); toast(`${FISH[cur.f].name}: 어항에서 나갔습니다`); return drawSheet(); }
   if (b.id === 'join') { if (save.keep.length >= tankCap()) { closeSheet(); goTab('home'); aqMode = 'tank'; return drawLobby(); } save.out = save.out.filter(f => f !== cur.f); save.keep.push(cur.f); Snd.play('hatch'); tank.cheer(); return drawSheet(); }
   if (b.id === 'toggle') return toggleDeck(cur.f); if (d.equip) { const G0 = GEAR[d.equip]; if (!hasGear(G0) && !G0.price) { Snd.play('no'); return toast(lockLong(G0) + '됩니다'); } if (!hasGear(G0)) { Snd.play('tap'); return gearSheet(G0.slot, G0.id); } save.gear[GEAR[d.equip].slot] = d.equip; Snd.play('coin'); return closeSheet(); }
@@ -4275,7 +4295,7 @@ let buffT = 0;
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => { letGo(); pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); Snd.ctx?.suspend(); } else Snd.ctx?.resume(); });
 function syncHud() {
   const b = battle, bar = (id, v, m, label) => { const el = $(id); el.firstElementChild.style.transform = `scaleX(${clamp(v / m, 0, 1)})`; if (el.lastElementChild.textContent !== label) el.lastElementChild.textContent = label; }, end = b.stage.endless;
-  bar('hpA', b.baseA.hp, b.baseA.maxHp, '아군 ' + Math.ceil(b.baseA.hp)); const bs = b.guard; $('hpB').classList.toggle('boss', !!bs); { const m = $('hpB').querySelectorAll('em'), n = +!!b.boss + +!!b.boss2; for (let i = 0; i < m.length - n; i++) m[i].remove(); const L = b.baseA.hp < b.baseA.maxHp * .3 && !b.over; renderer.low = L ? 1 : 0; if (L && !alarmed) { alarmed = b.t || .1; Snd.play('alarm'); buzz([40, 60, 40]); } if (!L && b.baseA.hp > b.baseA.maxHp * .45) alarmed = 0; } if (bs) bar('hpB', bs.hp, bs.maxHp, '보스 ' + Math.ceil(bs.hp)); else if (end) bar('hpB', 1, 1, `적 강화 ×${(1 + b.t / RULES.endlessGrow).toFixed(1)}`); else bar('hpB', b.baseB.hp, b.baseB.maxHp, '적 ' + Math.ceil(b.baseB.hp)); bar('oxy', b.oxygen, b.oxyMax, `산소 ${Math.floor(b.oxygen)} / ${b.oxyMax}`); bar('mana', b.mana, b.hero.stats.mana, b.heroDown > 0 ? `수달 복귀 ${Math.ceil(b.heroDown)}초` : `마나 ${Math.floor(b.mana)}`); $('clock').textContent = mmss(b.t);
+  bar('hpA', b.baseA.hp, b.baseA.maxHp, '아군 ' + Math.ceil(b.baseA.hp)); const bs = b.guard; $('hpB').classList.toggle('boss', !!bs); { const m = $('hpB').querySelectorAll('em'), n = +!!b.boss + +!!b.boss2; for (let i = 0; i < m.length - n; i++) m[i].remove(); const L = b.baseA.hp < b.baseA.maxHp * .3 && !b.over; renderer.low = L ? 1 : 0; if (L && !alarmed) { alarmed = b.t || .1; Snd.play('alarm'); buzz([40, 60, 40]); } if (!L && b.baseA.hp > b.baseA.maxHp * .45) alarmed = 0; } if (bs) bar('hpB', bs.hp, bs.maxHp, '보스 ' + Math.ceil(bs.hp)); else if (end) bar('hpB', 1, 1, `적 강화 ×${endlessK(b.t).toFixed(1)}`); else bar('hpB', b.baseB.hp, b.baseB.maxHp, '적 ' + Math.ceil(b.baseB.hp)); bar('oxy', b.oxygen, b.oxyMax, `산소 ${Math.floor(b.oxygen)} / ${b.oxyMax}`); bar('mana', b.mana, b.hero.stats.mana, b.heroDown > 0 ? `수달 복귀 ${Math.ceil(b.heroDown)}초` : `마나 ${Math.floor(b.mana)}`); $('clock').textContent = mmss(b.t);
   b.deck.forEach((d, i) => { const el = $('hand').children[i], off = b.oxygen < d.stats.cost || d.cd > 0; if (el._off && !off) { el.classList.remove('ready'); void el.offsetWidth; el.classList.add('ready'); } el._off = off; el.classList.toggle('off', b.oxygen < d.stats.cost); el.lastElementChild.style.transform = `scaleY(${d.cd / d.stats.cooldown})`; }); b.skills.forEach((s, i) => { const el = $('skills').children[i]; const off = b.mana < s.mana || b.heroDown > 0 || s.cd > 0; if (el._off && !off) { el.classList.remove('ready'); void el.offsetWidth; el.classList.add('ready'); Snd.play('ready'); } el._off = off; el.disabled = b.mana < s.mana || b.heroDown > 0; el.lastElementChild.style.transform = `scaleY(${s.cd / s.cooldown})`; });
   if (Math.abs(b.t - buffT) >= .3 || !buffT) { buffT = b.t || .01; const L = activeBuffs(b), k = L.map(x => x[0].fish.id + x[1] + x[2]).join(), B = $('buffs'); if (B.dataset.k !== k) { B.dataset.k = k; B.innerHTML = L.map(([d, n, v]) => `<div>${artBox(d.fish.id + '/' + d.skin.id)}<span>${n}<b>${v}</b></span></div>`).join(''); paintArt(B); } $('stage').style.setProperty('--mm', Math.round((18 + renderer.top) * renderer.sc + 4) + 'px'); }
   if (b.flow) { const w = b.flow, d = w.dir || w.next, soon = !w.dir && w.left <= RULES.flow.warn, n = d > 0 ? '순류 ▶▶' : '◀◀ 역류', sec = Math.max(1, Math.ceil(w.left)), s = w.dir ? `<b>${n}</b>${sec}초` : soon ? `<b>곧 ${n}</b>${sec}` : `잔잔한 물 · ${sec}초 뒤 ${d > 0 ? '순류' : '역류'}`, F = $('flow'); F.hidden = !w.dir && w.left > 30; if (F.dataset.s !== s) { F.dataset.s = s; F.innerHTML = s; F.className = (w.dir || soon ? d > 0 ? 'go' : 'back' : '') + (soon ? ' soon' : ''); } }
@@ -4297,7 +4317,7 @@ function frame(now) {
 }
 
 /* ═══════════════ 첫 화면 · 이야기 · 튜토리얼 · 화면 비율 ═══════════════ */
-const VER = 'v9.4 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
+const VER = 'v9.5 베타', introR = new Renderer($('introCv'), undefined, true), BODY = document.body;
 var intro = '', storyI = 0, storyT = 0, tCrew = [];   // intro: 'title' | 'story' | ''
 function showTitle() { intro = 'title'; $('intro').hidden = false; $('intro').className = 'title'; $('ver').textContent = VER + (saveBad ? ' · 이 브라우저에서는 저장되지 않습니다' : ''); $('svLoad').hidden = !isNew(db.real) || db.useTest; tCrew = save.deck.map(f => ({ f, ph: Math.random() * 6, gen: 0, look: lookOf(FISH[f], skinOf(FISH[f], equipped(f))) })); }
 function introNext() { Snd.init(); if (intro === 'title') { Snd.play('open'); return db.opt.story ? begin() : showStory(); } Snd.play('tab'); if (++storyI >= reel.length) return endStory(); drawStoryText(); }
@@ -4411,7 +4431,7 @@ function applyView() {
 /* ═══════════════ 13. 밸런스 검증 도구 (콘솔에서 RG.*) ═══════════════ */
 const RG = {
   DATA, db, homeA, Battle, get dojo() { return dojo; }, dojoR, daily, rollOne, pickSheet, swapSheet, Aqua, otterFrame, frameOf, renderer, homeR, Snd, resolveFish, get save() { return save; }, get battle() { return battle; }, get tank() { return tank; }, redraw: drawLobby, finish, fishSheet, startBattle, begin, showStory, startCoach, endCoach, lvGift, get coach() { return coach; }, get intro() { return intro; }, introR,
-  table: () => DATA.fish.flatMap(f => f.skins.map(k => { const { stats: s, atk } = resolveFish(f.id, k.id); return { id: f.id + '/' + k.id, grade: f.grade, rarity: k.r, cost: s.cost, hp: s.hp, atk: s.atk, style: atk, power: Math.round(s.power) }; })),
+  table: () => DATA.fish.flatMap(f => f.skins.map(k => { const { stats: s, atk, grade } = resolveFish(f.id, k.id); return { id: f.id + '/' + k.id, grade: f.grade, up: grade, rarity: k.r, cost: s.cost, hp: s.hp, atk: s.atk, style: atk, power: Math.round(s.power) }; })),
   duel(a, b, budget = 600, runs = 16) {
     let win = 0; for (let r = 0; r < runs; r++) {
       const g = new Battle({ id: 'x1', hp: 1e9, scale: 1, waves: [] }, []); g.heroDown = 1e9; g.baseA.hp = g.baseB.hp = 1e9;
