@@ -152,7 +152,7 @@ kbd{display:none;font:400 11px/14px var(--f);background:#fffdf4;color:var(--ink)
 #reveal{overflow-y:auto}#pulls{display:flex;flex-wrap:wrap;gap:7px;width:100%;max-width:700px;justify-content:center}#pulls .pull{width:calc((100% - 28px)/5)}#pulls.one .pull{width:220px}
 .pull{aspect-ratio:3/4.9;position:relative;perspective:600px}.pull .bub{position:absolute;inset:12% 0;background:radial-gradient(circle at 34% 30%,#fff 0 9%,#ffffff55 10% 40%,#8fe4f466 66%,#dffaff 70%,#0000 71%)}.pull .face{position:absolute;inset:0;border:3px solid var(--rc);background:var(--paper);color:var(--ink);text-align:left;clip-path:var(--cut);display:none;flex-direction:column}.pull.open .bub{display:none}.pull.open .face{display:flex;animation:flip .34s steps(8)}@keyframes flip{0%{transform:rotateY(90deg) scale(1.25)}}
 .pull .art{flex:1;background:#8fd8dc}.pull p{padding:3px 5px 4px;font-size:11px;line-height:1.3;word-break:keep-all}.pull p small{color:var(--soft);font-size:10px}.pull .art{min-height:36px}.pull .back{display:flex;flex-wrap:wrap;align-items:center;gap:1px 3px;background:#ffe9a8;font-size:10px;padding:1px 3px}.pull .back .ic,.backsum .ic{width:14px;height:14px}.backsum{background:#0d4452;padding:5px 14px;font-size:14px}.pull .dp{background:#5c6c72!important}.pull .nw{position:absolute;left:0;top:0;z-index:1;background:#d9481c;color:#fff;font-size:10px;padding:1px 4px}.pull em{font-style:normal;color:var(--rc)}
-.show{display:grid;gap:12px;justify-items:center;width:100%}.show .tank{width:min(100%,520px);height:240px;clip-path:var(--cut)}.show h2{font-size:28px;color:#ffe27a}.rays{position:absolute;inset:-50%;background:repeating-conic-gradient(#ffe27a30 0 10deg,#0000 10deg 24deg);animation:spin 14s linear infinite;z-index:-1}@keyframes spin{to{transform:rotate(1turn)}}
+.show{display:grid;gap:12px;justify-items:center;width:100%}.show .tank{width:min(100%,520px);height:240px;clip-path:var(--cut)}.show h2{font-size:28px;color:#ffe27a}.rays{position:absolute;inset:-50%;background:radial-gradient(circle,#ffe27a66 0,#ffe27a22 18%,#0000 34%),repeating-radial-gradient(circle,#0000 0 52px,#ffe27a1c 54px 62px,#0000 64px 84px);animation:glowpulse 3.2s ease-in-out infinite alternate;z-index:-1}@keyframes spin{to{transform:rotate(1turn)}}@keyframes glowpulse{from{transform:scale(.94);opacity:.7}to{transform:scale(1.08);opacity:1}}
 #reveal .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,420px)}
 
 /* 임무 */
@@ -506,7 +506,7 @@ textarea{width:100%;font:13px/1.45 ui-monospace,Consolas,monospace;padding:8px 1
 .tank .flags .flag:only-child{width:42px;height:28px}
 @media(max-height:480px) and (orientation:landscape){.tank .flags{right:9px;gap:3px}.tank .flags .flag{right:auto;width:27px;height:18px}}
 #turn{display:none;position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:7px 14px;background:#0d4452d8;clip-path:var(--cut);top:calc(57% + 84px);margin:0;justify-content:center;align-items:center;gap:9px;font-size:14px;line-height:1.35;pointer-events:none}#turn i{flex:none;width:12px;height:20px;border:2px solid #fff;border-bottom-width:4px;animation:turnph 2.8s ease-in-out infinite}@keyframes turnph{0%,25%{transform:none}55%,85%{transform:rotate(90deg)}100%{transform:none}}@media(prefers-reduced-motion:reduce){#turn i{animation:none;transform:rotate(90deg)}}@media(orientation:portrait) and (max-width:599px){#intro.title #turn:not([hidden]){display:flex}}
-/* v9.7.1 */
+/* v9.7.1 */#reveal:has(.rays){overflow:hidden}
 .pity{display:grid;gap:4px;width:100%;max-width:560px;margin:auto}.pity>div{display:grid;grid-template-columns:46px minmax(0,1fr) 62px;gap:0 8px;align-items:center}.pity b{font:400 13px/1.2 var(--t);color:var(--rc)}.pity em{font:400 12px/1.2 var(--t);font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.pity .bar{display:block;height:11px;background:#c9dcd9;box-shadow:inset 0 0 0 1px #0d445233}.pity .bar i{background:var(--rc);background-image:linear-gradient(#ffffff55 0 35%,#0000 35%)}.pity small{grid-column:1/-1;font-size:12px;color:var(--soft)}.pity.big{gap:8px;margin:10px 0}.pity.big .bar{height:14px}
 @media(max-height:480px) and (orientation:landscape){#gbox .pity{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}#gbox .pity>div{grid-template-columns:auto minmax(0,1fr) auto;gap:0 5px}#gbox .pity b,#gbox .pity em{font-size:11px}#gbox .pity .bar{height:8px}.pity.big{gap:3px;margin:5px 0}.pity.big .bar{height:9px}}
 @media(max-height:320px) and (orientation:landscape){#gbox .pity{grid-column:1/-1;max-width:none}}
@@ -3412,7 +3412,7 @@ function useDeck(n) {
 }
 
 /* ═══════════════ 8-7. v9.7.1: 등급 배경, 새 장비와 장식 그림, 용과 장비 이펙트 ═══════════════ */
-/* 카드 배경: D 잿빛 개울, C 수초 숲, B 햇살 드는 푸른 물, A 분홍 물방울, S 황금 빛살. 바다 물고기('')는 전과 같은 물빛 */
+/* 카드 배경: D 잿빛 개울, C 수초 숲, B 햇살 드는 푸른 물, A 분홍 물방울, S 금빛 물결. 바다 물고기('')는 전과 같은 물빛 */
 const GBACK = { D: ['#e6ecea', '#a9bbbd', '#c4b8a0'], C: ['#eefbd8', '#86cc90', '#dcc890'], B: ['#dcefff', '#5f9fe4', '#e0dcc8'], A: ['#ffe6f8', '#dc8cd0', '#f4d0d8'], S: ['#fff8d4', '#ffb838', '#ffe49a'] };
 function gradeBack(B, W, H, g) {
   const [a, b, sd] = (GBACK[g] || ['#e4fcf8', '#84d4dc', '']).map(h => h && hexRgb(h)), floor = sd || mix(b, [250, 230, 184], .8);
@@ -3421,7 +3421,10 @@ function gradeBack(B, W, H, g) {
     if (y > e) { B.set(x, y, shade(floor, .95 + noise(x * .6, y * .8) * .12, x, y, 14)); continue; }
     let q = mix(a, b, clamp(Math.round((y / H + d * .1) * 9) / 9, 0, 1));
     if (g === 'B') { const z = ((x + y * .55) / W * 3.2 + 9) % 1; if (z < .3 && y < H * .78 + d * 9) q = mix(q, [255, 255, 255], .34 * (1 - y / H)); }
-    if (g === 'S') { const t = Math.atan2(y - H * .52, x - W * .5) / 6.283 * 14; if (((t % 1) + 1) % 1 < .46) q = mix(q, [255, 255, 236], .42); if (Math.hypot((x - W / 2) / W, (y - H * .5) / H) < .2 + d * .05) q = mix(q, [255, 253, 224], .5); }
+    if (g === 'S') {   // 금빛 물결: 가로로 흐르는 물그림자와 가운데의 은은한 빛. 한 점에서 퍼지는 빛살은 쓰지 않습니다
+      const v = y / H, w = Math.abs(Math.sin(x / W * 7 + Math.sin(v * 9) * 1.3 + v * 3) + Math.sin(v * 21 + Math.sin(x / W * 5) * 1.6)), r = Math.hypot((x - W / 2) / W * 1.5, (y - H * .48) / H);
+      q = mix(q, [255, 252, 222], clamp(.62 - r * 1.25 + d * .12, 0, .55)); if (w < .2 + d * .1) q = mix(q, [255, 255, 240], .5 * (1 - v * .5));
+    }
     B.set(x, y, q);
   }
   if (g === 'C') for (const [u, n, h] of [[.07, 4, .62], [.93, 4, .54], [.24, 2, .3], [.78, 2, .26]]) for (let i = 0; i < n; i++) { const x0 = W * u + (i - n / 2) * Math.max(2, W * .035), hh = H * h * (.7 + hash(i, n) * .4); for (let j = 0; j < hh; j++) { const t = j / hh, x = x0 + Math.sin(t * 4 + i * 1.3) * W * .018, w = Math.max(.5, W * .012 * (1 - t)); for (let k = -w; k <= w; k++) B.set(x + k, H * .88 - j, mix([70, 160, 100], [150, 212, 130], t), .62); } }
@@ -3621,7 +3624,7 @@ Object.assign(SPFX, {
     for (const q of [0, .12, .24]) { const z = clamp(k * 1.9 - q, 0, 1); if (z > 0 && z < 1) oval(c, f.x, gy + 10, f.len * z, 24 * z, q ? '#ffe0a0' : '#ffffff', 4 - q * 8); } for (let i = 0; i < 34; i++) { const z = (k * 1.5 + hash(i, 8) * .5), x = f.x + (hash(i, 1) - .5) * 2 * R; disc(c, x, gy + 8 - Math.sin(Math.min(1, z) * 3.14) * (30 + hash(i, 5) * 60), 1.5 + i % 4, i % 3 ? '#d8c49a' : '#8a7860'); }
   },
   glare(f, b, k) {
-    const c = this.c, [x, y] = this.tipOf(b), o = fade(k, .05, .55); if (k < .16) veil(this, '#fbffd0', REDUCE ? .2 : .6 * (1 - k / .16)); for (let i = 0; i < 16; i++) { const a = i * .393 + k * .7, L = Math.min(1, k * 4) * 620; for (let r = 20; r < L; r += 4) { const w = r * .05 * (i % 2 ? 1 : 1.6); c.globalAlpha = .13 * o * (1 - r / 640); c.fillStyle = i % 2 ? '#fff8a0' : '#e0ff80'; c.fillRect(Math.round(x + Math.cos(a) * r - w), Math.round(y + Math.sin(a) * r - w * .5), Math.round(w * 2), Math.max(2, Math.round(w))); } }
+    const c = this.c, [x, y] = this.tipOf(b), o = fade(k, .05, .55); if (k < .16) veil(this, '#fbffd0', REDUCE ? .2 : .6 * (1 - k / .16)); for (let i = 0; i < 5; i++) { const z = (k * 1.5 + i / 5) % 1, R = 24 + z * 330; c.globalAlpha = .5 * o * (1 - z); oval(c, x, y, R, R * .62, i % 2 ? '#fff8a0' : '#e0ff80', 9 - z * 5); oval(c, x, y, R * .94, R * .58, '#ffffff', 2); }
     c.globalAlpha = o; for (const [r, col] of [[40, '#f4ffa060'], [28, '#fbffc0a0'], [16, '#ffffff']]) disc(c, x, y, r * (1 + .12 * Math.sin(b.t * 20)), col); for (let i = 0; i < 46; i++) { const a = hash(i, 1) * 6.283 + k * 2, r = 30 + hash(i, 2) * f.len * Math.min(1, k * 2.4), X = x + Math.cos(a) * r, Y = y + Math.sin(a) * r * .45 + Math.sin(k * 20 + i) * 5; disc(c, X, Y, 3, '#e0ff6070'); disc(c, X, Y, 1, '#ffffd8'); }
     for (const u of f.to || []) { const Y = this.yOf(u) - 26; for (let i = 0; i < 4; i++) { const a = b.t * 7 + i * 1.57; c.fillStyle = i % 2 ? '#ffffff' : '#ffe860'; c.fillRect(Math.round(u.x + Math.cos(a) * 16) - 2, Math.round(Y + Math.sin(a) * 5), 5, 1); c.fillRect(Math.round(u.x + Math.cos(a) * 16), Math.round(Y + Math.sin(a) * 5) - 2, 1, 5); } }
   },
